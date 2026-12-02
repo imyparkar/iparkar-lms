@@ -245,7 +245,7 @@ function formulaBlock(open, body, where) {
   const source = st.split("·").slice(1).map((s) => s.trim()).join(" · ") || undefined;
   return {
     type: "formula", origin: "source", label: `Formula ${open.num}`, title: plain(open.title ?? ""),
-    sheet, status: plain(st.split("·")[0].trim()), ...(source ? { source: inline(source, where) } : {}),
+    sheet, status: inline(st.split("·")[0].trim(), where).replace(/\*\*|\*/g, ""), ...(source ? { source: inline(source, where) } : {}),
     tex, variables: vars.map((v) => ({ symbol: inline(v[0], where), meaning: inline(v[1] ?? "", where), unit: inline(v[2] ?? "", where) })),
     alt: `${plain(open.title ?? "Formula")}. Variables: ${vars.map((v) => `${plain(v[0])}, ${plain(v[1] ?? "")}${v[2] ? ` (${plain(v[2])})` : ""}`).join("; ")}.`,
     ...(extra.length ? { note: inline(extra.join(" "), where) } : {}),

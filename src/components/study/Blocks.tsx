@@ -224,7 +224,7 @@ export function StudyBlock({ block, renderActivity, renderQuiz, chapterHref = (c
             </div>
           )}
           <figcaption className="mt-3 space-y-1 text-body-sm text-graphite">
-            <p>{block.status}{block.source ? <> · <StudyText md={block.source} /></> : null}</p>
+            <p>{block.status.includes("\\(") ? <StudyText md={block.status} /> : block.status}{block.source ? <> · <StudyText md={block.source} /></> : null}</p>
             {block.note && <p><StudyText md={block.note} /></p>}
             <details>
               <summary className="cursor-pointer text-ink-95">Formula in words</summary>

@@ -25,9 +25,9 @@ chapter,module,title,kind,required,pdf_pages,est_minutes,worked_examples,kc_item
 2.8,2,Wet chemical and gravimetric methods,section,true,57–59,9,2.2,2,0,draft,pending,pending
 2.9,2,Microscopy and diffraction,section,true,59–61,16,2.3,2,0,draft,pending,pending
 2.10,2,"Detection, quantitation and interferences",section,true,61–62,10,2.1,2,0,draft,pending,pending
-2.11,2,Laboratory quality assurance and chain of custody,section,true,62–65,11,,2,0,draft,pending,pending
+2.11,2,Laboratory quality assurance and chain of custody,section,true,62–65,10,,2,0,draft,pending,pending
 2.12,2,Reading a laboratory report,section,true,65–65,8,2.6,2,0,draft,pending,pending
-2.90,2,Applied case and review: welding fume results at a fabrication plant,case_review,true,69–72,17,,0,5,draft,pending,pending
+2.90,2,Applied case and review: welding fume results at a fabrication plant,case_review,true,69–72,18,,0,5,draft,pending,pending
 2.99,2,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 3.0,3,Module overview,opener,false,73–74,5,,0,0,draft,pending,pending
 3.1,3,Units and calculation skills,section,true,74–76,10,3.1,2,0,draft,pending,pending
@@ -228,11 +228,11 @@ chapter,module,title,kind,required,pdf_pages,est_minutes,worked_examples,kc_item
 17.0,17,Module overview,opener,false,544–546,5,,0,0,draft,pending,pending
 17.1,17,Process-based hazard recognition,section,true,546–549,14,,2,0,draft,pending,pending
 17.2,17,Confined space entry,section,true,549–554,28,17.1,2,0,draft,pending,pending
-17.3,17,Welding and cutting,section,true,554–560,35,17.2 17.6,2,0,draft,pending,pending
+17.3,17,Welding and cutting,section,true,554–560,36,17.2 17.6,2,0,draft,pending,pending
 17.4,17,Spray painting and coatings,section,true,560–564,28,17.3 17.5,2,0,draft,pending,pending
 17.5,17,Abrasive blasting,section,true,564–567,17,17.4,2,0,draft,pending,pending
 17.6,17,Vapour degreasing,section,true,567–570,16,,2,0,draft,pending,pending
-17.7,17,Foundry operations,section,true,570–574,16,,2,0,draft,pending,pending
+17.7,17,Foundry operations,section,true,570–574,15,,2,0,draft,pending,pending
 17.8,17,Metalworking fluids and electroplating,section,true,574–576,14,,2,0,draft,pending,pending
 17.9,17,Hazardous waste remediation and emergency response,section,true,576–582,27,,2,0,draft,pending,pending
 17.10,17,Indoor environments,section,true,582–583,6,,2,0,draft,pending,pending

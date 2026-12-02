@@ -306,7 +306,7 @@
    ],
    "intro": "Noise-induced hearing loss is permanent and entirely preventable. This chapter covers the decibel arithmetic, the criteria and their authority, how to measure exposure, how to control noise at the source and along the path, and the hearing conservation programme that protects workers while controls are built. It ends with hand–arm and whole-body vibration.",
    "applied_case": "a canning line that keeps getting louder",
-   "prerequisites": "Section 3.1 (logarithms and units), Section 1.1–1.2 (sampling strategy and SEGs), Section 9.2 (exposure limits and their authority), Section 9.9 (hierarchy of controls) and Section 10.5 (records).",
+   "prerequisites": "Section 3.1 (logarithms and units), Section 1.1–1.2 (sampling strategy and SEGs), Section 9.2 (occupational exposure limits and their authority), Section 9.9 (hierarchy of controls) and Section 10.5 (records).",
    "prerequisite_codes": [
     "3.1",
     "1.1",
@@ -330,7 +330,7 @@
    ],
    "intro": "When a hazard cannot be eliminated or engineered out, administrative controls and personal protective equipment (PPE) carry the load. They depend on people doing the right thing every time, so they must be chosen carefully, fitted properly and checked often. This chapter covers work-practice controls, the PPE hazard assessment, respirator selection, fit testing and programmes, breathing air, chemical protective clothing, gloves and eye protection.",
    "applied_case": "coating a ballast tank in a shipyard",
-   "prerequisites": "Section 1.2 (exposure estimates), Section 3.5 (concentration units), Section 7.1 (engineering control options), Section 9.2 (exposure limits and their authority) and Section 9.9 (hierarchy of controls).",
+   "prerequisites": "Section 1.2 (exposure estimates), Section 3.5 (concentration units), Section 7.1 (engineering control options), Section 9.2 (occupational exposure limits and their authority) and Section 9.9 (hierarchy of controls).",
    "prerequisite_codes": [
     "1.2",
     "3.5",
@@ -356,7 +356,7 @@
    ],
    "intro": "Ionizing radiation cannot be seen, smelled or felt, but it can be measured precisely and controlled with three simple tools: time, distance and shielding. This chapter covers the types of radiation and how they interact with matter, radioactive decay, dose quantities and units, biological effects, the regulatory limits, survey instruments and dosimeters, internal exposure and radon, and the elements of a radiation safety programme.",
    "applied_case": "a radioactive source in the scrap yard",
-   "prerequisites": "Section 3.1 (units and calculation skills), Section 3.12 (general physics), Section 9.2 (exposure limits and their authority), Section 10.5 (records) and Section 11.2 (logarithmic quantities).",
+   "prerequisites": "Section 3.1 (units and calculation skills), Section 3.12 (general physics), Section 9.2 (occupational exposure limits and their authority), Section 10.5 (records) and Section 11.2 (logarithmic quantities).",
    "prerequisite_codes": [
     "3.1",
     "3.12",
@@ -382,7 +382,7 @@
    ],
    "intro": "Nonionizing radiation spans static magnetic fields at MRI scanners, power-frequency fields at substations, radiofrequency energy from antennas and heat sealers, and ultraviolet, visible and infrared light from welding arcs, lamps and lasers. Each band has its own mechanism of injury, its own instruments and its own limits. This chapter matches the measurement, the health effect and the control to the source.",
    "applied_case": "a contractor on a crowded rooftop",
-   "prerequisites": "Section 3.12 (general physics), Section 9.2 (exposure limits and their authority), Section 11.1 (waves, frequency and wavelength), Section 12.11 (eye and face protection) and Section 13.6 (biological effects of ionizing radiation, for contrast).",
+   "prerequisites": "Section 3.12 (general physics), Section 9.2 (occupational exposure limits and their authority), Section 11.1 (waves, frequency and wavelength), Section 12.11 (eye and face protection) and Section 13.6 (biological effects of ionizing radiation, for contrast).",
    "prerequisite_codes": [
     "3.12",
     "9.2",
@@ -408,7 +408,7 @@
    ],
    "intro": "Heat and cold injure workers in foundries and freezers, on rooftops and in greenhouses, and inside protective suits on mild days. The hazard is never the weather alone: it is the climate, the work rate, the clothing and the worker's state of acclimatization acting together. This chapter teaches you to measure those four factors, compare them with the ACGIH criteria, recognise heat- and cold-related illness early, and choose and verify controls.",
    "applied_case": "harvest season in a commercial greenhouse",
-   "prerequisites": "Section 3.11 (anatomy and physiology), Section 8.5 (work physiology), Section 9.2 (exposure limits and their authority), Section 12.9 (protective clothing) and Section 14.7 (infrared radiation).",
+   "prerequisites": "Section 3.11 (anatomy and physiology), Section 8.5 (work physiology), Section 9.2 (occupational exposure limits and their authority), Section 12.9 (protective clothing) and Section 14.7 (infrared radiation).",
    "prerequisite_codes": [
     "3.11",
     "8.5",
@@ -432,7 +432,7 @@
    ],
    "intro": "Toxicology is the science that tells you what a measured exposure means. It explains why 50 ppm of one solvent is tolerable and 0.02 ppm of another is not, why a sample taken on Friday afternoon says something a Monday sample cannot, and why two agents that are each below their limit may still injure a worker. This chapter builds from dose and response, through what the body does to a chemical and what the chemical does to the body, to the classifications and biological monitoring you will be asked to interpret.",
    "applied_case": "a neuropathy cluster at a printing plant",
-   "prerequisites": "Section 3.5 (airborne concentration and unit conversions), Section 3.11 (anatomy and physiology), Section 1.5 (collecting aerosols, including particle size-selective sampling), Section 5.3 (measures of association), Section 9.2 (exposure limits and their authority) and Section 9.5 (mixtures).",
+   "prerequisites": "Section 3.5 (airborne concentration and unit conversions), Section 3.11 (anatomy and physiology), Section 1.5 (collecting aerosols, including particle size-selective sampling), Section 5.3 (measures of association), Section 9.2 (occupational exposure limits and their authority) and Section 9.5 (mixtures).",
    "prerequisite_codes": [
     "3.5",
     "3.11",
@@ -460,7 +460,7 @@
    ],
    "intro": "Every other chapter in this guide teaches a tool. This one teaches where to point it. A process is not a list of chemicals; it is a sequence of unit operations, each of which releases particular agents at particular times to particular people. Once you can read a process that way, hazard recognition stops being a matter of memorising industries and becomes a matter of following the material, the energy and the worker through the steps. This chapter works that method through nine of the processes the examination returns to most often, and closes with the exposure map that holds the whole method together.",
    "applied_case": "refurbishing a clarifier tank at a water treatment works",
-   "prerequisites": "Chapter 1 (air sampling and instrumentation), Section 7.4–7.6 (dilution and local exhaust ventilation), Section 9.2 (exposure limits and their authority), Section 9.5 (mixtures), Sections 12.3–12.4 (respirator types and protection factors), Chapter 11 (noise), Chapter 15 (thermal stressors) and Chapter 16 (toxicology).",
+   "prerequisites": "Chapter 1 (air sampling and instrumentation), Section 7.4–7.6 (dilution and local exhaust ventilation), Section 9.2 (occupational exposure limits and their authority), Section 9.5 (mixtures), Sections 12.3–12.4 (respirator types and protection factors), Chapter 11 (noise), Chapter 15 (thermal stressors) and Chapter 16 (toxicology).",
    "prerequisite_codes": [
     "7.4",
     "7.6",
