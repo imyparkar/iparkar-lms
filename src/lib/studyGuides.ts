@@ -36,7 +36,16 @@ export const STUDY_GUIDES: StudyGuide[] = [
     file: { downloadName: "iParkar-ASP-Exam-Study-Guide-Edition-1.pdf", label: "PDF · Edition 1 · 1,382 pages · 21 MB" },
     studyCourse: "ASP-SPS",
   },
-  { code: "CIH", title: "CIH® Exam Study Guide" },
+  {
+    code: "CIH",
+    title: "CIH® Exam Study Guide",
+    edition: "Edition 1 · BGC Subject Area Definitions and CIH Examination Blueprint",
+    summary:
+      "Our main study material for the CIH exam, built on the BGC Subject Area Definitions as the chapter structure and mapped to the CIH Examination Blueprint. One chapter per subject area, in BGC’s order: objectives and prerequisites, numbered core lessons, worked examples with every substitution shown, an applied workplace case, then a review with exam traps, key terms and pinpoint references. Formula boxes state whether the equation is on the BGC equation sheet. Back matter holds the glossary, a formula and unit-conversion reference, and the consolidated bibliography.",
+    stats: [["17", "subject areas · 190 sections"], ["112", "worked examples"], ["638", "pages"]],
+    file: { downloadName: "iParkar-CIH-Exam-Study-Guide-Edition-1.pdf", label: "PDF · Edition 1 · 638 pages · 17 MB" },
+    studyCourse: "CIH-SPS",
+  },
   { code: "CFPS", title: "CFPS® Exam Study Guide" },
   { code: "QEP", title: "QEP® Exam Study Guide" },
 ];
