@@ -24,6 +24,8 @@ export type NordicCertificateData = {
   breakdown?: { label: string; items: [string, number][] };
   /** Fine print at the foot of the main area (trademark notices). */
   footnote?: string;
+  /** Accent colour (#rrggbb) for the heading; default rose. */
+  accent?: string;
   timeZone?: string;
 };
 type Bytes = Uint8Array | ArrayBuffer;
@@ -110,7 +112,7 @@ export async function renderNordicCertificatePdf(d: NordicCertificateData, a: No
   const facts: [string, string][] = [
     ["Format", "Self-paced online"],
     ["Duration", `${fmtHours(d.totalHours)} contact hour${d.totalHours === 1 ? "" : "s"}`],
-    ["Continuing education", `${fmtHours(d.totalHours / 10)} CEU`],
+    ["Continuing education", `${(d.totalHours / 10).toFixed(1)} CEU`],  // 1 CEU = 10 contact hours, one decimal (e.g. 4.0)
     ["Date of completion", formatCertificateDate(d.completionDateISO, d.timeZone ?? "UTC")],
   ];
   facts.forEach(([k, v], i) => {
@@ -138,7 +140,8 @@ export async function renderNordicCertificatePdf(d: NordicCertificateData, a: No
 
   // ---------- main text ----------
   const L = 116, R = 275, maxW = X(R) - X(L);
-  text("CERTIFICATE OF COMPLETION", { x: L, mid: 55.4, size: 9.5, font: F.m, color: C.rose, ls: 1.9 });
+  const accent = d.accent && /^#[0-9a-f]{6}$/i.test(d.accent) ? hex(d.accent) : C.rose;
+  text("CERTIFICATE OF COMPLETION", { x: L, mid: 55.4, size: 9.5, font: F.m, color: accent, ls: 1.9 });
   text("This certifies that", { x: L, mid: 68, size: 10.5, font: F.r, color: C.slate });
   // Name: 38 pt on one line, shrinking to 26 pt; longer names wrap onto two lines (down to 18 pt).
   let ns = 38;
@@ -165,18 +168,42 @@ export async function renderNordicCertificatePdf(d: NordicCertificateData, a: No
   text(d.bodyLine, { x: L, mid: 104.4, size: bs, font: F.r, color: C.body });
   let cs = 22;
   while (cs > 15 && tw(F.serif, d.courseTitle, cs) > maxW) cs -= 1;
-  text(d.courseTitle, { x: L, mid: 115.4, size: cs, font: F.serif, color: C.navy });
+  // Titles that still don't fit at 15 pt go onto two lines (split at " — " if present, else at the most even word break).
+  let shift = 0;
+  if (tw(F.serif, d.courseTitle, cs) <= maxW) {
+    text(d.courseTitle, { x: L, mid: 115.4, size: cs, font: F.serif, color: C.navy });
+  } else {
+    let pair: [string, string];
+    const dash = d.courseTitle.indexOf(" — ");
+    if (dash > 0) pair = [d.courseTitle.slice(0, dash), d.courseTitle.slice(dash + 3)];
+    else {
+      const words = d.courseTitle.split(" ");
+      pair = [d.courseTitle, ""];
+      let best = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const p: [string, string] = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+        const w = Math.max(tw(F.serif, p[0], 10), tw(F.serif, p[1], 10));
+        if (w < best) { best = w; pair = p; }
+      }
+    }
+    cs = 20;
+    while (cs > 13 && Math.max(tw(F.serif, pair[0], cs), tw(F.serif, pair[1], cs)) > maxW) cs -= 0.5;
+    const gap = (cs * 1.2) / PT;
+    text(pair[0], { x: L, mid: 113.4, size: cs, font: F.serif, color: C.navy });
+    text(pair[1], { x: L, mid: 113.4 + gap, size: cs, font: F.serif, color: C.navy });
+    shift = gap - 2;
+  }
   if (d.subtitle) {
     let ss = 9;
     while (ss > 7.5 && tw(F.r, d.subtitle, ss, 0.18) > maxW) ss -= 0.25;
-    text(d.subtitle, { x: L, mid: 125, size: ss, font: F.r, color: C.slate, ls: 0.18 });
+    text(d.subtitle, { x: L, mid: 125 + shift, size: ss, font: F.r, color: C.slate, ls: 0.18 });
   }
   // Optional hours breakdown on one line under the subtitle, e.g. "Business Acumen 8 h | Ways of Working 19 h | Power Skills 8 h".
   if (d.breakdown && d.breakdown.items.length) {
     const line = d.breakdown.items.map(([k, h]) => `${k} ${fmtHours(h)} h`).join("  |  ");
     let bsz = 9.5;
     while (bsz > 7.5 && tw(F.m, line, bsz) > maxW) bsz -= 0.25;
-    text(line, { x: L, mid: d.subtitle ? 131 : 125, size: bsz, font: F.m, color: C.navy });
+    text(line, { x: L, mid: (d.subtitle ? 131 : 125) + shift, size: bsz, font: F.m, color: C.navy });
   }
 
   // ---------- signatory block (centred on a 72 mm line) ----------
@@ -193,9 +220,16 @@ export async function renderNordicCertificatePdf(d: NordicCertificateData, a: No
   text("iparkar.com/verify", { x: R, mid: 191, size: 10, font: F.m, color: C.navy, align: "right" });
 
   // ---------- fine print ----------
+  // Up to three lines sit above the bottom margin as before; longer notices (e.g. CIH: BGC and ACGIH marks) use a
+  // slightly smaller size and run below the signatory block instead of into it.
   if (d.footnote) {
-    const lines = wrap(d.footnote, F.r, 6.5, maxW);
-    lines.forEach((l, i) => text(l, { x: L, mid: 201 + i * 2.9 - (lines.length - 1) * 2.9, size: 6.5, font: F.r, color: C.slate }));
+    let lines = wrap(d.footnote, F.r, 6.5, maxW);
+    if (lines.length <= 3) {
+      lines.forEach((l, i) => text(l, { x: L, mid: 201 + i * 2.9 - (lines.length - 1) * 2.9, size: 6.5, font: F.r, color: C.slate }));
+    } else {
+      lines = wrap(d.footnote, F.r, 5.8, maxW);
+      lines.forEach((l, i) => text(l, { x: L, mid: 197.6 + i * 2.5, size: 5.8, font: F.r, color: C.slate }));
+    }
   }
 
   return doc.save({ useObjectStreams: true });

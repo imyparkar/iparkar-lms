@@ -1,0 +1,5119 @@
+{
+ "schema": "iparkar-study-manifest/1",
+ "course": {
+  "code": "CIH-SPS",
+  "title": "CIH Self Paced Study Course",
+  "short_title": "CIH Course",
+  "product": "iParkar Learning",
+  "version": "1.0.0-draft",
+  "slug": "cih-sps",
+  "hours": 40,
+  "ceu": 4,
+  "tone": "coral"
+ },
+ "source": {
+  "title": "iParkar CIH® Exam Study Guide",
+  "edition": "Edition 1 (December 2026)",
+  "pages": 638,
+  "stated_blueprint": "BGC CIH Exam Blueprint (1 April 2022)",
+  "blueprint_note": "Chapter-to-task mappings are editorial, as the guide states. Chapter length does not imply exam weighting: Domain I Exposure Assessment Principles and Practice 50% · Domain II Control Selection, Recommendation/Implementation and Validation 35% · Domain III Risk Management 15%.",
+  "blueprint_domains": [
+   {
+    "code": "D1",
+    "title": "Exposure Assessment Principles and Practice",
+    "weight": 50
+   },
+   {
+    "code": "D2",
+    "title": "Control Selection, Recommendation/Implementation and Validation",
+    "weight": 35
+   },
+   {
+    "code": "D3",
+    "title": "Risk Management",
+    "weight": 15
+   }
+  ],
+  "equation_sheet": "BGC Equation Sheets (1 August 2024)",
+  "edition_note": "TLVs and BEIs are quoted from the 2025 ACGIH book; check them against the current edition before use in practice.",
+  "recommended_path": [
+   "3",
+   "16",
+   "1",
+   "2",
+   "5",
+   "9"
+  ]
+ },
+ "structure_note": "Study domain = module = guide chapter. Study chapter N.M = guide section N.M; N.0 = module overview (optional); N.90 = applied case, review and references; N.99 = chapter quiz (10 items from a pool of at least 20, pass mark 70%).",
+ "domains": [
+  {
+   "domain": 1,
+   "title": "Air Sampling and Instrumentation",
+   "weight": 2,
+   "chapter_count": 15,
+   "hours": 2,
+   "bgc_subject_area": "Air Sampling and Instrumentation",
+   "blueprint_tasks": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "intro": "A sampling result is only as good as the plan, the pump and the paperwork behind it. This chapter shows you how to design a sampling strategy, choose and calibrate the equipment, and turn field and laboratory data into an exposure estimate you can defend.",
+   "applied_case": "compressor seal replacement at a gas plant",
+   "prerequisites": "Sections 3.4 (gas laws) and 3.5 (concentration conversions). Sections 5.7–5.9 (exposure statistics) support 1.2 and 1.11.",
+   "prerequisite_codes": [
+    "3.4",
+    "3.5",
+    "5.7",
+    "5.9",
+    "1.2",
+    "1.11"
+   ]
+  },
+  {
+   "domain": 2,
+   "title": "Analytical Chemistry",
+   "weight": 2,
+   "chapter_count": 15,
+   "hours": 2,
+   "bgc_subject_area": "Analytical Chemistry",
+   "blueprint_tasks": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "intro": "The laboratory turns what you collected into a number. This chapter shows you how to match the analytical method to the analyte and the medium, read a lab report critically, and judge whether a result is good enough to act on.",
+   "applied_case": "welding fume results at a fabrication plant",
+   "prerequisites": "Sections 1.4–1.5 (collection media), 1.10 (field quality assurance) and 1.11 (sampling calculations); Section 3.3 (moles and solutions).",
+   "prerequisite_codes": [
+    "1.4",
+    "1.5",
+    "1.10",
+    "1.11",
+    "3.3"
+   ]
+  },
+  {
+   "domain": 3,
+   "title": "Basic Science",
+   "weight": 2.5,
+   "chapter_count": 15,
+   "hours": 2.5,
+   "bgc_subject_area": "Basic Science",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "intro": "Every industrial hygiene calculation rests on a small set of scientific ideas: units, moles, gas laws, vapour pressure and the way the body takes in what is in the air. This chapter builds those ideas so that later chapters can use them without stopping to explain.",
+   "applied_case": "xylene spill in a hospital histology laboratory",
+   "prerequisites": "None. This chapter supports Sections 1.11 (sampling calculations), 2.10 (detection limits), Chapter 7 (ventilation), Chapter 11 (noise) and Chapter 16 (toxicology).",
+   "prerequisite_codes": [
+    "1.11",
+    "2.10"
+   ]
+  },
+  {
+   "domain": 4,
+   "title": "Biohazards",
+   "weight": 2.5,
+   "chapter_count": 14,
+   "hours": 2.5,
+   "bgc_subject_area": "Biohazards",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "intro": "Biological agents do not come with exposure limits. This chapter shows you how to recognise where they occur, how they reach workers, which containment and disinfection fit the risk, and why judgement, not a number, drives most biohazard decisions.",
+   "applied_case": "renovating a water-damaged building with pigeon roosts",
+   "prerequisites": "Sections 1.5 (aerosol sampling), 3.10 (cells and microorganisms) and 3.11 (respiratory tract). Section 12.3 covers respirators.",
+   "prerequisite_codes": [
+    "1.5",
+    "3.10",
+    "3.11",
+    "12.3"
+   ]
+  },
+  {
+   "domain": 5,
+   "title": "Biostatistics & Epidemiology",
+   "weight": 2.5,
+   "chapter_count": 14,
+   "hours": 2.5,
+   "bgc_subject_area": "Biostatistics & Epidemiology",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "intro": "Numbers do not speak for themselves. This chapter gives you the epidemiology to read a health study critically and the statistics to turn a handful of air samples into a defensible judgement about an exposure profile.",
+   "applied_case": "a suspected cancer cluster in an office",
+   "prerequisites": "Sections 1.2 (sampling strategy and SEGs), 1.11 (TWA, SAE and LCL) and 2.10 (LOD and LOQ). Logarithms are reviewed in Section 3.1.",
+   "prerequisite_codes": [
+    "1.2",
+    "1.11",
+    "2.10",
+    "3.1"
+   ]
+  },
+  {
+   "domain": 6,
+   "title": "Community Exposure",
+   "weight": 2.5,
+   "chapter_count": 13,
+   "hours": 2.5,
+   "bgc_subject_area": "Community Exposure",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "intro": "Contaminants do not stop at the fence. This chapter follows them from the stack, the drain and the waste pile to the people next door, and shows you how to estimate, measure, control and explain what reaches the community.",
+   "applied_case": "benzene at a refinery fence",
+   "prerequisites": "Sections 1.2 (sampling strategy), 3.4 (gas laws), 3.5 (concentration and unit conversions) and 5.9 (interpreting exposure data). Hazard communication and risk communication are covered in full in Chapter 9.",
+   "prerequisite_codes": [
+    "1.2",
+    "3.4",
+    "3.5",
+    "5.9"
+   ]
+  },
+  {
+   "domain": 7,
+   "title": "Engineering Controls/Ventilation",
+   "weight": 2,
+   "chapter_count": 16,
+   "hours": 2,
+   "bgc_subject_area": "Engineering Controls/Ventilation",
+   "blueprint_tasks": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "intro": "Ventilation is the workhorse of airborne hazard control, and it is also the control most often installed badly and left to decline. This chapter teaches you to choose between removing, enclosing, capturing and diluting a contaminant, to size a system with the numbers, and to prove it works.",
+   "applied_case": "fume hoods in a teaching laboratory",
+   "prerequisites": "Sections 3.4 (gas laws), 3.5 (airborne concentration and unit conversions) and 3.6 (non-standard temperature and pressure). Section 6.6 covers air-cleaning devices in detail; Chapter 12 covers administrative controls and PPE.",
+   "prerequisite_codes": [
+    "3.4",
+    "3.5",
+    "3.6",
+    "6.6"
+   ]
+  },
+  {
+   "domain": 8,
+   "title": "Ergonomics",
+   "weight": 2,
+   "chapter_count": 12,
+   "hours": 2,
+   "bgc_subject_area": "Ergonomics",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "intro": "Musculoskeletal disorders are among the most common and costly occupational illnesses, and most are designed into the job. This chapter gives you the anatomy, measurements and assessment tools to find the risk, and the design principles to take it out.",
+   "applied_case": "order picking in a distribution centre",
+   "prerequisites": "Section 3.11 (anatomy and physiology), Section 5.2 (measures of disease frequency) and Section 5.4 (study designs). Chapter 11 covers hand-arm and whole-body vibration; Chapter 15 covers heat stress and metabolic rate.",
+   "prerequisite_codes": [
+    "3.11",
+    "5.2",
+    "5.4"
+   ]
+  },
+  {
+   "domain": 9,
+   "title": "Health Risk Analysis and Hazard Communication",
+   "weight": 2.5,
+   "chapter_count": 15,
+   "hours": 2.5,
+   "bgc_subject_area": "Health Risk Analysis and Hazard Communication",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "intro": "Every exposure measurement ends in a comparison and a decision. This chapter covers the limits we compare against and where their authority comes from, how to judge exposures when no limit exists, how to choose controls, and how to tell workers and managers what the results mean.",
+   "applied_case": "a new compound in a pharmaceutical pilot plant",
+   "prerequisites": "Section 1.11 (sampling calculations), Section 3.5 (concentration and unit conversions), Section 3.7 (vapour pressure and Raoult's law), Section 5.8 (data distributions) and Section 5.9 (interpreting exposure data). Chapter 16 covers dose–response and toxicology in depth.",
+   "prerequisite_codes": [
+    "1.11",
+    "3.5",
+    "3.7",
+    "5.8",
+    "5.9"
+   ]
+  },
+  {
+   "domain": 10,
+   "title": "IH Program Management",
+   "weight": 2.5,
+   "chapter_count": 14,
+   "hours": 2.5,
+   "bgc_subject_area": "IH Program Management",
+   "blueprint_tasks": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "intro": "Technical skill finds the problem; management skill gets it fixed and keeps it fixed. This chapter covers the systems, plans, resources, records, audits, measures and ethical obligations that turn industrial hygiene work into a programme that lasts.",
+   "applied_case": "a programme after a merger",
+   "prerequisites": "Section 5.2 (rates and person-time), Section 5.9 (interpreting exposure data), Section 9.1 (risk assessment framework), Section 9.9 (hierarchy of controls), Section 9.11 (training) and Section 9.12 (risk communication).",
+   "prerequisite_codes": [
+    "5.2",
+    "5.9",
+    "9.1",
+    "9.9",
+    "9.11",
+    "9.12"
+   ]
+  },
+  {
+   "domain": 11,
+   "title": "Noise",
+   "weight": 2,
+   "chapter_count": 14,
+   "hours": 2,
+   "bgc_subject_area": "Noise",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "intro": "Noise-induced hearing loss is permanent and entirely preventable. This chapter covers the decibel arithmetic, the criteria and their authority, how to measure exposure, how to control noise at the source and along the path, and the hearing conservation programme that protects workers while controls are built. It ends with hand–arm and whole-body vibration.",
+   "applied_case": "a canning line that keeps getting louder",
+   "prerequisites": "Section 3.1 (logarithms and units), Section 1.1–1.2 (sampling strategy and SEGs), Section 9.2 (occupational exposure limits and their authority), Section 9.9 (hierarchy of controls) and Section 10.5 (records).",
+   "prerequisite_codes": [
+    "3.1",
+    "1.1",
+    "1.2",
+    "9.2",
+    "9.9",
+    "10.5"
+   ]
+  },
+  {
+   "domain": 12,
+   "title": "Non-Engineering Controls",
+   "weight": 2,
+   "chapter_count": 14,
+   "hours": 2,
+   "bgc_subject_area": "Non-Engineering Controls",
+   "blueprint_tasks": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "intro": "When a hazard cannot be eliminated or engineered out, administrative controls and personal protective equipment (PPE) carry the load. They depend on people doing the right thing every time, so they must be chosen carefully, fitted properly and checked often. This chapter covers work-practice controls, the PPE hazard assessment, respirator selection, fit testing and programmes, breathing air, chemical protective clothing, gloves and eye protection.",
+   "applied_case": "coating a ballast tank in a shipyard",
+   "prerequisites": "Section 1.2 (exposure estimates), Section 3.5 (concentration units), Section 7.1 (engineering control options), Section 9.2 (occupational exposure limits and their authority) and Section 9.9 (hierarchy of controls).",
+   "prerequisite_codes": [
+    "1.2",
+    "3.5",
+    "7.1",
+    "9.2",
+    "9.9"
+   ]
+  },
+  {
+   "domain": 13,
+   "title": "Radiation/Ionizing",
+   "weight": 2,
+   "chapter_count": 14,
+   "hours": 2,
+   "bgc_subject_area": "Radiation/Ionizing",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "intro": "Ionizing radiation cannot be seen, smelled or felt, but it can be measured precisely and controlled with three simple tools: time, distance and shielding. This chapter covers the types of radiation and how they interact with matter, radioactive decay, dose quantities and units, biological effects, the regulatory limits, survey instruments and dosimeters, internal exposure and radon, and the elements of a radiation safety programme.",
+   "applied_case": "a radioactive source in the scrap yard",
+   "prerequisites": "Section 3.1 (units and calculation skills), Section 3.12 (general physics), Section 9.2 (occupational exposure limits and their authority), Section 10.5 (records) and Section 11.2 (logarithmic quantities).",
+   "prerequisite_codes": [
+    "3.1",
+    "3.12",
+    "9.2",
+    "10.5",
+    "11.2"
+   ]
+  },
+  {
+   "domain": 14,
+   "title": "Radiation/Nonionizing",
+   "weight": 1.5,
+   "chapter_count": 13,
+   "hours": 1.5,
+   "bgc_subject_area": "Radiation/Nonionizing",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "intro": "Nonionizing radiation spans static magnetic fields at MRI scanners, power-frequency fields at substations, radiofrequency energy from antennas and heat sealers, and ultraviolet, visible and infrared light from welding arcs, lamps and lasers. Each band has its own mechanism of injury, its own instruments and its own limits. This chapter matches the measurement, the health effect and the control to the source.",
+   "applied_case": "a contractor on a crowded rooftop",
+   "prerequisites": "Section 3.12 (general physics), Section 9.2 (occupational exposure limits and their authority), Section 11.1 (waves, frequency and wavelength), Section 12.11 (eye and face protection) and Section 13.6 (biological effects of ionizing radiation, for contrast).",
+   "prerequisite_codes": [
+    "3.12",
+    "9.2",
+    "11.1",
+    "12.11",
+    "13.6"
+   ]
+  },
+  {
+   "domain": 15,
+   "title": "Thermal Stressors",
+   "weight": 2.5,
+   "chapter_count": 13,
+   "hours": 2.5,
+   "bgc_subject_area": "Thermal Stressors",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "intro": "Heat and cold injure workers in foundries and freezers, on rooftops and in greenhouses, and inside protective suits on mild days. The hazard is never the weather alone: it is the climate, the work rate, the clothing and the worker's state of acclimatization acting together. This chapter teaches you to measure those four factors, compare them with the ACGIH criteria, recognise heat- and cold-related illness early, and choose and verify controls.",
+   "applied_case": "harvest season in a commercial greenhouse",
+   "prerequisites": "Section 3.11 (anatomy and physiology), Section 8.5 (work physiology), Section 9.2 (occupational exposure limits and their authority), Section 12.9 (protective clothing) and Section 14.7 (infrared radiation).",
+   "prerequisite_codes": [
+    "3.11",
+    "8.5",
+    "9.2",
+    "12.9",
+    "14.7"
+   ]
+  },
+  {
+   "domain": 16,
+   "title": "Toxicology",
+   "weight": 3,
+   "chapter_count": 15,
+   "hours": 3,
+   "bgc_subject_area": "Toxicology",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "intro": "Toxicology is the science that tells you what a measured exposure means. It explains why 50 ppm of one solvent is tolerable and 0.02 ppm of another is not, why a sample taken on Friday afternoon says something a Monday sample cannot, and why two agents that are each below their limit may still injure a worker. This chapter builds from dose and response, through what the body does to a chemical and what the chemical does to the body, to the classifications and biological monitoring you will be asked to interpret.",
+   "applied_case": "a neuropathy cluster at a printing plant",
+   "prerequisites": "Section 3.5 (airborne concentration and unit conversions), Section 3.11 (anatomy and physiology), Section 1.5 (collecting aerosols, including particle size-selective sampling), Section 5.3 (measures of association), Section 9.2 (occupational exposure limits and their authority) and Section 9.5 (mixtures).",
+   "prerequisite_codes": [
+    "3.5",
+    "3.11",
+    "1.5",
+    "5.3",
+    "9.2",
+    "9.5"
+   ]
+  },
+  {
+   "domain": 17,
+   "title": "Work Environments and Industrial Processes",
+   "weight": 4,
+   "chapter_count": 15,
+   "hours": 4,
+   "bgc_subject_area": "Work Environments and Industrial Processes",
+   "blueprint_tasks": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "intro": "Every other chapter in this guide teaches a tool. This one teaches where to point it. A process is not a list of chemicals; it is a sequence of unit operations, each of which releases particular agents at particular times to particular people. Once you can read a process that way, hazard recognition stops being a matter of memorising industries and becomes a matter of following the material, the energy and the worker through the steps. This chapter works that method through nine of the processes the examination returns to most often, and closes with the exposure map that holds the whole method together.",
+   "applied_case": "refurbishing a clarifier tank at a water treatment works",
+   "prerequisites": "Chapter 1 (air sampling and instrumentation), Section 7.4–7.6 (dilution and local exhaust ventilation), Section 9.2 (occupational exposure limits and their authority), Section 9.5 (mixtures), Sections 12.3–12.4 (respirator types and protection factors), Chapter 11 (noise), Chapter 15 (thermal stressors) and Chapter 16 (toxicology).",
+   "prerequisite_codes": [
+    "7.4",
+    "7.6",
+    "9.2",
+    "9.5",
+    "12.3",
+    "12.4"
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "id": "1.0",
+   "domain": 1,
+   "title": "Module overview",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    17,
+    18
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "1.1",
+   "domain": 1,
+   "title": "Purposes of exposure monitoring",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    18,
+    20
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.2",
+   "domain": 1,
+   "title": "Sampling strategy and similar exposure groups",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    20,
+    21
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.3",
+   "domain": 1,
+   "title": "Sample types by duration",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    21,
+    23
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.4",
+   "domain": 1,
+   "title": "Collecting gases and vapours",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    23,
+    25
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.5",
+   "domain": 1,
+   "title": "Collecting aerosols",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    25,
+    28
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.6",
+   "domain": 1,
+   "title": "The sampling train, pumps and calibration",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    28,
+    30
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.7",
+   "domain": 1,
+   "title": "Planning sample volume",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    30,
+    31
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.8",
+   "domain": 1,
+   "title": "Direct-reading instruments: principles",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    31,
+    32
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.9",
+   "domain": 1,
+   "title": "Direct-reading instruments in use",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    32,
+    34
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.10",
+   "domain": 1,
+   "title": "Field quality assurance and records",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    34,
+    35
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.11",
+   "domain": 1,
+   "title": "Sampling calculations",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    35,
+    37
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.12",
+   "domain": 1,
+   "title": "Choosing a method",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    37,
+    38
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "1.90",
+   "domain": 1,
+   "title": "Applied case and review: compressor seal replacement at a gas plant",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    42,
+    46
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "1.99",
+   "domain": 1,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "2.0",
+   "domain": 2,
+   "title": "Module overview",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    47,
+    48
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "2.1",
+   "domain": 2,
+   "title": "The laboratory's role and choosing a method",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    48,
+    50
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.2",
+   "domain": 2,
+   "title": "Sample preparation",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    50,
+    51
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.3",
+   "domain": 2,
+   "title": "Gas chromatography",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    51,
+    52
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.4",
+   "domain": 2,
+   "title": "High-performance liquid chromatography and ion chromatography",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    52,
+    53
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.5",
+   "domain": 2,
+   "title": "Molecular spectrophotometry",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    53,
+    55
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.6",
+   "domain": 2,
+   "title": "Atomic spectroscopy for metals",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    55,
+    56
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.7",
+   "domain": 2,
+   "title": "Mass spectrometry",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    56,
+    57
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.8",
+   "domain": 2,
+   "title": "Wet chemical and gravimetric methods",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    57,
+    59
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.9",
+   "domain": 2,
+   "title": "Microscopy and diffraction",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    59,
+    61
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.10",
+   "domain": 2,
+   "title": "Detection, quantitation and interferences",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    61,
+    62
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.11",
+   "domain": 2,
+   "title": "Laboratory quality assurance and chain of custody",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    62,
+    65
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.12",
+   "domain": 2,
+   "title": "Reading a laboratory report",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    65,
+    65
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "2.90",
+   "domain": 2,
+   "title": "Applied case and review: welding fume results at a fabrication plant",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    69,
+    72
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "2.99",
+   "domain": 2,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "3.0",
+   "domain": 3,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    73,
+    74
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "3.1",
+   "domain": 3,
+   "title": "Units and calculation skills",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    74,
+    76
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.2",
+   "domain": 3,
+   "title": "Chemistry essentials",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    76,
+    78
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.3",
+   "domain": 3,
+   "title": "Mole, stoichiometry and solutions",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    78,
+    79
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.4",
+   "domain": 3,
+   "title": "Gas laws",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    79,
+    81
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.5",
+   "domain": 3,
+   "title": "Airborne concentration and unit conversions",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    81,
+    82
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.6",
+   "domain": 3,
+   "title": "Non-standard temperature and pressure",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    82,
+    84
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.7",
+   "domain": 3,
+   "title": "Vapour pressure and Raoult's law",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    84,
+    85
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.8",
+   "domain": 3,
+   "title": "Flammable and combustible materials",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    85,
+    88
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.9",
+   "domain": 3,
+   "title": "Reactive materials and chemical compatibility",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    88,
+    89
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.10",
+   "domain": 3,
+   "title": "Biochemistry and biology essentials",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    89,
+    90
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.11",
+   "domain": 3,
+   "title": "Anatomy and physiology for industrial hygiene",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    90,
+    94
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.12",
+   "domain": 3,
+   "title": "General physics",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    94,
+    95
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "3.90",
+   "domain": 3,
+   "title": "Applied case and review: xylene spill in a hospital histology laboratory",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    100,
+    104
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "3.99",
+   "domain": 3,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "4.0",
+   "domain": 4,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    105,
+    106
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "4.1",
+   "domain": 4,
+   "title": "Classes of biological agents",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    106,
+    108
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.2",
+   "domain": 4,
+   "title": "Chain of infection and susceptible groups",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    108,
+    111
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.3",
+   "domain": 4,
+   "title": "Where biohazards occur",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    111,
+    112
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.4",
+   "domain": 4,
+   "title": "Biosafety levels and biological safety cabinets",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    112,
+    116
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.5",
+   "domain": 4,
+   "title": "Bloodborne pathogens",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    116,
+    118
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.6",
+   "domain": 4,
+   "title": "Airborne infectious disease",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    118,
+    119
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.7",
+   "domain": 4,
+   "title": "Dampness, mould and allergens",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    119,
+    121
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.8",
+   "domain": 4,
+   "title": "Legionella and water systems",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    121,
+    122
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.9",
+   "domain": 4,
+   "title": "Bioaerosol and surface sampling",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    122,
+    126
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.10",
+   "domain": 4,
+   "title": "Sanitation, hygiene and disinfection",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    126,
+    128
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.11",
+   "domain": 4,
+   "title": "Controlling biohazards",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    128,
+    129
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "4.90",
+   "domain": 4,
+   "title": "Applied case and review: renovating a water-damaged building with pigeon roosts",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    132,
+    137
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "4.99",
+   "domain": 4,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "5.0",
+   "domain": 5,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    138,
+    139
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "5.1",
+   "domain": 5,
+   "title": "Epidemiology concepts and causation",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    139,
+    141
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.2",
+   "domain": 5,
+   "title": "Measures of disease frequency",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    141,
+    142
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.3",
+   "domain": 5,
+   "title": "Measures of association",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    142,
+    144
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.4",
+   "domain": 5,
+   "title": "Study designs",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    144,
+    146
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.5",
+   "domain": 5,
+   "title": "Bias and confounding",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    146,
+    147
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.6",
+   "domain": 5,
+   "title": "Screening and surveillance tests",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    147,
+    148
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.7",
+   "domain": 5,
+   "title": "Descriptive statistics",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    148,
+    149
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.8",
+   "domain": 5,
+   "title": "Data distributions",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    149,
+    152
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.9",
+   "domain": 5,
+   "title": "Interpreting exposure data",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    152,
+    157
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.10",
+   "domain": 5,
+   "title": "Hypothesis testing and sample size",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    157,
+    162
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.11",
+   "domain": 5,
+   "title": "Censored data and non-detects",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    162,
+    162
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "5.90",
+   "domain": 5,
+   "title": "Applied case and review: a suspected cancer cluster in an office",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    169,
+    174
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "5.99",
+   "domain": 5,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "6.0",
+   "domain": 6,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    175,
+    177
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "6.1",
+   "domain": 6,
+   "title": "Air pollution sources and frameworks",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    177,
+    179
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "6.2",
+   "domain": 6,
+   "title": "Effects of air pollutants",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    179,
+    180
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "6.3",
+   "domain": 6,
+   "title": "Atmospheric dispersion",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    180,
+    188
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "6.4",
+   "domain": 6,
+   "title": "Emission source sampling",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    188,
+    189
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "6.5",
+   "domain": 6,
+   "title": "Ambient and fenceline monitoring",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    189,
+    190
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "6.6",
+   "domain": 6,
+   "title": "Air-cleaning technology",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    190,
+    192
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "6.7",
+   "domain": 6,
+   "title": "Water pollution",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    192,
+    193
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "6.8",
+   "domain": 6,
+   "title": "Hazardous waste",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    193,
+    194
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "6.9",
+   "domain": 6,
+   "title": "Environmental fate and transport",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    194,
+    198
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "6.10",
+   "domain": 6,
+   "title": "Emergency planning and response",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    198,
+    201
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "6.90",
+   "domain": 6,
+   "title": "Applied case and review: benzene at a refinery fence",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    207,
+    213
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "6.99",
+   "domain": 6,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "7.0",
+   "domain": 7,
+   "title": "Module overview",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    214,
+    216
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "7.1",
+   "domain": 7,
+   "title": "Engineering control options",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    216,
+    217
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.2",
+   "domain": 7,
+   "title": "Airflow fundamentals",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    217,
+    218
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.3",
+   "domain": 7,
+   "title": "Static, velocity and total pressure",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    218,
+    219
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.4",
+   "domain": 7,
+   "title": "Dilution ventilation",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    219,
+    223
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.5",
+   "domain": 7,
+   "title": "Local exhaust ventilation",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    223,
+    224
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.6",
+   "domain": 7,
+   "title": "Hoods",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    224,
+    228
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.7",
+   "domain": 7,
+   "title": "Ducts",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    228,
+    229
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.8",
+   "domain": 7,
+   "title": "Fans",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    229,
+    231
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.9",
+   "domain": 7,
+   "title": "Air cleaners and recirculation",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    231,
+    232
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.10",
+   "domain": 7,
+   "title": "Make-up air, HVAC and indoor air quality",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    232,
+    233
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.11",
+   "domain": 7,
+   "title": "Laboratory fume hoods",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    233,
+    234
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.12",
+   "domain": 7,
+   "title": "Ventilation measurement",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    234,
+    235
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.13",
+   "domain": 7,
+   "title": "Commissioning, troubleshooting and maintenance",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    235,
+    235
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "7.90",
+   "domain": 7,
+   "title": "Applied case and review: fume hoods in a teaching laboratory",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    241,
+    245
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "7.99",
+   "domain": 7,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "8.0",
+   "domain": 8,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    246,
+    248
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "8.1",
+   "domain": 8,
+   "title": "Ergonomics scope and MSD risk factors",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    248,
+    249
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "8.2",
+   "domain": 8,
+   "title": "Anatomy relevant to MSDs",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    249,
+    250
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "8.3",
+   "domain": 8,
+   "title": "Anthropometry",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    250,
+    252
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "8.4",
+   "domain": 8,
+   "title": "Biomechanics and the lifting equation",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    252,
+    259
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "8.5",
+   "domain": 8,
+   "title": "Work physiology",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    259,
+    260
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "8.6",
+   "domain": 8,
+   "title": "Human factors engineering",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    260,
+    261
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "8.7",
+   "domain": 8,
+   "title": "Assessment tools and their limits",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    261,
+    264
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "8.8",
+   "domain": 8,
+   "title": "Computer and office workstations",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    264,
+    265
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "8.9",
+   "domain": 8,
+   "title": "Interventions, programmes and follow-up",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    265,
+    266
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "8.90",
+   "domain": 8,
+   "title": "Applied case and review: order picking in a distribution centre",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    271,
+    277
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "8.99",
+   "domain": 8,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "9.0",
+   "domain": 9,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    278,
+    279
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "9.1",
+   "domain": 9,
+   "title": "The risk assessment framework",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    279,
+    283
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.2",
+   "domain": 9,
+   "title": "Occupational exposure limits and their authority",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    283,
+    287
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.3",
+   "domain": 9,
+   "title": "Notations, categories and the TLV Documentation",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    287,
+    288
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.4",
+   "domain": 9,
+   "title": "Adjusting limits for unusual work schedules",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    288,
+    289
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.5",
+   "domain": 9,
+   "title": "Mixtures",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    289,
+    291
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.6",
+   "domain": 9,
+   "title": "Biological exposure indices and biological monitoring",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    291,
+    292
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.7",
+   "domain": 9,
+   "title": "Other guidelines and consensus standards",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    292,
+    293
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.8",
+   "domain": 9,
+   "title": "Agents with no OEL: exposure banding and control banding",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    293,
+    297
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.9",
+   "domain": 9,
+   "title": "The hierarchy of controls and the risk-reduction decision",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    297,
+    298
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.10",
+   "domain": 9,
+   "title": "Hazard communication",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    298,
+    302
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.11",
+   "domain": 9,
+   "title": "Worker training",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    302,
+    303
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.12",
+   "domain": 9,
+   "title": "Communicating risk, uncertainty and recommendations",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    303,
+    303
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "9.90",
+   "domain": 9,
+   "title": "Applied case and review: a new compound in a pharmaceutical pilot plant",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    308,
+    314
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "9.99",
+   "domain": 9,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3",
+    "D3T1"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "10.0",
+   "domain": 10,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    315,
+    316
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "10.1",
+   "domain": 10,
+   "title": "Management systems and policy",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    316,
+    319
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.2",
+   "domain": 10,
+   "title": "Organisation and accountability",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    319,
+    321
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.3",
+   "domain": 10,
+   "title": "Planning, priorities and resources",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    321,
+    323
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.4",
+   "domain": 10,
+   "title": "Core programme elements",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    323,
+    325
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.5",
+   "domain": 10,
+   "title": "Records and data management",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    325,
+    327
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.6",
+   "domain": 10,
+   "title": "Auditing programmes",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    327,
+    331
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.7",
+   "domain": 10,
+   "title": "Investigations and exposure reconstruction",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    331,
+    332
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.8",
+   "domain": 10,
+   "title": "Performance measures",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    332,
+    335
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.9",
+   "domain": 10,
+   "title": "Decision making and risk communication",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    335,
+    336
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.10",
+   "domain": 10,
+   "title": "Contractors and management of change",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    336,
+    338
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.11",
+   "domain": 10,
+   "title": "Professional ethics",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    338,
+    340
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "10.90",
+   "domain": 10,
+   "title": "Applied case and review: a programme after a merger",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": [
+    345,
+    350
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "10.99",
+   "domain": 10,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D2T2",
+    "D2T3",
+    "D3T1",
+    "D3T2"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "11.0",
+   "domain": 11,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    351,
+    352
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "11.1",
+   "domain": 11,
+   "title": "Physics of sound",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    352,
+    353
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.2",
+   "domain": 11,
+   "title": "Decibels",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    353,
+    355
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.3",
+   "domain": 11,
+   "title": "Weighting and octave bands",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    355,
+    356
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.4",
+   "domain": 11,
+   "title": "Sound propagation",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    356,
+    357
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.5",
+   "domain": 11,
+   "title": "Health effects of noise",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    357,
+    358
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.6",
+   "domain": 11,
+   "title": "Exposure criteria, dose and TWA",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    358,
+    361
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.7",
+   "domain": 11,
+   "title": "Measuring noise",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    361,
+    363
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.8",
+   "domain": 11,
+   "title": "Engineering noise control",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    363,
+    365
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.9",
+   "domain": 11,
+   "title": "Hearing protectors",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    365,
+    367
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.10",
+   "domain": 11,
+   "title": "Hearing conservation and audiometry",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    367,
+    370
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.11",
+   "domain": 11,
+   "title": "Vibration",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    370,
+    372
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "11.90",
+   "domain": 11,
+   "title": "Applied case and review: a canning line that keeps getting louder",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    377,
+    383
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "11.99",
+   "domain": 11,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "12.0",
+   "domain": 12,
+   "title": "Module overview",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    384,
+    385
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "12.1",
+   "domain": 12,
+   "title": "Administrative and work-practice controls",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    385,
+    387
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.2",
+   "domain": 12,
+   "title": "PPE programmes and hazard assessment",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    387,
+    388
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.3",
+   "domain": 12,
+   "title": "Respirator types",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    388,
+    392
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.4",
+   "domain": 12,
+   "title": "Protection factors and selection",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    392,
+    394
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.5",
+   "domain": 12,
+   "title": "Cartridge change schedules",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    394,
+    395
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.6",
+   "domain": 12,
+   "title": "Fit testing",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    395,
+    397
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.7",
+   "domain": 12,
+   "title": "Respirator programme administration",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    397,
+    399
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.8",
+   "domain": 12,
+   "title": "Breathing air",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    399,
+    400
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.9",
+   "domain": 12,
+   "title": "Chemical protective clothing",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    400,
+    404
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.10",
+   "domain": 12,
+   "title": "Glove selection",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    404,
+    405
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.11",
+   "domain": 12,
+   "title": "Eye and face protection",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    405,
+    406
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "12.90",
+   "domain": 12,
+   "title": "Applied case and review: coating a ballast tank in a shipyard",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    410,
+    414
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "12.99",
+   "domain": 12,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "13.0",
+   "domain": 13,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    415,
+    416
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "13.1",
+   "domain": 13,
+   "title": "Radioactivity and decay modes",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    416,
+    417
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.2",
+   "domain": 13,
+   "title": "Radiation types and sources",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    417,
+    418
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.3",
+   "domain": 13,
+   "title": "Activity and half-life",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    418,
+    419
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.4",
+   "domain": 13,
+   "title": "Interaction and attenuation",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    419,
+    421
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.5",
+   "domain": 13,
+   "title": "Dose quantities and units",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    421,
+    422
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.6",
+   "domain": 13,
+   "title": "Biological effects",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    422,
+    424
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.7",
+   "domain": 13,
+   "title": "Dose limits and frameworks",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    424,
+    426
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.8",
+   "domain": 13,
+   "title": "Detection and surveys",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    426,
+    429
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.9",
+   "domain": 13,
+   "title": "Time, distance and shielding",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    429,
+    431
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.10",
+   "domain": 13,
+   "title": "Internal exposure and radon",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    431,
+    432
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.11",
+   "domain": 13,
+   "title": "Radiation safety programmes",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    432,
+    432
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "13.90",
+   "domain": 13,
+   "title": "Applied case and review: a radioactive source in the scrap yard",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    436,
+    441
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "13.99",
+   "domain": 13,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "14.0",
+   "domain": 14,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    442,
+    443
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "14.1",
+   "domain": 14,
+   "title": "The electromagnetic spectrum",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    443,
+    445
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "14.2",
+   "domain": 14,
+   "title": "Static fields",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    445,
+    445
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "14.3",
+   "domain": 14,
+   "title": "ELF and sub-RF fields",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    445,
+    446
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "14.4",
+   "domain": 14,
+   "title": "Radiofrequency and microwave radiation",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    446,
+    449
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "14.5",
+   "domain": 14,
+   "title": "Ultraviolet radiation",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    449,
+    450
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "14.6",
+   "domain": 14,
+   "title": "Visible light and blue light",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    450,
+    451
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "14.7",
+   "domain": 14,
+   "title": "Infrared radiation",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    451,
+    451
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "14.8",
+   "domain": 14,
+   "title": "Lasers",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    451,
+    456
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "14.9",
+   "domain": 14,
+   "title": "Illumination",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    456,
+    456
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "14.10",
+   "domain": 14,
+   "title": "Instruments and controls",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    456,
+    457
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "14.90",
+   "domain": 14,
+   "title": "Applied case and review: a contractor on a crowded rooftop",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    461,
+    465
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "14.99",
+   "domain": 14,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "15.0",
+   "domain": 15,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    466,
+    467
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "15.1",
+   "domain": 15,
+   "title": "Thermoregulation and heat balance",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    467,
+    469
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "15.2",
+   "domain": 15,
+   "title": "Heat-related illness and first response",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    469,
+    472
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "15.3",
+   "domain": 15,
+   "title": "Individual risk factors and acclimatization",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    472,
+    473
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "15.4",
+   "domain": 15,
+   "title": "Measuring the thermal environment",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    473,
+    475
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "15.5",
+   "domain": 15,
+   "title": "Metabolic rate and clothing",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    475,
+    477
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "15.6",
+   "domain": 15,
+   "title": "Heat stress criteria and strain monitoring",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    477,
+    483
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "15.7",
+   "domain": 15,
+   "title": "Heat stress controls",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    483,
+    484
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "15.8",
+   "domain": 15,
+   "title": "Heat stress management programmes",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    484,
+    485
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "15.9",
+   "domain": 15,
+   "title": "Cold stress and injuries",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    485,
+    488
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "15.10",
+   "domain": 15,
+   "title": "Evaluating and controlling cold",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    488,
+    490
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "15.90",
+   "domain": 15,
+   "title": "Applied case and review: harvest season in a commercial greenhouse",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    495,
+    499
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "15.99",
+   "domain": 15,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "16.0",
+   "domain": 16,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    500,
+    501
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "16.1",
+   "domain": 16,
+   "title": "Dose and response",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    501,
+    504
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.2",
+   "domain": 16,
+   "title": "Acute and chronic exposure, latency and reversibility",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    504,
+    505
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.3",
+   "domain": 16,
+   "title": "Routes of entry",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    505,
+    506
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.4",
+   "domain": 16,
+   "title": "Toxicokinetics: absorption, distribution, metabolism and excretion",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    506,
+    511
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.5",
+   "domain": 16,
+   "title": "Aerosol deposition and clearance",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    511,
+    514
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.6",
+   "domain": 16,
+   "title": "Mode of action and target organs",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    514,
+    516
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.7",
+   "domain": 16,
+   "title": "The major classes of workplace toxicants",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    516,
+    518
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.8",
+   "domain": 16,
+   "title": "Mixtures",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    518,
+    520
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.9",
+   "domain": 16,
+   "title": "Carcinogens and mutagens",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    520,
+    524
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.10",
+   "domain": 16,
+   "title": "Reproductive and developmental hazards",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    524,
+    526
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.11",
+   "domain": 16,
+   "title": "Toxicity testing and the evidence base",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    526,
+    528
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.12",
+   "domain": 16,
+   "title": "Symptomatology and biological monitoring",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    528,
+    530
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "16.90",
+   "domain": 16,
+   "title": "Applied case and review: a neuropathy cluster at a printing plant",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": [
+    537,
+    543
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "16.99",
+   "domain": 16,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T4",
+    "D2T1"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  },
+  {
+   "id": "17.0",
+   "domain": 17,
+   "title": "Module overview",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    544,
+    546
+   ],
+   "required": false,
+   "kind": "opener"
+  },
+  {
+   "id": "17.1",
+   "domain": 17,
+   "title": "Process-based hazard recognition",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    546,
+    549
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.2",
+   "domain": 17,
+   "title": "Confined space entry",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    549,
+    554
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.3",
+   "domain": 17,
+   "title": "Welding and cutting",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    554,
+    560
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.4",
+   "domain": 17,
+   "title": "Spray painting and coatings",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    560,
+    564
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.5",
+   "domain": 17,
+   "title": "Abrasive blasting",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    564,
+    567
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.6",
+   "domain": 17,
+   "title": "Vapour degreasing",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    567,
+    570
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.7",
+   "domain": 17,
+   "title": "Foundry operations",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    570,
+    574
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.8",
+   "domain": 17,
+   "title": "Metalworking fluids and electroplating",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    574,
+    576
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.9",
+   "domain": 17,
+   "title": "Hazardous waste remediation and emergency response",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    576,
+    582
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.10",
+   "domain": 17,
+   "title": "Indoor environments",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    582,
+    583
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.11",
+   "domain": 17,
+   "title": "Sector profiles outside heavy industry",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    583,
+    585
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.12",
+   "domain": 17,
+   "title": "Process exposure mapping",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    585,
+    586
+   ],
+   "required": true,
+   "kind": "section"
+  },
+  {
+   "id": "17.90",
+   "domain": 17,
+   "title": "Applied case and review: refurbishing a clarifier tank at a water treatment works",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": [
+    593,
+    600
+   ],
+   "required": true,
+   "kind": "case_review"
+  },
+  {
+   "id": "17.99",
+   "domain": 17,
+   "title": "Chapter quiz",
+   "objectives": [
+    "D1T1",
+    "D1T2",
+    "D1T3",
+    "D1T4",
+    "D2T1",
+    "D2T2",
+    "D2T3"
+   ],
+   "prerequisite": false,
+   "pages": null,
+   "required": true,
+   "kind": "quiz",
+   "quiz": {
+    "items": 10,
+    "pool_min": 20,
+    "pass_percent": 70
+   }
+  }
+ ],
+ "validation": {
+  "modules": 17,
+  "sections": 190,
+  "worked_examples": 112,
+  "applied_cases": 17,
+  "hours": 40,
+  "issues": []
+ }
+}

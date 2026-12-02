@@ -29,6 +29,8 @@ export type StudyCourseProfile = {
   markOwner: string;
   /** Short name of that body, used in "X does not issue this record". */
   markOwnerShort: string;
+  /** Hint under the certificate name field (default mentions PMI). */
+  certificateNameHint?: string;
   /** Where learners check exam policies, e.g. "bcsp.org". */
   policySite: string;
   /** What a top-level group is called: "Domain" (exam domains) or "Module" (course modules). */
@@ -106,6 +108,30 @@ const PROFILES: Record<string, StudyCourseProfile> = {
     objectiveLabel: "ECO",
     certificate: true,
   },
+};
+
+/** CIH Self Paced Study Course (docs/CIH-STUDY-COURSE.md). Study domains are the 17 modules; chapters are guide sections. */
+PROFILES["CIH-SPS"] = {
+  code: "CIH-SPS",
+  examMark: "CIH®",
+  blueprint: "Blueprint",
+  guideName: "the iParkar CIH® Exam Study Guide, Edition 1 (December 2026)",
+  overview: () =>
+    "All 17 BGC subject areas, taught module by module from the iParkar CIH® Exam Study Guide (Edition 1). Each module follows the guide's sections (1.1 … 17.12), with 112 worked calculations you can step through, a knowledge check after every section, an applied case and a review. We recommend starting with 3 Basic Science and 16 Toxicology, then 1, 2, 5 and 9, then the rest in any order. Chapter length does not imply exam weighting: Domain I Exposure Assessment 50%, Domain II Controls 35%, Domain III Risk Management 15%. TLVs and BEIs are quoted from the 2025 ACGIH book; check them against the current edition before use in practice.",
+  practiceNote: "Knowledge checks are original items, not actual exam items.",
+  separateFrom: "the CIH practice exams",
+  betaSource: "the iParkar CIH® Exam Study Guide",
+  startHint: "Start with module 3 (Basic Science) and module 16 (Toxicology), or open any module.",
+  markOwner: "the Board for Global EHS Credentialing (BGC)",
+  markOwnerShort: "BGC",
+  certificateNameHint: "for example as on your ID or your BGC application",
+  policySite: "gobgc.org",
+  unit: "Module",
+  weightLabel: (w) => `${Number(w)} hour${Number(w) === 1 ? "" : "s"}`,
+  weightsLead: () =>
+    "Module hours share the course's 40 designed contact hours (4.0 CEU) in proportion to chapter length. Chapter-to-task mappings are editorial, as the guide states.",
+  objectiveLabel: "Blueprint",
+  certificate: true,
 };
 
 const NEUTRAL: StudyCourseProfile = {

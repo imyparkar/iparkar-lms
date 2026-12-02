@@ -5,7 +5,11 @@
 const PROVIDER = "Contact hours and CEU are provider-issued by iParkar Learning.";
 const STUDY_BODY = "has completed every required chapter of the self-paced online course";
 
-export type CourseText = { bodyLine: string; subtitle?: string; breakdownLabel?: string; breakdownNames?: Record<string, string>; footnote: string };
+export type CourseText = {
+  bodyLine: string; subtitle?: string; breakdownLabel?: string; breakdownNames?: Record<string, string>; footnote: string;
+  /** Accent for the "CERTIFICATE OF COMPLETION" heading and rule (default: the template's rose). */
+  accent?: string;
+};
 
 export const COURSE_TEXT: Record<string, CourseText> = {
   SAT: {
@@ -24,6 +28,13 @@ export const COURSE_TEXT: Record<string, CourseText> = {
     bodyLine: STUDY_BODY,
     subtitle: "Study course for the BCSP Associate Safety Professional (ASP®) examination",
     footnote: `${PROVIDER} ASP® is a registered mark of the Board of Certified Safety Professionals (BCSP), which does not endorse or issue this certificate.`,
+  },
+  // CIH Self Paced Study Course (brief §9.2, owner decisions D1 and D3 of 2 Dec 2026). Coral is the CIH colour.
+  "CIH-SPS": {
+    bodyLine: "has successfully completed the self-paced course",
+    subtitle: "17 modules aligned to the BGC CIH Exam Blueprint (1 April 2022)",
+    accent: "#f64932",
+    footnote: "Issued by iParkar Learning. This is a certificate of completion of an independent iParkar Learning course. It is not a qualification or credential awarded by BGC. 1 CEU = 10 contact hours of designed study. CIH® is a registered mark of the Board for Global EHS Credentialing (BGC), which has not reviewed or endorsed this course. ACGIH®, TLV® and BEI® are registered trademarks of the American Conference of Governmental Industrial Hygienists. Knowledge checks are original items, not actual exam items.",
   },
   "CSP-SPS": {
     bodyLine: STUDY_BODY,

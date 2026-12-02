@@ -25,6 +25,8 @@ export function checkoutUrl(courseCode: string): string | null {
     "CSP-SPS": process.env.NEXT_PUBLIC_CHECKOUT_URL_CSP_SPS,
     // PMP® Exam Prep Course (self-paced, 35 hours).
     "PMP-SPS": process.env.NEXT_PUBLIC_CHECKOUT_URL_PMP_SPS,
+    // CIH Self Paced Study Course — separate from the CIH practice-exam package.
+    "CIH-SPS": process.env.NEXT_PUBLIC_CHECKOUT_URL_CIH_SPS,
   };
   return map[courseCode] || null;
 }

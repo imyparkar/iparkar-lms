@@ -3,6 +3,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/session";
 import type { ImportItem } from "@/lib/import/itemBank";
+import { reissueCertificate } from "@/lib/certificates/issue";
+import { sendCertificateReissueEmail } from "@/lib/certificates/email";
 
 /**
  * Admin server actions. requireAdmin() is a convenience check; every RPC
@@ -169,10 +171,49 @@ export async function updateIndicators(form: FormData) {
 /** Study course (My learning) access from Students & access. */
 export async function grantStudyAccess(form: FormData) {
   const days = Math.max(0, Math.floor(Number(form.get("days") || 0)));
-  const res = await call("admin_study_grant_access", {
+  let res = await call("admin_study_grant_access", {
     p_user: form.get("user_id"), p_course_code: form.get("course_code"), p_days: days, p_note: form.get("note") || null,
   }, ["/admin/students", "/admin/study"]);
+  // D7 (CIH-SPS): an admin grant counts as trial for the certificate unless "Certificate eligible" is ticked.
+  // The flag is always written, so re-granting without the tick also clears it.
+  const enrollment = (res.data as { enrollment_id?: string } | undefined)?.enrollment_id;
+  if (res.ok && enrollment) {
+    const on = form.get("certificate_eligible") === "on";
+    res = await call("admin_study_set_certificate_eligible", {
+      p_enrollment: enrollment, p_on: on, p_reason: String(form.get("note") || (on ? "Granted as certificate-eligible" : "Granted as trial-equivalent access")),
+    }, ["/admin/students"]);
+  }
   redirect(`/admin/students?q=${encodeURIComponent(String(form.get("q") ?? ""))}&${res.ok ? "notice=Study access granted" : `error=${encodeURIComponent(res.error ?? "")}`}`);
+}
+
+/** D7: mark an existing admin grant as certificate-eligible, or remove that. */
+export async function setCertificateEligible(form: FormData) {
+  const res = await call("admin_study_set_certificate_eligible", {
+    p_enrollment: form.get("enrollment_id"), p_on: form.get("on") === "1", p_reason: form.get("reason") || "",
+  }, ["/admin/students"]);
+  redirect(`/admin/students?q=${encodeURIComponent(String(form.get("q") ?? ""))}&${res.ok ? "notice=Certificate eligibility updated" : `error=${encodeURIComponent(res.error ?? "")}`}`);
+}
+
+/** Revoke or reinstate an issued study-course certificate (verification then shows it as revoked). */
+export async function setCertificateRevoked(form: FormData) {
+  const res = await call("admin_study_revoke_certificate", {
+    p_code: form.get("certificate_code"), p_revoke: form.get("revoke") === "1", p_reason: form.get("reason") || "",
+  }, ["/admin/students"]);
+  redirect(`/admin/students?q=${encodeURIComponent(String(form.get("q") ?? ""))}&${res.ok ? `notice=Certificate ${form.get("revoke") === "1" ? "revoked" : "reinstated"}` : `error=${encodeURIComponent(res.error ?? "")}`}`);
+}
+
+/** Name correction: same code, completion date and date of issue; new PDF; logged (brief §9.3). */
+export async function reissueCertificateName(form: FormData) {
+  const { supabase } = await requireAdmin();
+  const q = encodeURIComponent(String(form.get("q") ?? ""));
+  const res = await reissueCertificate(supabase, String(form.get("certificate_code") ?? ""), form.get("name"), form.get("name_confirm"),
+    String(form.get("reason") ?? ""));
+  let emailed = false;
+  if (res.ok) {
+    if (res.email) emailed = await sendCertificateReissueEmail({ to: res.email, name: res.name, course: res.course_code, code: res.certificate_code });
+    revalidatePath("/admin/students");
+  }
+  redirect(`/admin/students?q=${q}&${res.ok ? `notice=${encodeURIComponent(`Certificate ${res.certificate_code} reissued: ${res.previous_name} → ${res.name}${emailed ? ". The learner has been emailed" : ". No email was sent; tell the learner yourself"}`)}` : `error=${encodeURIComponent(res.message)}`}`);
 }
 
 export async function revokeStudyAccess(form: FormData) {

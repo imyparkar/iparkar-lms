@@ -13,6 +13,8 @@ export default {
         marigold: "#ffb110",
         action: "#0075de",
         coral: "#f64932",
+        // CIH tint (the one colour the CIH-SPS brief adds; iparkar.com .px-theme--cih)
+        "coral-tint": "#fee7e3",
         paper: "#f6f5f4",
         ink: {
           DEFAULT: "#000000",

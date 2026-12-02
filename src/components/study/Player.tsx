@@ -6,6 +6,7 @@ import type { Missing, ProgressSummary, StudyActivity, StudyChapter, StudySectio
 import { STATUS_LABEL, pct } from "@/lib/study/types";
 import { StudyBlock, provenance } from "./Blocks";
 import { ActivityCard } from "./Activity";
+import { ChapterQuiz } from "./Quiz";
 import { ProgressMeter, StatusPill } from "./Progress";
 import { useStudySync } from "./useStudySync";
 import { Calculator } from "@/components/exam/Calculator";
@@ -268,8 +269,10 @@ export function Player({ userId, courseSlug, courseTitle, data, outline, startSe
     const parts: string[] = [];
     if (ms?.state === "not_opened") parts.push("open it");
     if (ms) parts.push("mark it as studied");
+    const quiz = acts.find((a) => a.state === "quiz_not_passed");
+    if (quiz) parts.push(`pass the chapter quiz (${quiz.pass_percent ?? 70}% or more)`);
     const answer = acts.filter((a) => a.state === "not_attempted").length;
-    const read = acts.length - answer;
+    const read = acts.length - answer - (quiz ? 1 : 0);
     if (answer) parts.push(`answer ${answer} ${answer === 1 ? "activity" : "activities"}`);
     if (read) parts.push(`read the feedback on ${read} ${read === 1 ? "activity" : "activities"}`);
     return [{ code: sec.code, text: `Section ${i + 1}, ${sec.title}: ${parts.join(", ")}` }];
@@ -281,7 +284,8 @@ export function Player({ userId, courseSlug, courseTitle, data, outline, startSe
   const toggleIndex = () => (wide ? setPref("index", !indexOpen) : setDrawer((d) => !d));
   const pageLabel = page.kind === "intro" ? "Chapter introduction" : page.kind === "finish" ? "Finish chapter" : `Section ${page.n} of ${sections.length}`;
   const hint = page.kind === "section" && section
-    ? section.acknowledged ? (sectionTodo(section.code) ? "Activities still to answer on this page" : "Studied") : "Mark as studied when you're done"
+    ? section.blocks.some((b) => b.type === "quiz") ? (sectionTodo(section.code) ? `Pass mark ${missing.activities.find((x) => x.state === "quiz_not_passed")?.pass_percent ?? 70}%` : "Quiz passed")
+    : section.acknowledged ? (sectionTodo(section.code) ? "Activities still to answer on this page" : "Studied") : "Mark as studied when you're done"
     : page.kind === "finish" ? (status === "completed" ? "Chapter completed" : ready ? "Ready to finish" : `${missingLines.length} ${missingLines.length === 1 ? "section" : "sections"} still to do`) : "";
   const nextChapterHref = chapter.next ? `/study/${courseSlug}/${chapter.next}` : null;
 
@@ -447,6 +451,9 @@ export function Player({ userId, courseSlug, courseTitle, data, outline, startSe
     </div>
   );
 
+  // The quiz page is scored by the server (pass mark), so it has no "Mark as studied" box.
+  const isQuizSection = !!section?.blocks.some((b) => b.type === "quiz");
+  const hasQuiz = sections.some((s) => s.blocks.some((b) => b.type === "quiz"));
   const sectionPage = section && (
     <article aria-labelledby="section-title" className="mx-auto w-full min-w-0 max-w-reading break-words px-5 py-8 sm:px-10 sm:py-11">
       <p className="text-body-sm font-medium text-graphite">Chapter {chapter.code} · Section {page.n} of {sections.length}{section.est_minutes ? ` · about ${section.est_minutes} min` : ""}</p>
@@ -464,21 +471,22 @@ export function Player({ userId, courseSlug, courseTitle, data, outline, startSe
       </div>
 
       <div className="mt-7 space-y-5">
-        {section.blocks.map((b, i) => <StudyBlock key={i} block={b} renderActivity={renderActivity(section)} />)}
+        {section.blocks.map((b, i) => <StudyBlock key={i} block={b} renderActivity={renderActivity(section)} onCalculator={desktop ? () => setCalcOpen(true) : undefined}
+          renderQuiz={() => <ChapterQuiz chapterId={chapter.id} call={call} onMissing={setMissing} chapterHref={(code) => `/study/${courseSlug}/${code}`} onCalculator={desktop ? () => setCalcOpen(true) : undefined} />} />)}
       </div>
 
       {provenance(section.blocks) && (
         <p className="mt-6 text-body-sm text-graphite">Drawn from {profile.guideName}, {provenance(section.blocks)}. {profile.practiceNote}</p>
       )}
 
-      <div className={`mt-8 rounded-card p-5 ${section.acknowledged ? "bg-sky-tint" : "border border-hairline bg-paper"}`}>
+      {!isQuizSection && <div className={`mt-8 rounded-card p-5 ${section.acknowledged ? "bg-sky-tint" : "border border-hairline bg-paper"}`}>
         {section.acknowledged
           ? <p className="text-body text-ink"><span className="font-semibold">Section studied.</span> You can come back to it at any time.</p>
           : <>
               <p className="text-body text-charcoal">When you have worked through this section, mark it as studied. This is your own record of study; it doesn&apos;t test you. Moving on with <b>Next</b> doesn&apos;t mark it for you.</p>
               <button type="button" className="btn-dark mt-3" onClick={acknowledge} disabled={busy || !section.opened}>Mark section as studied</button>
             </>}
-      </div>
+      </div>}
     </article>
   );
 
@@ -493,7 +501,9 @@ export function Player({ userId, courseSlug, courseTitle, data, outline, startSe
           <p className="mt-4 text-body text-graphite">You completed chapter {chapter.code}. It stays open for review.</p>
         ) : (
           <>
-            <p className="mt-4 text-body text-graphite">A chapter is complete when every section is marked as studied and every required activity has been answered with its feedback read. Right or wrong answers both count: activities are practice, not a pass mark.</p>
+            <p className="mt-4 text-body text-graphite">{hasQuiz
+              ? "This chapter is complete when you pass the chapter quiz. Your best score counts, and you can retake it as often as you like."
+              : "A chapter is complete when every section is marked as studied and every required activity has been answered with its feedback read. Right or wrong answers both count: activities are practice, not a pass mark."}</p>
             {missingLines.length > 0 ? (
               <div className="mt-4">
                 <p className="text-body-sm font-semibold text-ink" id="finish-missing">Still to do in {missingLines.length} {missingLines.length === 1 ? "section" : "sections"}</p>
@@ -593,7 +603,7 @@ export function Player({ userId, courseSlug, courseTitle, data, outline, startSe
             <span className="ml-1 hidden text-body-sm font-medium text-graphite md:inline">{pageLabel} · page {pi + 1} of {pages.length}</span>
             <span className="flex-1" />
             <span className="hidden text-body-sm text-graphite lg:inline">{hint}</span>
-            {section && !section.acknowledged && (
+            {section && !section.acknowledged && !isQuizSection && (
               <button type="button" className="btn-outline" onClick={acknowledge} disabled={busy || !section.opened}>Mark as studied</button>
             )}
             <button type="button" className="btn-text" onClick={() => goIndex(pi - 1)} disabled={pi === 0}>{Icon.prev}Back</button>

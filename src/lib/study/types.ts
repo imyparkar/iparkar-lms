@@ -66,7 +66,7 @@ export type StudySection = {
 export type Missing = {
   has_content: boolean;
   sections: { code: string; title: string; state: "not_opened" | "not_acknowledged" }[];
-  activities: { code: string; section: string; state: "not_attempted" | "feedback_not_viewed" }[];
+  activities: { code: string; section: string; state: "not_attempted" | "feedback_not_viewed" | "quiz_not_passed"; pass_percent?: number }[];
 };
 export type StudyChapter = {
   ok: true;
