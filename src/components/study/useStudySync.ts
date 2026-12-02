@@ -12,13 +12,21 @@ import { getBrowserClient } from "@/lib/supabase/client";
  *   mirrored to localStorage under a key scoped to the signed-in learner, coalesced
  *   (the newest write per target wins) and flushed in order. Buffers belonging to any
  *   other account on this browser are discarded on load, so state never leaks across
- *   accounts; sign-out discards them too (see SignOutCleanup).
+ *   accounts. Signing out with the button discards them (SignOutForm); the idle sign-out
+ *   first drains the queue and keeps this learner's buffers, so nothing typed is lost.
+ * - Drafts of written answers (applied cases) are kept under `draftKey`, in the same
+ *   per-learner namespace, until the answer is submitted.
  */
 export type SaveState = { state: "idle" | "saving" | "saved" | "error" | "expired"; message?: string };
 type Pending = { key: string; fn: string; args: Record<string, unknown> };
 
 export const STUDY_STORE_PREFIX = "iparkar:study:";
 const storeKey = (userId: string) => `${STUDY_STORE_PREFIX}${userId}:pending`;
+/** localStorage key for an unsent written answer to one activity. */
+export const draftKey = (userId: string, activityId: string) => `${STUDY_STORE_PREFIX}${userId}:draft:${activityId}`;
+/** Fired by the idle sign-out before it leaves; listeners pass promises to `waitUntil`. */
+export const BEFORE_SIGNOUT = "iparkar:before-signout";
+export type BeforeSignOut = CustomEvent<{ waitUntil: (p: Promise<unknown>) => void }>;
 
 function read(userId: string): Pending[] {
   try { return JSON.parse(window.localStorage.getItem(storeKey(userId)) ?? "[]"); } catch { return []; }
@@ -44,7 +52,7 @@ export function useStudySync(userId: string) {
     try {
       for (let i = window.localStorage.length - 1; i >= 0; i--) {
         const k = window.localStorage.key(i);
-        if (k?.startsWith(STUDY_STORE_PREFIX) && k !== storeKey(userId)) window.localStorage.removeItem(k);
+        if (k?.startsWith(STUDY_STORE_PREFIX) && !k.startsWith(`${STUDY_STORE_PREFIX}${userId}:`)) window.localStorage.removeItem(k);
       }
     } catch { /* ignore */ }
     queue.current = read(userId);
@@ -100,7 +108,19 @@ export function useStudySync(userId: string) {
     if (queue.current.length) void flush();
     const online = () => { backoff.current = 1000; void flush(); };
     window.addEventListener("online", online);
-    return () => window.removeEventListener("online", online);
+    // Idle sign-out: send whatever is still queued before the session ends.
+    const drain = async () => {
+      for (let i = 0; i < 20 && queue.current.length; i++) {
+        await flush();
+        if (queue.current.length) await new Promise((r) => setTimeout(r, 200));
+      }
+    };
+    const beforeSignOut = (e: Event) => (e as BeforeSignOut).detail?.waitUntil(drain());
+    window.addEventListener(BEFORE_SIGNOUT, beforeSignOut);
+    return () => {
+      window.removeEventListener("online", online);
+      window.removeEventListener(BEFORE_SIGNOUT, beforeSignOut);
+    };
   }, [flush]);
 
   /** A call whose result the learner is waiting for. Retries transient failures twice. */

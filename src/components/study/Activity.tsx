@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { ActivityFeedback, StudyActivity } from "@/lib/study/types";
 import { StudyText } from "./StudyText";
 
@@ -22,12 +22,23 @@ function correctText(a: StudyActivity, correct: Record<string, unknown>) {
  * button, which is what the server counts for chapter completion. Wrong answers
  * get an explanation, a link back to the lesson and a retry; there is no score gate.
  */
-export function ActivityCard({ activity, sectionOpen, onSubmit, onFeedbackRead, onReview }: {
+function readDraft(key?: string) {
+  if (!key) return "";
+  try { return window.localStorage.getItem(key) ?? ""; } catch { return ""; }
+}
+function writeDraft(key: string | undefined, text: string) {
+  if (!key) return;
+  try { if (text.trim()) window.localStorage.setItem(key, text); else window.localStorage.removeItem(key); } catch { /* storage unavailable */ }
+}
+
+export function ActivityCard({ activity, sectionOpen, onSubmit, onFeedbackRead, onReview, draftKey }: {
   activity: StudyActivity;
   sectionOpen: boolean;
   onSubmit: (a: StudyActivity, response: Record<string, unknown>) => Promise<Result>;
   onFeedbackRead: (attemptId: string) => Promise<void>;
   onReview: (sectionCode: string) => void;
+  /** Where an unsent written answer is kept on this device (self-check activities only). */
+  draftKey?: string;
 }) {
   const a = activity;
   const uid = useId();
@@ -40,6 +51,9 @@ export function ActivityCard({ activity, sectionOpen, onSubmit, onFeedbackRead, 
   const [value, setValue] = useState("");
   const [text, setText] = useState("");
   const self = a.kind === "self_check";
+  const keep = self ? draftKey : undefined;
+  // Restore an unsent written answer after a reload or sign-in (read after mount: localStorage is client-only).
+  useEffect(() => { const d = readDraft(keep); if (d) setText(d); }, [keep]);
   const [order, setOrder] = useState<string[]>(() => (a.spec.items ?? []).map((i) => i.id));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -63,6 +77,7 @@ export function ActivityCard({ activity, sectionOpen, onSubmit, onFeedbackRead, 
     setBusy(true); setError(null);
     try {
       const res = await onSubmit(a, r);
+      writeDraft(keep, "");
       setResult({ ...res, response: r });
       setRetrying(false);
       setViewed(false);
@@ -128,8 +143,8 @@ export function ActivityCard({ activity, sectionOpen, onSubmit, onFeedbackRead, 
             {self && (
               <div>
                 <label htmlFor={`${uid}-t`} className="field-label">Your answer</label>
-                <textarea id={`${uid}-t`} className="field-input min-h-[96px]" maxLength={3000} value={text} onChange={(e) => setText(e.target.value)} aria-describedby={`${uid}-sh`} />
-                <p id={`${uid}-sh`} className="mt-1 text-body-sm text-graphite">Write your answer before you look. It is saved for you and is not marked.
+                <textarea id={`${uid}-t`} className="field-input min-h-[96px]" maxLength={3000} value={text} onChange={(e) => { setText(e.target.value); writeDraft(keep, e.target.value); }} aria-describedby={`${uid}-sh`} />
+                <p id={`${uid}-sh`} className="mt-1 text-body-sm text-graphite">Write your answer before you look. Your draft is kept on this device as you type; once you submit, it is saved to your account. It is not marked.
                   {" "}<span>{(() => { const n = text.trim() ? text.trim().split(/\s+/).length : 0; return `${n} ${n === 1 ? "word" : "words"}.`; })()}</span></p>
               </div>
             )}

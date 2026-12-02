@@ -51,11 +51,6 @@ export function StepReveal({ block, onCalculator }: { block: WE; onCalculator?: 
             <dd className="min-w-0 text-body text-charcoal"><StudyText md={block.find} /></dd>
           </div>
         )}
-        {shown === 0 && (
-          <div className="px-5 py-4">
-            <p className="text-body-sm text-graphite"><strong className="font-semibold text-ink">Try it first.</strong> Work it out on paper{onCalculator ? " or with the calculator" : ""}, then reveal the working one step at a time.</p>
-          </div>
-        )}
         {block.steps.slice(0, stepsShown).map((st, i) => (
           <div key={i} className="grid gap-1 px-5 py-3 sm:grid-cols-[150px_1fr] sm:gap-4">
             <dt className="text-body-sm font-semibold text-ink">{st.label === "·" ? <span className="sr-only">Step {i + 1}</span> : <><span className="text-slate">{i + 1}.</span> <StudyText md={st.label} /></>}</dt>
@@ -69,6 +64,12 @@ export function StepReveal({ block, onCalculator }: { block: WE; onCalculator?: 
           </div>
         )}
       </dl>
+      {/* Outside the <dl>: a definition list may hold only dt/dd groups (axe definition-list). */}
+      {shown === 0 && (
+        <div className="border-t border-hairline px-5 py-4">
+          <p className="text-body-sm text-graphite"><strong className="font-semibold text-ink">Try it first.</strong> Work it out on paper{onCalculator ? " or with the calculator" : ""}, then reveal the working one step at a time.</p>
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-2 border-t border-hairline px-5 py-3" aria-live="polite">
         {!all && <button type="button" className="btn-primary min-h-[44px]" onClick={() => setShown((n) => n + 1)}>
           {shown === 0 ? "Show the first step" : stepsShown < block.steps.length ? "Show next step" : "Show the answer"}
