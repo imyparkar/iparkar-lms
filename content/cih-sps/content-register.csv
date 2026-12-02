@@ -45,198 +45,198 @@ chapter,module,title,kind,required,pdf_pages,est_minutes,worked_examples,kc_item
 3.90,3,Applied case and review: xylene spill in a hospital histology laboratory,case_review,true,100–104,20,,0,5,draft,pending,pending
 3.99,3,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 4.0,4,Module overview,opener,false,105–106,5,,0,0,draft,pending,pending
-4.1,4,Classes of biological agents,section,true,106–108,9,,0,0,draft,pending,pending
-4.2,4,Chain of infection and susceptible groups,section,true,108–111,12,,0,0,draft,pending,pending
-4.3,4,Where biohazards occur,section,true,111–112,17,4.3 4.4,0,0,draft,pending,pending
-4.4,4,Biosafety levels and biological safety cabinets,section,true,112–116,19,,0,0,draft,pending,pending
-4.5,4,Bloodborne pathogens,section,true,116–118,13,4.2,0,0,draft,pending,pending
-4.6,4,Airborne infectious disease,section,true,118–119,6,,0,0,draft,pending,pending
-4.7,4,"Dampness, mould and allergens",section,true,119–121,9,,0,0,draft,pending,pending
-4.8,4,Legionella and water systems,section,true,121–122,9,,0,0,draft,pending,pending
-4.9,4,Bioaerosol and surface sampling,section,true,122–126,18,4.1,0,0,draft,pending,pending
-4.10,4,"Sanitation, hygiene and disinfection",section,true,126–128,11,,0,0,draft,pending,pending
-4.11,4,Controlling biohazards,section,true,128–129,5,,0,0,draft,pending,pending
+4.1,4,Classes of biological agents,section,true,106–108,9,,2,0,draft,pending,pending
+4.2,4,Chain of infection and susceptible groups,section,true,108–111,12,,2,0,draft,pending,pending
+4.3,4,Where biohazards occur,section,true,111–112,17,4.3 4.4,2,0,draft,pending,pending
+4.4,4,Biosafety levels and biological safety cabinets,section,true,112–116,19,,2,0,draft,pending,pending
+4.5,4,Bloodborne pathogens,section,true,116–118,13,4.2,2,0,draft,pending,pending
+4.6,4,Airborne infectious disease,section,true,118–119,6,,2,0,draft,pending,pending
+4.7,4,"Dampness, mould and allergens",section,true,119–121,9,,2,0,draft,pending,pending
+4.8,4,Legionella and water systems,section,true,121–122,9,,2,0,draft,pending,pending
+4.9,4,Bioaerosol and surface sampling,section,true,122–126,18,4.1,2,0,draft,pending,pending
+4.10,4,"Sanitation, hygiene and disinfection",section,true,126–128,11,,2,0,draft,pending,pending
+4.11,4,Controlling biohazards,section,true,128–129,5,,2,0,draft,pending,pending
 4.90,4,Applied case and review: renovating a water-damaged building with pigeon roosts,case_review,true,132–137,22,,0,5,draft,pending,pending
-4.99,4,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+4.99,4,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 5.0,5,Module overview,opener,false,138–139,5,,0,0,draft,pending,pending
-5.1,5,Epidemiology concepts and causation,section,true,139–141,6,,0,0,draft,pending,pending
-5.2,5,Measures of disease frequency,section,true,141–142,10,5.1,0,0,draft,pending,pending
-5.3,5,Measures of association,section,true,142–144,14,5.2 5.3,0,0,draft,pending,pending
-5.4,5,Study designs,section,true,144–146,13,5.8,0,0,draft,pending,pending
-5.5,5,Bias and confounding,section,true,146–147,5,,0,0,draft,pending,pending
-5.6,5,Screening and surveillance tests,section,true,147–148,7,5.4,0,0,draft,pending,pending
-5.7,5,Descriptive statistics,section,true,148–149,6,,0,0,draft,pending,pending
-5.8,5,Data distributions,section,true,149–152,14,5.5,0,0,draft,pending,pending
-5.9,5,Interpreting exposure data,section,true,152–157,20,,0,0,draft,pending,pending
-5.10,5,Hypothesis testing and sample size,section,true,157–162,27,5.6,0,0,draft,pending,pending
-5.11,5,Censored data and non-detects,section,true,162–162,10,5.7,0,0,draft,pending,pending
+5.1,5,Epidemiology concepts and causation,section,true,139–141,6,,2,0,draft,pending,pending
+5.2,5,Measures of disease frequency,section,true,141–142,10,5.1,2,0,draft,pending,pending
+5.3,5,Measures of association,section,true,142–144,14,5.2 5.3,2,0,draft,pending,pending
+5.4,5,Study designs,section,true,144–146,13,5.8,2,0,draft,pending,pending
+5.5,5,Bias and confounding,section,true,146–147,5,,2,0,draft,pending,pending
+5.6,5,Screening and surveillance tests,section,true,147–148,7,5.4,2,0,draft,pending,pending
+5.7,5,Descriptive statistics,section,true,148–149,6,,2,0,draft,pending,pending
+5.8,5,Data distributions,section,true,149–152,14,5.5,2,0,draft,pending,pending
+5.9,5,Interpreting exposure data,section,true,152–157,20,,2,0,draft,pending,pending
+5.10,5,Hypothesis testing and sample size,section,true,157–162,27,5.6,2,0,draft,pending,pending
+5.11,5,Censored data and non-detects,section,true,162–162,10,5.7,2,0,draft,pending,pending
 5.90,5,Applied case and review: a suspected cancer cluster in an office,case_review,true,169–174,18,,0,5,draft,pending,pending
-5.99,5,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+5.99,5,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 6.0,6,Module overview,opener,false,175–177,5,,0,0,draft,pending,pending
-6.1,6,Air pollution sources and frameworks,section,true,177–179,9,,0,0,draft,pending,pending
-6.2,6,Effects of air pollutants,section,true,179–180,5,,0,0,draft,pending,pending
-6.3,6,Atmospheric dispersion,section,true,180–188,37,6.1,0,0,draft,pending,pending
-6.4,6,Emission source sampling,section,true,188–189,11,6.3,0,0,draft,pending,pending
-6.5,6,Ambient and fenceline monitoring,section,true,189–190,6,,0,0,draft,pending,pending
-6.6,6,Air-cleaning technology,section,true,190–192,10,6.2,0,0,draft,pending,pending
-6.7,6,Water pollution,section,true,192–193,5,,0,0,draft,pending,pending
-6.8,6,Hazardous waste,section,true,193–194,10,6.5,0,0,draft,pending,pending
-6.9,6,Environmental fate and transport,section,true,194–198,16,6.4,0,0,draft,pending,pending
-6.10,6,Emergency planning and response,section,true,198–201,23,6.6,0,0,draft,pending,pending
+6.1,6,Air pollution sources and frameworks,section,true,177–179,9,,2,0,draft,pending,pending
+6.2,6,Effects of air pollutants,section,true,179–180,5,,2,0,draft,pending,pending
+6.3,6,Atmospheric dispersion,section,true,180–188,37,6.1,2,0,draft,pending,pending
+6.4,6,Emission source sampling,section,true,188–189,11,6.3,2,0,draft,pending,pending
+6.5,6,Ambient and fenceline monitoring,section,true,189–190,6,,2,0,draft,pending,pending
+6.6,6,Air-cleaning technology,section,true,190–192,10,6.2,2,0,draft,pending,pending
+6.7,6,Water pollution,section,true,192–193,5,,2,0,draft,pending,pending
+6.8,6,Hazardous waste,section,true,193–194,10,6.5,2,0,draft,pending,pending
+6.9,6,Environmental fate and transport,section,true,194–198,16,6.4,2,0,draft,pending,pending
+6.10,6,Emergency planning and response,section,true,198–201,23,6.6,2,0,draft,pending,pending
 6.90,6,Applied case and review: benzene at a refinery fence,case_review,true,207–213,18,,0,5,draft,pending,pending
-6.99,6,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+6.99,6,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 7.0,7,Module overview,opener,false,214–216,5,,0,0,draft,pending,pending
-7.1,7,Engineering control options,section,true,216–217,5,,0,0,draft,pending,pending
-7.2,7,Airflow fundamentals,section,true,217–218,5,,0,0,draft,pending,pending
-7.3,7,"Static, velocity and total pressure",section,true,218–219,10,7.1,0,0,draft,pending,pending
-7.4,7,Dilution ventilation,section,true,219–223,17,7.4 7.7,0,0,draft,pending,pending
-7.5,7,Local exhaust ventilation,section,true,223–224,5,,0,0,draft,pending,pending
-7.6,7,Hoods,section,true,224–228,13,7.2,0,0,draft,pending,pending
-7.7,7,Ducts,section,true,228–229,9,7.6,0,0,draft,pending,pending
-7.8,7,Fans,section,true,229–231,12,7.5,0,0,draft,pending,pending
-7.9,7,Air cleaners and recirculation,section,true,231–232,5,,0,0,draft,pending,pending
-7.10,7,"Make-up air, HVAC and indoor air quality",section,true,232–233,5,,0,0,draft,pending,pending
-7.11,7,Laboratory fume hoods,section,true,233–234,5,,0,0,draft,pending,pending
-7.12,7,Ventilation measurement,section,true,234–235,8,7.3,0,0,draft,pending,pending
-7.13,7,"Commissioning, troubleshooting and maintenance",section,true,235–235,5,,0,0,draft,pending,pending
+7.1,7,Engineering control options,section,true,216–217,5,,2,0,draft,pending,pending
+7.2,7,Airflow fundamentals,section,true,217–218,5,,2,0,draft,pending,pending
+7.3,7,"Static, velocity and total pressure",section,true,218–219,10,7.1,2,0,draft,pending,pending
+7.4,7,Dilution ventilation,section,true,219–223,17,7.4 7.7,2,0,draft,pending,pending
+7.5,7,Local exhaust ventilation,section,true,223–224,5,,2,0,draft,pending,pending
+7.6,7,Hoods,section,true,224–228,13,7.2,2,0,draft,pending,pending
+7.7,7,Ducts,section,true,228–229,9,7.6,2,0,draft,pending,pending
+7.8,7,Fans,section,true,229–231,12,7.5,2,0,draft,pending,pending
+7.9,7,Air cleaners and recirculation,section,true,231–232,5,,2,0,draft,pending,pending
+7.10,7,"Make-up air, HVAC and indoor air quality",section,true,232–233,5,,2,0,draft,pending,pending
+7.11,7,Laboratory fume hoods,section,true,233–234,5,,2,0,draft,pending,pending
+7.12,7,Ventilation measurement,section,true,234–235,8,7.3,2,0,draft,pending,pending
+7.13,7,"Commissioning, troubleshooting and maintenance",section,true,235–235,5,,2,0,draft,pending,pending
 7.90,7,Applied case and review: fume hoods in a teaching laboratory,case_review,true,241–245,16,,0,5,draft,pending,pending
-7.99,7,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+7.99,7,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 8.0,8,Module overview,opener,false,246–248,5,,0,0,draft,pending,pending
-8.1,8,Ergonomics scope and MSD risk factors,section,true,248–249,5,,0,0,draft,pending,pending
-8.2,8,Anatomy relevant to MSDs,section,true,249–250,6,,0,0,draft,pending,pending
-8.3,8,Anthropometry,section,true,250–252,10,8.1,0,0,draft,pending,pending
-8.4,8,Biomechanics and the lifting equation,section,true,252–259,44,8.2 8.3 8.6,0,0,draft,pending,pending
-8.5,8,Work physiology,section,true,259–260,9,8.5,0,0,draft,pending,pending
-8.6,8,Human factors engineering,section,true,260–261,5,,0,0,draft,pending,pending
-8.7,8,Assessment tools and their limits,section,true,261–264,12,8.4,0,0,draft,pending,pending
-8.8,8,Computer and office workstations,section,true,264–265,6,,0,0,draft,pending,pending
-8.9,8,"Interventions, programmes and follow-up",section,true,265–266,7,,0,0,draft,pending,pending
+8.1,8,Ergonomics scope and MSD risk factors,section,true,248–249,5,,2,0,draft,pending,pending
+8.2,8,Anatomy relevant to MSDs,section,true,249–250,6,,2,0,draft,pending,pending
+8.3,8,Anthropometry,section,true,250–252,10,8.1,2,0,draft,pending,pending
+8.4,8,Biomechanics and the lifting equation,section,true,252–259,44,8.2 8.3 8.6,2,0,draft,pending,pending
+8.5,8,Work physiology,section,true,259–260,9,8.5,2,0,draft,pending,pending
+8.6,8,Human factors engineering,section,true,260–261,5,,2,0,draft,pending,pending
+8.7,8,Assessment tools and their limits,section,true,261–264,12,8.4,2,0,draft,pending,pending
+8.8,8,Computer and office workstations,section,true,264–265,6,,2,0,draft,pending,pending
+8.9,8,"Interventions, programmes and follow-up",section,true,265–266,7,,2,0,draft,pending,pending
 8.90,8,Applied case and review: order picking in a distribution centre,case_review,true,271–277,16,,0,5,draft,pending,pending
-8.99,8,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+8.99,8,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 9.0,9,Module overview,opener,false,278–279,5,,0,0,draft,pending,pending
-9.1,9,The risk assessment framework,section,true,279–283,16,,0,0,draft,pending,pending
-9.2,9,Occupational exposure limits and their authority,section,true,283–287,19,9.1,0,0,draft,pending,pending
-9.3,9,"Notations, categories and the TLV Documentation",section,true,287–288,6,,0,0,draft,pending,pending
-9.4,9,Adjusting limits for unusual work schedules,section,true,288–289,8,9.2,0,0,draft,pending,pending
-9.5,9,Mixtures,section,true,289–291,15,9.3 9.4,0,0,draft,pending,pending
-9.6,9,Biological exposure indices and biological monitoring,section,true,291–292,10,9.6,0,0,draft,pending,pending
-9.7,9,Other guidelines and consensus standards,section,true,292–293,5,,0,0,draft,pending,pending
-9.8,9,Agents with no OEL: exposure banding and control banding,section,true,293–297,20,9.5 9.7,0,0,draft,pending,pending
-9.9,9,The hierarchy of controls and the risk-reduction decision,section,true,297–298,6,,0,0,draft,pending,pending
-9.10,9,Hazard communication,section,true,298–302,14,,0,0,draft,pending,pending
-9.11,9,Worker training,section,true,302–303,5,,0,0,draft,pending,pending
-9.12,9,"Communicating risk, uncertainty and recommendations",section,true,303–303,7,,0,0,draft,pending,pending
+9.1,9,The risk assessment framework,section,true,279–283,16,,2,0,draft,pending,pending
+9.2,9,Occupational exposure limits and their authority,section,true,283–287,19,9.1,2,0,draft,pending,pending
+9.3,9,"Notations, categories and the TLV Documentation",section,true,287–288,6,,2,0,draft,pending,pending
+9.4,9,Adjusting limits for unusual work schedules,section,true,288–289,8,9.2,2,0,draft,pending,pending
+9.5,9,Mixtures,section,true,289–291,15,9.3 9.4,2,0,draft,pending,pending
+9.6,9,Biological exposure indices and biological monitoring,section,true,291–292,10,9.6,2,0,draft,pending,pending
+9.7,9,Other guidelines and consensus standards,section,true,292–293,5,,2,0,draft,pending,pending
+9.8,9,Agents with no OEL: exposure banding and control banding,section,true,293–297,20,9.5 9.7,2,0,draft,pending,pending
+9.9,9,The hierarchy of controls and the risk-reduction decision,section,true,297–298,6,,2,0,draft,pending,pending
+9.10,9,Hazard communication,section,true,298–302,14,,2,0,draft,pending,pending
+9.11,9,Worker training,section,true,302–303,5,,2,0,draft,pending,pending
+9.12,9,"Communicating risk, uncertainty and recommendations",section,true,303–303,7,,2,0,draft,pending,pending
 9.90,9,Applied case and review: a new compound in a pharmaceutical pilot plant,case_review,true,308–314,19,,0,5,draft,pending,pending
-9.99,9,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+9.99,9,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 10.0,10,Module overview,opener,false,315–316,5,,0,0,draft,pending,pending
-10.1,10,Management systems and policy,section,true,316–319,12,,0,0,draft,pending,pending
-10.2,10,Organisation and accountability,section,true,319–321,8,,0,0,draft,pending,pending
-10.3,10,"Planning, priorities and resources",section,true,321–323,14,10.1,0,0,draft,pending,pending
-10.4,10,Core programme elements,section,true,323–325,8,,0,0,draft,pending,pending
-10.5,10,Records and data management,section,true,325–327,14,10.6,0,0,draft,pending,pending
-10.6,10,Auditing programmes,section,true,327–331,16,10.4,0,0,draft,pending,pending
-10.7,10,Investigations and exposure reconstruction,section,true,331–332,11,10.5,0,0,draft,pending,pending
-10.8,10,Performance measures,section,true,332–335,16,10.2 10.3,0,0,draft,pending,pending
-10.9,10,Decision making and risk communication,section,true,335–336,8,,0,0,draft,pending,pending
-10.10,10,Contractors and management of change,section,true,336–338,7,,0,0,draft,pending,pending
-10.11,10,Professional ethics,section,true,338–340,18,10.7,0,0,draft,pending,pending
+10.1,10,Management systems and policy,section,true,316–319,12,,2,0,draft,pending,pending
+10.2,10,Organisation and accountability,section,true,319–321,8,,2,0,draft,pending,pending
+10.3,10,"Planning, priorities and resources",section,true,321–323,14,10.1,2,0,draft,pending,pending
+10.4,10,Core programme elements,section,true,323–325,8,,2,0,draft,pending,pending
+10.5,10,Records and data management,section,true,325–327,14,10.6,2,0,draft,pending,pending
+10.6,10,Auditing programmes,section,true,327–331,16,10.4,2,0,draft,pending,pending
+10.7,10,Investigations and exposure reconstruction,section,true,331–332,11,10.5,2,0,draft,pending,pending
+10.8,10,Performance measures,section,true,332–335,16,10.2 10.3,2,0,draft,pending,pending
+10.9,10,Decision making and risk communication,section,true,335–336,8,,2,0,draft,pending,pending
+10.10,10,Contractors and management of change,section,true,336–338,7,,2,0,draft,pending,pending
+10.11,10,Professional ethics,section,true,338–340,18,10.7,2,0,draft,pending,pending
 10.90,10,Applied case and review: a programme after a merger,case_review,true,345–350,18,,0,5,draft,pending,pending
-10.99,10,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+10.99,10,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 11.0,11,Module overview,opener,false,351–352,5,,0,0,draft,pending,pending
-11.1,11,Physics of sound,section,true,352–353,5,,0,0,draft,pending,pending
-11.2,11,Decibels,section,true,353–355,12,11.1 11.4,0,0,draft,pending,pending
-11.3,11,Weighting and octave bands,section,true,355–356,8,11.2,0,0,draft,pending,pending
-11.4,11,Sound propagation,section,true,356–357,7,11.3,0,0,draft,pending,pending
-11.5,11,Health effects of noise,section,true,357–358,5,,0,0,draft,pending,pending
-11.6,11,"Exposure criteria, dose and TWA",section,true,358–361,13,11.5,0,0,draft,pending,pending
-11.7,11,Measuring noise,section,true,361–363,7,,0,0,draft,pending,pending
-11.8,11,Engineering noise control,section,true,363–365,8,,0,0,draft,pending,pending
-11.9,11,Hearing protectors,section,true,365–367,10,11.6,0,0,draft,pending,pending
-11.10,11,Hearing conservation and audiometry,section,true,367–370,16,11.7,0,0,draft,pending,pending
-11.11,11,Vibration,section,true,370–372,12,11.8,0,0,draft,pending,pending
+11.1,11,Physics of sound,section,true,352–353,5,,2,0,draft,pending,pending
+11.2,11,Decibels,section,true,353–355,12,11.1 11.4,2,0,draft,pending,pending
+11.3,11,Weighting and octave bands,section,true,355–356,8,11.2,2,0,draft,pending,pending
+11.4,11,Sound propagation,section,true,356–357,7,11.3,2,0,draft,pending,pending
+11.5,11,Health effects of noise,section,true,357–358,5,,2,0,draft,pending,pending
+11.6,11,"Exposure criteria, dose and TWA",section,true,358–361,13,11.5,2,0,draft,pending,pending
+11.7,11,Measuring noise,section,true,361–363,7,,2,0,draft,pending,pending
+11.8,11,Engineering noise control,section,true,363–365,8,,2,0,draft,pending,pending
+11.9,11,Hearing protectors,section,true,365–367,10,11.6,2,0,draft,pending,pending
+11.10,11,Hearing conservation and audiometry,section,true,367–370,16,11.7,2,0,draft,pending,pending
+11.11,11,Vibration,section,true,370–372,12,11.8,2,0,draft,pending,pending
 11.90,11,Applied case and review: a canning line that keeps getting louder,case_review,true,377–383,17,,0,5,draft,pending,pending
-11.99,11,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+11.99,11,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 12.0,12,Module overview,opener,false,384–385,5,,0,0,draft,pending,pending
-12.1,12,Administrative and work-practice controls,section,true,385–387,11,12.1,0,0,draft,pending,pending
-12.2,12,PPE programmes and hazard assessment,section,true,387–388,7,,0,0,draft,pending,pending
-12.3,12,Respirator types,section,true,388–392,12,,0,0,draft,pending,pending
-12.4,12,Protection factors and selection,section,true,392–394,15,12.2 12.3,0,0,draft,pending,pending
-12.5,12,Cartridge change schedules,section,true,394–395,5,,0,0,draft,pending,pending
-12.6,12,Fit testing,section,true,395–397,13,12.4,0,0,draft,pending,pending
-12.7,12,Respirator programme administration,section,true,397–399,7,,0,0,draft,pending,pending
-12.8,12,Breathing air,section,true,399–400,6,12.5,0,0,draft,pending,pending
-12.9,12,Chemical protective clothing,section,true,400–404,14,,0,0,draft,pending,pending
-12.10,12,Glove selection,section,true,404–405,8,12.6,0,0,draft,pending,pending
-12.11,12,Eye and face protection,section,true,405–406,5,,0,0,draft,pending,pending
+12.1,12,Administrative and work-practice controls,section,true,385–387,11,12.1,2,0,draft,pending,pending
+12.2,12,PPE programmes and hazard assessment,section,true,387–388,7,,2,0,draft,pending,pending
+12.3,12,Respirator types,section,true,388–392,12,,2,0,draft,pending,pending
+12.4,12,Protection factors and selection,section,true,392–394,15,12.2 12.3,2,0,draft,pending,pending
+12.5,12,Cartridge change schedules,section,true,394–395,5,,2,0,draft,pending,pending
+12.6,12,Fit testing,section,true,395–397,13,12.4,2,0,draft,pending,pending
+12.7,12,Respirator programme administration,section,true,397–399,7,,2,0,draft,pending,pending
+12.8,12,Breathing air,section,true,399–400,6,12.5,2,0,draft,pending,pending
+12.9,12,Chemical protective clothing,section,true,400–404,14,,2,0,draft,pending,pending
+12.10,12,Glove selection,section,true,404–405,8,12.6,2,0,draft,pending,pending
+12.11,12,Eye and face protection,section,true,405–406,5,,2,0,draft,pending,pending
 12.90,12,Applied case and review: coating a ballast tank in a shipyard,case_review,true,410–414,17,,0,5,draft,pending,pending
-12.99,12,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+12.99,12,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 13.0,13,Module overview,opener,false,415–416,5,,0,0,draft,pending,pending
-13.1,13,Radioactivity and decay modes,section,true,416–417,5,,0,0,draft,pending,pending
-13.2,13,Radiation types and sources,section,true,417–418,7,,0,0,draft,pending,pending
-13.3,13,Activity and half-life,section,true,418–419,9,13.2,0,0,draft,pending,pending
-13.4,13,Interaction and attenuation,section,true,419–421,7,,0,0,draft,pending,pending
-13.5,13,Dose quantities and units,section,true,421–422,13,13.1 13.6,0,0,draft,pending,pending
-13.6,13,Biological effects,section,true,422–424,9,,0,0,draft,pending,pending
-13.7,13,Dose limits and frameworks,section,true,424–426,10,,0,0,draft,pending,pending
-13.8,13,Detection and surveys,section,true,426–429,14,13.7,0,0,draft,pending,pending
-13.9,13,"Time, distance and shielding",section,true,429–431,16,13.3 13.4 13.5,0,0,draft,pending,pending
-13.10,13,Internal exposure and radon,section,true,431–432,7,,0,0,draft,pending,pending
-13.11,13,Radiation safety programmes,section,true,432–432,5,,0,0,draft,pending,pending
+13.1,13,Radioactivity and decay modes,section,true,416–417,5,,2,0,draft,pending,pending
+13.2,13,Radiation types and sources,section,true,417–418,7,,2,0,draft,pending,pending
+13.3,13,Activity and half-life,section,true,418–419,9,13.2,2,0,draft,pending,pending
+13.4,13,Interaction and attenuation,section,true,419–421,7,,2,0,draft,pending,pending
+13.5,13,Dose quantities and units,section,true,421–422,13,13.1 13.6,2,0,draft,pending,pending
+13.6,13,Biological effects,section,true,422–424,9,,2,0,draft,pending,pending
+13.7,13,Dose limits and frameworks,section,true,424–426,10,,2,0,draft,pending,pending
+13.8,13,Detection and surveys,section,true,426–429,14,13.7,2,0,draft,pending,pending
+13.9,13,"Time, distance and shielding",section,true,429–431,16,13.3 13.4 13.5,2,0,draft,pending,pending
+13.10,13,Internal exposure and radon,section,true,431–432,7,,2,0,draft,pending,pending
+13.11,13,Radiation safety programmes,section,true,432–432,5,,2,0,draft,pending,pending
 13.90,13,Applied case and review: a radioactive source in the scrap yard,case_review,true,436–441,18,,0,5,draft,pending,pending
-13.99,13,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+13.99,13,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 14.0,14,Module overview,opener,false,442–443,5,,0,0,draft,pending,pending
-14.1,14,The electromagnetic spectrum,section,true,443–445,10,14.1 14.2,0,0,draft,pending,pending
-14.2,14,Static fields,section,true,445–445,5,,0,0,draft,pending,pending
-14.3,14,ELF and sub-RF fields,section,true,445–446,5,,0,0,draft,pending,pending
-14.4,14,Radiofrequency and microwave radiation,section,true,446–449,13,14.3,0,0,draft,pending,pending
-14.5,14,Ultraviolet radiation,section,true,449–450,9,14.4,0,0,draft,pending,pending
-14.6,14,Visible light and blue light,section,true,450–451,5,,0,0,draft,pending,pending
-14.7,14,Infrared radiation,section,true,451–451,5,,0,0,draft,pending,pending
-14.8,14,Lasers,section,true,451–456,12,14.5 14.6,0,0,draft,pending,pending
-14.9,14,Illumination,section,true,456–456,5,,0,0,draft,pending,pending
-14.10,14,Instruments and controls,section,true,456–457,5,,0,0,draft,pending,pending
+14.1,14,The electromagnetic spectrum,section,true,443–445,10,14.1 14.2,2,0,draft,pending,pending
+14.2,14,Static fields,section,true,445–445,5,,2,0,draft,pending,pending
+14.3,14,ELF and sub-RF fields,section,true,445–446,5,,2,0,draft,pending,pending
+14.4,14,Radiofrequency and microwave radiation,section,true,446–449,13,14.3,2,0,draft,pending,pending
+14.5,14,Ultraviolet radiation,section,true,449–450,9,14.4,2,0,draft,pending,pending
+14.6,14,Visible light and blue light,section,true,450–451,5,,2,0,draft,pending,pending
+14.7,14,Infrared radiation,section,true,451–451,5,,2,0,draft,pending,pending
+14.8,14,Lasers,section,true,451–456,12,14.5 14.6,2,0,draft,pending,pending
+14.9,14,Illumination,section,true,456–456,5,,2,0,draft,pending,pending
+14.10,14,Instruments and controls,section,true,456–457,5,,2,0,draft,pending,pending
 14.90,14,Applied case and review: a contractor on a crowded rooftop,case_review,true,461–465,16,,0,5,draft,pending,pending
-14.99,14,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+14.99,14,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 15.0,15,Module overview,opener,false,466–467,5,,0,0,draft,pending,pending
-15.1,15,Thermoregulation and heat balance,section,true,467–469,13,15.6,0,0,draft,pending,pending
-15.2,15,Heat-related illness and first response,section,true,469–472,14,15.4,0,0,draft,pending,pending
-15.3,15,Individual risk factors and acclimatization,section,true,472–473,7,,0,0,draft,pending,pending
-15.4,15,Measuring the thermal environment,section,true,473–475,13,15.1,0,0,draft,pending,pending
-15.5,15,Metabolic rate and clothing,section,true,475–477,10,15.2,0,0,draft,pending,pending
-15.6,15,Heat stress criteria and strain monitoring,section,true,477–483,31,15.3 15.5,0,0,draft,pending,pending
-15.7,15,Heat stress controls,section,true,483–484,7,,0,0,draft,pending,pending
-15.8,15,Heat stress management programmes,section,true,484–485,7,,0,0,draft,pending,pending
-15.9,15,Cold stress and injuries,section,true,485–488,10,,0,0,draft,pending,pending
-15.10,15,Evaluating and controlling cold,section,true,488–490,18,15.7,0,0,draft,pending,pending
+15.1,15,Thermoregulation and heat balance,section,true,467–469,13,15.6,2,0,draft,pending,pending
+15.2,15,Heat-related illness and first response,section,true,469–472,14,15.4,2,0,draft,pending,pending
+15.3,15,Individual risk factors and acclimatization,section,true,472–473,7,,2,0,draft,pending,pending
+15.4,15,Measuring the thermal environment,section,true,473–475,13,15.1,2,0,draft,pending,pending
+15.5,15,Metabolic rate and clothing,section,true,475–477,10,15.2,2,0,draft,pending,pending
+15.6,15,Heat stress criteria and strain monitoring,section,true,477–483,31,15.3 15.5,2,0,draft,pending,pending
+15.7,15,Heat stress controls,section,true,483–484,7,,2,0,draft,pending,pending
+15.8,15,Heat stress management programmes,section,true,484–485,7,,2,0,draft,pending,pending
+15.9,15,Cold stress and injuries,section,true,485–488,10,,2,0,draft,pending,pending
+15.10,15,Evaluating and controlling cold,section,true,488–490,18,15.7,2,0,draft,pending,pending
 15.90,15,Applied case and review: harvest season in a commercial greenhouse,case_review,true,495–499,20,,0,5,draft,pending,pending
-15.99,15,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+15.99,15,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 16.0,16,Module overview,opener,false,500–501,5,,0,0,draft,pending,pending
-16.1,16,Dose and response,section,true,501–504,16,16.7,0,0,draft,pending,pending
-16.2,16,"Acute and chronic exposure, latency and reversibility",section,true,504–505,11,16.5,0,0,draft,pending,pending
-16.3,16,Routes of entry,section,true,505–506,8,,0,0,draft,pending,pending
-16.4,16,"Toxicokinetics: absorption, distribution, metabolism and excretion",section,true,506–511,29,16.2 16.4,0,0,draft,pending,pending
-16.5,16,Aerosol deposition and clearance,section,true,511–514,13,,0,0,draft,pending,pending
-16.6,16,Mode of action and target organs,section,true,514–516,8,,0,0,draft,pending,pending
-16.7,16,The major classes of workplace toxicants,section,true,516–518,8,,0,0,draft,pending,pending
-16.8,16,Mixtures,section,true,518–520,14,16.6,0,0,draft,pending,pending
-16.9,16,Carcinogens and mutagens,section,true,520–524,14,,0,0,draft,pending,pending
-16.10,16,Reproductive and developmental hazards,section,true,524–526,16,16.1,0,0,draft,pending,pending
-16.11,16,Toxicity testing and the evidence base,section,true,526–528,10,,0,0,draft,pending,pending
-16.12,16,Symptomatology and biological monitoring,section,true,528–530,13,16.3,0,0,draft,pending,pending
+16.1,16,Dose and response,section,true,501–504,16,16.7,2,0,draft,pending,pending
+16.2,16,"Acute and chronic exposure, latency and reversibility",section,true,504–505,11,16.5,2,0,draft,pending,pending
+16.3,16,Routes of entry,section,true,505–506,8,,2,0,draft,pending,pending
+16.4,16,"Toxicokinetics: absorption, distribution, metabolism and excretion",section,true,506–511,29,16.2 16.4,2,0,draft,pending,pending
+16.5,16,Aerosol deposition and clearance,section,true,511–514,13,,2,0,draft,pending,pending
+16.6,16,Mode of action and target organs,section,true,514–516,8,,2,0,draft,pending,pending
+16.7,16,The major classes of workplace toxicants,section,true,516–518,8,,2,0,draft,pending,pending
+16.8,16,Mixtures,section,true,518–520,14,16.6,2,0,draft,pending,pending
+16.9,16,Carcinogens and mutagens,section,true,520–524,14,,2,0,draft,pending,pending
+16.10,16,Reproductive and developmental hazards,section,true,524–526,16,16.1,2,0,draft,pending,pending
+16.11,16,Toxicity testing and the evidence base,section,true,526–528,10,,2,0,draft,pending,pending
+16.12,16,Symptomatology and biological monitoring,section,true,528–530,13,16.3,2,0,draft,pending,pending
 16.90,16,Applied case and review: a neuropathy cluster at a printing plant,case_review,true,537–543,20,,0,5,draft,pending,pending
-16.99,16,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+16.99,16,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
 17.0,17,Module overview,opener,false,544–546,5,,0,0,draft,pending,pending
-17.1,17,Process-based hazard recognition,section,true,546–549,14,,0,0,draft,pending,pending
-17.2,17,Confined space entry,section,true,549–554,28,17.1,0,0,draft,pending,pending
-17.3,17,Welding and cutting,section,true,554–560,35,17.2 17.6,0,0,draft,pending,pending
-17.4,17,Spray painting and coatings,section,true,560–564,28,17.3 17.5,0,0,draft,pending,pending
-17.5,17,Abrasive blasting,section,true,564–567,17,17.4,0,0,draft,pending,pending
-17.6,17,Vapour degreasing,section,true,567–570,16,,0,0,draft,pending,pending
-17.7,17,Foundry operations,section,true,570–574,16,,0,0,draft,pending,pending
-17.8,17,Metalworking fluids and electroplating,section,true,574–576,14,,0,0,draft,pending,pending
-17.9,17,Hazardous waste remediation and emergency response,section,true,576–582,27,,0,0,draft,pending,pending
-17.10,17,Indoor environments,section,true,582–583,6,,0,0,draft,pending,pending
-17.11,17,Sector profiles outside heavy industry,section,true,583–585,6,,0,0,draft,pending,pending
-17.12,17,Process exposure mapping,section,true,585–586,8,,0,0,draft,pending,pending
+17.1,17,Process-based hazard recognition,section,true,546–549,14,,2,0,draft,pending,pending
+17.2,17,Confined space entry,section,true,549–554,28,17.1,2,0,draft,pending,pending
+17.3,17,Welding and cutting,section,true,554–560,35,17.2 17.6,2,0,draft,pending,pending
+17.4,17,Spray painting and coatings,section,true,560–564,28,17.3 17.5,2,0,draft,pending,pending
+17.5,17,Abrasive blasting,section,true,564–567,17,17.4,2,0,draft,pending,pending
+17.6,17,Vapour degreasing,section,true,567–570,16,,2,0,draft,pending,pending
+17.7,17,Foundry operations,section,true,570–574,16,,2,0,draft,pending,pending
+17.8,17,Metalworking fluids and electroplating,section,true,574–576,14,,2,0,draft,pending,pending
+17.9,17,Hazardous waste remediation and emergency response,section,true,576–582,27,,2,0,draft,pending,pending
+17.10,17,Indoor environments,section,true,582–583,6,,2,0,draft,pending,pending
+17.11,17,Sector profiles outside heavy industry,section,true,583–585,6,,2,0,draft,pending,pending
+17.12,17,Process exposure mapping,section,true,585–586,8,,2,0,draft,pending,pending
 17.90,17,Applied case and review: refurbishing a clarifier tank at a water treatment works,case_review,true,593–600,25,,0,5,draft,pending,pending
-17.99,17,Chapter quiz,quiz,true,,,,0,0,not built,pending,pending
+17.99,17,Chapter quiz,quiz,true,,15,,0,0,draft,pending,pending
