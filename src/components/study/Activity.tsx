@@ -129,7 +129,8 @@ export function ActivityCard({ activity, sectionOpen, onSubmit, onFeedbackRead, 
               <div>
                 <label htmlFor={`${uid}-t`} className="field-label">Your answer</label>
                 <textarea id={`${uid}-t`} className="field-input min-h-[96px]" maxLength={3000} value={text} onChange={(e) => setText(e.target.value)} aria-describedby={`${uid}-sh`} />
-                <p id={`${uid}-sh`} className="mt-1 text-body-sm text-graphite">Write your answer before you look. It is saved for you and is not marked.</p>
+                <p id={`${uid}-sh`} className="mt-1 text-body-sm text-graphite">Write your answer before you look. It is saved for you and is not marked.
+                  {" "}<span>{(() => { const n = text.trim() ? text.trim().split(/\s+/).length : 0; return `${n} ${n === 1 ? "word" : "words"}.`; })()}</span></p>
               </div>
             )}
             {a.kind === "ordering" && (

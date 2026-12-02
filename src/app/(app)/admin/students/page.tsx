@@ -1,5 +1,5 @@
 import { requireAdmin } from "@/lib/auth/session";
-import { grantEntitlement, grantStudyAccess, revokeEntitlement, revokeStudyAccess, setUserStatus } from "@/lib/admin/actions";
+import { grantEntitlement, grantStudyAccess, revokeEntitlement, revokeStudyAccess, setCertificateEligible, setCertificateRevoked, setUserStatus, reissueCertificateName } from "@/lib/admin/actions";
 import { Flash } from "@/components/ui/Flash";
 import { Pill } from "@/components/ui/Pill";
 import { fmtDate } from "@/lib/format";
@@ -9,7 +9,9 @@ export const metadata = { title: "Students & access" };
 type U = { id: string; username: string; full_name: string | null; email: string; role: string; status: string; created_at: string; attempts: number;
   entitlements: { id: string; course_code: string; source: string; starts_at: string; expires_at: string | null; revoked_at: string | null; active: boolean }[] };
 
-type StudyRow = { id: string; user_id: string; status: string; access_source: string; enrolled_at: string;
+type Cert = { certificate_code: string; user_id: string; name: string; course_code: string; issued_at: string; revoked_at: string | null; revoked_reason: string | null;
+  reissue_count?: number; reissues?: { old_name: string; new_name: string; reason: string; reissued_at: string }[] };
+type StudyRow = { id: string; user_id: string; status: string; access_source: string; enrolled_at: string; certificate_eligible: boolean;
   access_expires_at: string | null; revoked_at: string | null; study_courses: { code: string } | { code: string }[] | null };
 
 const studyCode = (r: StudyRow) => (Array.isArray(r.study_courses) ? r.study_courses[0]?.code : r.study_courses?.code) ?? "?";
@@ -28,11 +30,14 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
   const [{ data: studyCourses }, { data: studyRaw }] = await Promise.all([
     supabase.from("study_courses").select("code, title").order("code"),
     users.length
-      ? supabase.from("study_enrollments").select("id, user_id, status, access_source, enrolled_at, access_expires_at, revoked_at, study_courses(code)")
+      ? supabase.from("study_enrollments").select("id, user_id, status, access_source, enrolled_at, access_expires_at, revoked_at, certificate_eligible, study_courses(code)")
           .in("user_id", users.map((u) => u.id))
       : Promise.resolve({ data: [] as StudyRow[] }),
   ]);
   const study = (studyRaw ?? []) as StudyRow[];
+  // Issued study-course certificates of the listed learners (admin RPC; the table itself is not readable by clients).
+  const certs = (await Promise.all(users.map((u) => supabase.rpc("admin_study_certificates", { p_course_code: null, p_user: u.id }))))
+    .flatMap((r) => ((r.data as { certificates?: Cert[] } | null)?.certificates ?? []));
   const q = sp.q ?? "";
 
   return (
@@ -115,7 +120,18 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
                       return (
                         <tr key={r.id}>
                           <td className="table-cell font-medium">{studyCode(r)}</td>
-                          <td className="table-cell">{SOURCE[r.access_source] ?? r.access_source}</td>
+                          <td className="table-cell">
+                            {SOURCE[r.access_source] ?? r.access_source}
+                            {r.access_source === "admin" && (
+                              <form action={setCertificateEligible} className="mt-1 flex flex-wrap items-center gap-1">
+                                <input type="hidden" name="enrollment_id" value={r.id} /><input type="hidden" name="q" value={q} />
+                                <input type="hidden" name="on" value={r.certificate_eligible ? "0" : "1"} />
+                                <Pill tone={r.certificate_eligible ? "strong" : "neutral"}>{r.certificate_eligible ? "Certificate eligible" : "No certificate"}</Pill>
+                                <input name="reason" required placeholder="Reason" className="field-input w-28 py-0.5 text-caption" aria-label="Reason for the certificate eligibility change" />
+                                <button className="btn-text py-0.5 text-caption" type="submit">{r.certificate_eligible ? "Remove" : "Make eligible"}</button>
+                              </form>
+                            )}
+                          </td>
                           <td className="table-cell">{fmtDate(r.enrolled_at)}</td>
                           <td className="table-cell">{r.access_expires_at ? fmtDate(r.access_expires_at) : "No expiry"}</td>
                           <td className="table-cell"><Pill tone={active ? "strong" : "neutral"}>{r.status === "revoked" ? "Revoked" : active ? "Active" : r.access_source === "trial" ? "Trial ended" : "Expired"}</Pill></td>
@@ -142,8 +158,51 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
                   <div><label className="field-label" htmlFor={`sd-${u.id}`}>Days from today (0 = no expiry)</label>
                     <input id={`sd-${u.id}`} name="days" type="number" min={0} max={3650} defaultValue={30} className="field-input w-28 py-1.5" /></div>
                   <div className="min-w-[160px] flex-1"><label className="field-label" htmlFor={`sn-${u.id}`}>Note</label><input id={`sn-${u.id}`} name="note" className="field-input py-1.5" /></div>
+                  <label className="flex min-h-[44px] items-center gap-2 text-body-sm" htmlFor={`ce-${u.id}`}>
+                    <input id={`ce-${u.id}`} type="checkbox" name="certificate_eligible" className="size-4" /> Certificate eligible
+                  </label>
                   <button className="btn-outline" type="submit">Grant study access</button>
                 </form>
+              )}
+              <p className="text-caption text-graphite">For CIH-SPS, an admin grant counts as trial access for the certificate unless <b>Certificate eligible</b> is ticked (e.g. a scholarship). Other courses treat every admin grant as purchased.</p>
+              {certs.filter((c) => c.user_id === u.id).length > 0 && (
+                <table className="w-full">
+                  <caption className="mb-1 text-left text-body-sm font-semibold">Certificates</caption>
+                  <thead><tr><th className="table-head">Number</th><th className="table-head">Course</th><th className="table-head">Name</th><th className="table-head">Issued</th><th className="table-head">Status</th><th className="table-head" /></tr></thead>
+                  <tbody>
+                    {certs.filter((c) => c.user_id === u.id).map((c) => (
+                      <tr key={c.certificate_code}>
+                        <td className="table-cell font-mono text-caption">{c.certificate_code}</td>
+                        <td className="table-cell">{c.course_code}</td>
+                        <td className="table-cell">{c.name}{(c.reissues ?? []).length > 0 && (
+                          <span className="block text-caption text-graphite">Reissued {c.reissues!.map((r) => `${fmtDate(r.reissued_at)} (was “${r.old_name}”: ${r.reason})`).join("; ")}</span>)}</td>
+                        <td className="table-cell">{fmtDate(c.issued_at)}</td>
+                        <td className="table-cell"><Pill tone={c.revoked_at ? "coral" : "strong"}>{c.revoked_at ? "Revoked" : "Valid"}</Pill>{c.revoked_reason && <span className="ml-1 text-caption text-graphite">{c.revoked_reason}</span>}</td>
+                        <td className="table-cell text-right">
+                          <form action={setCertificateRevoked} className="inline-flex gap-2">
+                            <input type="hidden" name="certificate_code" value={c.certificate_code} /><input type="hidden" name="q" value={q} />
+                            <input type="hidden" name="revoke" value={c.revoked_at ? "0" : "1"} />
+                            <input name="reason" required placeholder="Reason" className="field-input w-32 py-1 text-caption" aria-label={`Reason to ${c.revoked_at ? "reinstate" : "revoke"} ${c.certificate_code}`} />
+                            <button className="btn-text py-1 text-caption" type="submit">{c.revoked_at ? "Reinstate" : "Revoke"}</button>
+                          </form>
+                          {!c.revoked_at && (
+                            <details className="mt-1 text-left">
+                              <summary className="btn-text inline-flex cursor-pointer py-1 text-caption">Correct name and reissue</summary>
+                              <form action={reissueCertificateName} className="mt-2 grid gap-2">
+                                <input type="hidden" name="certificate_code" value={c.certificate_code} /><input type="hidden" name="q" value={q} />
+                                <label className="text-caption">New name<input name="name" required maxLength={70} className="field-input mt-1 py-1 text-caption" defaultValue={c.name} /></label>
+                                <label className="text-caption">Type the new name again<input name="name_confirm" required maxLength={70} className="field-input mt-1 py-1 text-caption" /></label>
+                                <label className="text-caption">Reason<input name="reason" required className="field-input mt-1 py-1 text-caption" placeholder="e.g. learner's email of 2 Dec" /></label>
+                                <p className="text-caption text-graphite">Same certificate number, completion date and date of issue. A new PDF replaces the download; the old one is kept and the change is logged.</p>
+                                <button className="btn-outline py-1 text-caption" type="submit">Reissue certificate</button>
+                              </form>
+                            </details>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               )}
               <p className="text-caption text-graphite">Granting keeps the learner&apos;s progress, notes and bookmarks, and replaces any ended trial or lapsed access.</p>
             </div>

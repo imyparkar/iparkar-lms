@@ -25,6 +25,7 @@ export function buildPackage(manifestRaw: unknown, chapterRaw: Record<string, un
   const issues: PackageIssue[] = [];
   const manifest: Manifest = ManifestSchema.parse(manifestRaw);
   const chapters: Record<string, ChapterContent> = {};
+  const quizzes: { chapter: string; items_per_attempt: number; pass_percent: number; items: unknown[] }[] = [];
 
   for (const [file, raw] of Object.entries(chapterRaw)) {
     const r = ChapterContentSchema.safeParse(raw);
@@ -43,9 +44,28 @@ export function buildPackage(manifestRaw: unknown, chapterRaw: Record<string, un
       }
       const texts: string[] = [];
       if (b.type === "equation") { if (!texOk(b.tex)) issues.push({ chapter: c.id, message: `${s.code}: ${b.label} TeX does not compile` }); }
-      if (b.type === "worked_example") b.steps.forEach((st) => { if (st.tex && !texOk(st.tex)) issues.push({ chapter: c.id, message: `${s.code}: ${b.label} step TeX does not compile` }); });
+      if (b.type === "worked_example") {
+        b.steps.forEach((st) => { if (st.tex && !texOk(st.tex)) issues.push({ chapter: c.id, message: `${s.code}: ${b.label} step TeX does not compile` }); });
+        texts.push(b.given, ...(b.find ? [b.find] : []), ...(b.answer ? [b.answer] : []), ...b.steps.flatMap((st) => [st.label, st.md ?? ""]));
+      }
+      if (b.type === "formula") {
+        b.tex.forEach((t) => { if (!texOk(t)) issues.push({ chapter: c.id, message: `${s.code}: ${b.label} TeX does not compile` }); });
+        texts.push(...b.variables.flatMap((v) => [v.symbol, v.meaning, v.unit]));
+      }
+      if (b.type === "text" || b.type === "callout") texts.push(...(("md_after" in b && b.md_after) ? [b.md_after] : []));
+      if (b.type === "list" || (b.type === "callout" && b.items)) texts.push(...(b.items ?? []));
+      if (b.type === "table") texts.push(...b.rows.flat());
+      if (b.type === "traps") texts.push(...b.items.flatMap((i) => [i.trap, i.correction]));
+      if (b.type === "figure") texts.push(b.caption);
       if ("md" in b && typeof b.md === "string") texts.push(b.md);
       for (const t of texts) for (const x of inlineTex(t)) if (!texOk(x)) issues.push({ chapter: c.id, message: `${s.code}: inline TeX does not compile: ${x}` });
+    }
+    if (c.quiz) {
+      for (const it of c.quiz.items) {
+        for (const x of inlineTex(it.spec.prompt + " " + it.spec.options.map((o) => o.text).join(" "))) if (!texOk(x)) issues.push({ chapter: c.id, message: `quiz ${it.code}: inline TeX does not compile: ${x}` });
+        if (it.review_chapter && !manifest.chapters.some((m) => m.id === it.review_chapter)) issues.push({ chapter: c.id, message: `quiz ${it.code}: review chapter ${it.review_chapter} not in manifest` });
+      }
+      quizzes.push({ chapter: c.id, ...c.quiz });
     }
     chapters[c.id] = c;
   }
@@ -53,21 +73,23 @@ export function buildPackage(manifestRaw: unknown, chapterRaw: Record<string, un
   const pkg = {
     course: { ...manifest.course, version: opts.version ?? manifest.course.version },
     source: manifest.source,
-    domains: manifest.domains.map((d) => ({ domain: d.domain, title: d.title, weight: d.weight })),
+    domains: manifest.domains.map((d) => ({ domain: d.domain, title: d.title, weight: d.weight, ...(typeof d.intro === "string" ? { intro: d.intro } : {}) })),
     chapters: manifest.chapters.map((m, i) => {
       const c = chapters[m.id];
       return {
         id: m.id, domain: m.domain, sort_order: i + 1, title: m.title, objectives: m.objectives,
-        prerequisite: m.prerequisite, required: true,
+        // optional chapters (e.g. CIH-SPS module overviews) are listed but never needed for completion
+        prerequisite: m.prerequisite, required: (m as { required?: boolean }).required ?? true,
         // omitted rather than null: admin_study_import reads ch -> 'pages' with jsonb_array_elements_text
         ...(m.pages ? { pages: m.pages } : {}),
         ...(c ? {
           est_minutes: c.est_minutes, review_status: c.review_status,
           meta: { ...c.meta, objective_statement: (m as { objective_statement?: string | null }).objective_statement ?? null },
-          sections: c.sections,
+          sections: c.sections, // quiz pool deliberately not included
         } : { review_status: "draft", meta: { objective_statement: (m as { objective_statement?: string | null }).objective_statement ?? null } }),
       };
     }),
   };
-  return { pkg, issues, authored: Object.keys(chapters).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) };
+  // Quiz pools are loaded separately (admin_study_import_quiz) after the chapters, so keys never ride in the chapter import.
+  return { pkg, quizzes, issues, authored: Object.keys(chapters).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) };
 }

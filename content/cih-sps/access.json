@@ -1,0 +1,7 @@
+{
+  "_note": "Commercial settings applied by `npm run import:study -- --course cih-sps`. Owner decisions D2 (2 Dec 2026): 7-day free trial, US$120 / 365 days on the shared SPS regional price row (src/lib/payments/catalogue.ts). Self enrollment opens only once a version is published and marked as the enrollment default (D6: 'Coming soon' on iparkar.com until the acceptance checklist passes).",
+  "enrollment_policy": "self",
+  "trial_days": 7,
+  "access_days": 365,
+  "price_label": "US$120"
+}

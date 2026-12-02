@@ -21,6 +21,8 @@ const Origin = z.object({
   origin: z.enum(["source", "editorial", "original"]),
   /** Guide PDF pages the block is drawn from; required for source blocks. */
   pages: z.tuple([z.number().int().positive(), z.number().int().positive()]).optional(),
+  /** Guide section the block comes from (e.g. "1.4"), for guides converted from their own source files (CIH-SPS). */
+  ref: z.string().min(1).max(40).optional(),
 });
 
 const md = z.string().min(1).max(12000);
@@ -43,6 +45,8 @@ const Blocks = [
   }),
   Origin.extend({
     type: z.literal("worked_example"), label: z.string(), title: z.string(), context: z.string().optional(),
+    /** Step reveal: "Try it first" shows the givens; each step opens on request; the answer sits in a green strip. */
+    reveal: z.boolean().optional(),
     given_label: z.string().optional(), given: md, find: md.optional(),
     steps: z.array(z.object({
       label: z.string(), md: md.optional(), tex: z.string().optional(),
@@ -52,6 +56,8 @@ const Blocks = [
   }),
   Origin.extend({
     type: z.literal("figure"), label: z.string(), caption: z.string().min(1), description: z.string().min(1).max(10000),
+    /** Author and licence line shown under the figure (required by Wikimedia Commons licences). */
+    credit: z.string().max(1000).optional(),
     /** Redrawn vector figure (iParkar design), wide layout; svg_phone is an optional narrow layout for small screens. */
     svg: SafeSvg.optional(),
     svg_phone: SafeSvg.optional(),
@@ -63,18 +69,31 @@ const Blocks = [
   }),
   Origin.extend({ type: z.literal("scenario"), title: z.string(), body: md, decision: md }),
   Origin.extend({
-    type: z.literal("callout"), variant: z.enum(["source_note", "common_error", "exam_tip", "editorial", "regional"]),
-    title: z.string(), md: md.optional(), items: z.array(md).optional(),
+    type: z.literal("callout"),
+    variant: z.enum(["source_note", "common_error", "exam_tip", "editorial", "regional", "key_concept", "remember", "field", "regulation"]),
+    title: z.string(), md: md.optional(), items: z.array(md).optional(), md_after: md.optional(),
   }),
+  /** Formula box: one or more display equations, the BGC equation-sheet status and a variable table. */
+  Origin.extend({
+    type: z.literal("formula"), label: z.string().min(1), title: z.string().min(1),
+    sheet: z.enum(["on", "off", "partial"]), status: z.string().min(1).max(400), source: z.string().max(400).optional(),
+    tex: z.array(z.string().min(1).max(2000)).min(1).max(6),
+    variables: z.array(z.object({ symbol: z.string().min(1), meaning: z.string(), unit: z.string() })).default([]),
+    alt: z.string().min(1).max(2000), note: md.optional(),
+  }),
+  /** Common exam traps as flip cards: the trap on the front, the correction on the back. */
+  Origin.extend({ type: z.literal("traps"), title: z.string().min(1), items: z.array(z.object({ trap: md, correction: md })).min(1) }),
   Origin.extend({ type: z.literal("summary"), items: z.array(md).min(1) }),
   Origin.extend({ type: z.literal("glossary"), terms: z.array(z.object({ term: z.string(), definition: md })).min(1) }),
   Origin.extend({ type: z.literal("related"), chapters: z.array(z.object({ code: z.string().regex(/^\d+\.\d+$/), title: z.string() })).min(1) }),
   Origin.extend({ type: z.literal("references"), items: z.array(z.string().min(1)).min(1) }),
   z.object({ type: z.literal("activity"), code: z.string() }),
+  /** Where the chapter quiz (pool in ChapterContent.quiz) is shown; at most one per chapter. */
+  z.object({ type: z.literal("quiz") }),
 ] as const;
 
 export const BlockSchema = z.discriminatedUnion("type", Blocks).superRefine((b, ctx) => {
-  if ("origin" in b && b.origin === "source" && !b.pages) ctx.addIssue({ code: "custom", message: "source block needs pages" });
+  if ("origin" in b && b.origin === "source" && !b.pages && !b.ref) ctx.addIssue({ code: "custom", message: "source block needs pages or a guide section ref" });
 });
 export type Block = z.infer<typeof BlockSchema>;
 
@@ -153,6 +172,29 @@ export const SectionSchema = z.object({
   if (placed.join() !== defined.join()) ctx.addIssue({ code: "custom", message: `section ${s.code}: activity blocks ${placed} ≠ activities ${defined}` });
 });
 
+/** Chapter quiz: a pool of single-choice items; each attempt draws items_per_attempt (server-side, see study_quiz_start). */
+export const QuizSchema = z.object({
+  items_per_attempt: z.number().int().min(1).max(100),
+  pass_percent: z.number().int().min(1).max(100),
+  items: z.array(z.object({
+    code: z.string().regex(/^[a-z0-9-]{1,40}$/),
+    objective: z.number().int().positive().optional(),
+    review_chapter: z.string().regex(/^\d+\.\d+$/).optional(),
+    spec: z.object({ prompt: md, options: z.array(Option).min(2) }),
+    answer_key: z.object({ correct: z.string() }),
+    feedback: Feedback,
+    tags: z.record(z.string(), z.unknown()).optional(),
+  }).superRefine((it, ctx) => {
+    const ids = it.spec.options.map((o) => o.id);
+    if (!ids.includes(it.answer_key.correct)) ctx.addIssue({ code: "custom", message: `${it.code}: key not an option` });
+  })),
+}).superRefine((q, ctx) => {
+  if (q.items.length < q.items_per_attempt) ctx.addIssue({ code: "custom", message: `quiz pool ${q.items.length} < ${q.items_per_attempt} per attempt` });
+  const codes = q.items.map((i) => i.code);
+  if (new Set(codes).size !== codes.length) ctx.addIssue({ code: "custom", message: "duplicate quiz item codes" });
+});
+export type Quiz = z.infer<typeof QuizSchema>;
+
 export const ChapterContentSchema = z.object({
   id: z.string().regex(/^\d+\.\d+$/),
   est_minutes: z.number().int().positive().optional(),
@@ -164,7 +206,10 @@ export const ChapterContentSchema = z.object({
     source: z.object({ edition: z.string(), pages: z.tuple([z.number(), z.number()]).optional() }).passthrough(),
   }).passthrough(),
   sections: z.array(SectionSchema).min(1),
+  quiz: QuizSchema.optional(),
 }).superRefine((c, ctx) => {
+  const quizBlocks = c.sections.flatMap((s) => s.blocks).filter((b) => b.type === "quiz").length;
+  if (quizBlocks > 1 || (quizBlocks === 1) !== !!c.quiz) ctx.addIssue({ code: "custom", message: "a chapter quiz needs exactly one quiz block and a quiz pool" });
   const codes = c.sections.map((s) => s.code);
   if (new Set(codes).size !== codes.length) ctx.addIssue({ code: "custom", message: "duplicate section codes" });
   const acts = c.sections.flatMap((s) => s.activities.map((a) => a.code));
@@ -179,7 +224,7 @@ export type ChapterContent = z.infer<typeof ChapterContentSchema>;
 export const ManifestSchema = z.object({
   course: z.object({ code: z.string(), title: z.string(), product: z.string(), version: z.string() }).passthrough(),
   source: z.object({ title: z.string(), edition: z.string(), stated_blueprint: z.string(), blueprint_note: z.string() }).passthrough(),
-  domains: z.array(z.object({ domain: z.number(), title: z.string(), weight: z.number(), chapter_count: z.number() }).passthrough()).min(1).max(12),
+  domains: z.array(z.object({ domain: z.number(), title: z.string(), weight: z.number(), chapter_count: z.number() }).passthrough()).min(1).max(20), // 20 = study_domains.number limit (CIH-SPS has 17 modules)
   chapters: z.array(z.object({
     id: z.string(), domain: z.number(), title: z.string(), objectives: z.array(z.string()),
     prerequisite: z.boolean(), pages: z.tuple([z.number(), z.number()]).nullable(),

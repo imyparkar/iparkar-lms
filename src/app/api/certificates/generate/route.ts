@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getSession } from "@/lib/auth/session";
 import { issueCertificate } from "@/lib/certificates/issue";
+import { sendCertificateEmail } from "@/lib/certificates/email";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,10 @@ export async function POST(req: NextRequest) {
 
   const r = await issueCertificate(session.supabase, course, b.name, b.confirm);
   if (!r.ok) return NextResponse.json({ ok: false, error: r.error, message: r.message }, { status: r.status });
+  // Only the request that issued the certificate sends the email (repeat requests return already: true).
+  if (!r.already && session.user.email) {
+    await sendCertificateEmail({ to: session.user.email, name: session.profile.full_name ?? session.profile.username, course: course, code: r.certificate_code });
+  }
   return NextResponse.json({ ok: true, certificate_code: r.certificate_code, already_issued: r.already,
     download_url: `/api/certificates/${r.certificate_code}` }, { headers: { "cache-control": "no-store" } });
 }

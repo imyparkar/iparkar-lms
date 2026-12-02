@@ -10,7 +10,7 @@ vi.mock("@opennextjs/cloudflare", () => ({ getCloudflareContext: async () => ({ 
 import { certificateAssets } from "@/lib/certificates/assets";
 import { formatCertificateDate, renderCertificatePdf, type CertificateData } from "@/lib/certificates/pdf";
 import { normalizeName, validateCertificateName } from "@/lib/certificates/name";
-import { issueCertificate } from "@/lib/certificates/issue";
+import { issueCertificate, reissueCertificate } from "@/lib/certificates/issue";
 
 const base: CertificateData = {
   name: "Heena Parkar", certificateNo: "IPL-PMP-7F3A-19C2", completionDateISO: "2026-11-21T09:30:00Z",
@@ -130,6 +130,43 @@ describe("issueCertificate", () => {
     const s = session(claimed);
     const r = await issueCertificate(s, "PMP-SPS", "Ben Okafor", "Ben Okafur", { bucket: { get: vi.fn(), put: vi.fn() }, service: { rpc: vi.fn() } as any });
     expect(r).toMatchObject({ ok: false, error: "invalid_name" });
+    expect(s.rpc).not.toHaveBeenCalled();
+  });
+});
+
+describe("reissueCertificate (name correction)", () => {
+  const claimed = {
+    ok: true, state: "claimed", claim_token: "rtok", reissue: 2,
+    certificate: { id: "c9", user_id: "u9", course_code: "CIH-SPS", certificate_code: "IPL-CIHS-AAAA-BBBB", name_on_certificate: "Amira Haddad",
+      previous_name: "Amira Hadad", certificate_title: "CIH Self Paced Study Course — Certified Industrial Hygienist (CIH®) Exam Preparation",
+      short_title: "CIH Self Paced Study Course", completed_at: "2026-11-30T09:30:00Z", issued_at: "2026-12-01T10:00:00Z", hours: 40,
+      categories: {}, wording: "hours", template: "nordic-a4-landscape-v1", issuer: "iParkar Learning",
+      signatory_name: "Imran Parkar, CIH, CSP", signatory_title: "Course director" },
+  };
+  const session = (r: any) => ({ rpc: vi.fn(async () => ({ data: r, error: null })) }) as any;
+
+  it("stores the new PDF under a reissue key, then finalizes; the old file is not overwritten", async () => {
+    const order: string[] = [];
+    const bucket = { get: vi.fn(), put: vi.fn(async (k: string) => { order.push(`put:${k}`); }) };
+    const service = { rpc: vi.fn(async (fn: string) => { order.push(fn); return { data: { ok: true, email: "amira@example.test" }, error: null }; }) } as any;
+    const s = session(claimed);
+    const r = await reissueCertificate(s, "IPL-CIHS-AAAA-BBBB", "Amira Haddad", "Amira Haddad", "Learner's email", { bucket, service });
+    expect(r).toEqual({ ok: true, certificate_code: "IPL-CIHS-AAAA-BBBB", course_code: "CIH-SPS", name: "Amira Haddad", previous_name: "Amira Hadad", email: "amira@example.test" });
+    expect(s.rpc).toHaveBeenCalledWith("admin_study_reissue_claim", { p_code: "IPL-CIHS-AAAA-BBBB", p_name: "Amira Haddad", p_reason: "Learner's email" });
+    expect(order).toEqual(["put:certificates/u9/IPL-CIHS-AAAA-BBBB-r2.pdf", "service_finalize_study_certificate_reissue"]);
+    expect(service.rpc.mock.calls[0][1]).toMatchObject({ p_certificate: "c9", p_token: "rtok", p_storage_key: "certificates/u9/IPL-CIHS-AAAA-BBBB-r2.pdf" });
+  });
+  it("releases the reissue when saving fails, and maps database refusals to messages", async () => {
+    const bucket = { get: vi.fn(), put: vi.fn(async () => { throw new Error("R2 down"); }) };
+    const service = { rpc: vi.fn(async () => ({ data: { ok: true }, error: null })) } as any;
+    const r = await reissueCertificate(session(claimed), "IPL-CIHS-AAAA-BBBB", "Amira Haddad", "Amira Haddad", "x", { bucket, service });
+    expect(r).toMatchObject({ ok: false, error: "save_failed" });
+    expect(service.rpc.mock.calls.map((c: any[]) => c[0])).toEqual(["service_release_study_certificate_reissue"]);
+    const revoked = await reissueCertificate(session({ ok: false, error: "certificate_revoked" }), "IPL-CIHS-AAAA-BBBB", "Amira Haddad", "Amira Haddad", "x",
+      { bucket: { get: vi.fn(), put: vi.fn() }, service: { rpc: vi.fn() } as any });
+    expect(revoked).toMatchObject({ ok: false, status: 409, message: expect.stringMatching(/revoked/) });
+    const s = session(claimed);
+    expect(await reissueCertificate(s, "IPL-CIHS-AAAA-BBBB", "Amira Haddad", "Amira Hadad", "x", { bucket, service })).toMatchObject({ error: "invalid_name" });
     expect(s.rpc).not.toHaveBeenCalled();
   });
 });

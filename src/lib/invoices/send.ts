@@ -19,7 +19,7 @@ export async function loadInvoiceDoc(row: Row, db = getServiceClient()): Promise
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 type EmailAddress = { email: string; name: string };
-type SendEmail = {
+export type SendEmail = {
   send(msg: {
     to: string | EmailAddress; from: string | EmailAddress; replyTo?: string | EmailAddress; bcc?: string | EmailAddress;
     subject: string; html?: string; text?: string;
@@ -28,7 +28,7 @@ type SendEmail = {
 };
 
 /** Cloudflare Email Service binding (wrangler.jsonc "send_email": [{ "name": "EMAIL" }]). */
-async function emailBinding(): Promise<SendEmail | null> {
+export async function emailBinding(): Promise<SendEmail | null> {
   try {
     const { env } = await getCloudflareContext({ async: true });
     return (env as unknown as { EMAIL?: SendEmail }).EMAIL ?? null;

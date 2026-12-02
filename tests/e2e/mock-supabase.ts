@@ -39,13 +39,16 @@ const COURSE = process.env.MOCK_COURSE ?? "asp-sps"; // MOCK_COURSE=csp-sps serv
 const manifest = JSON.parse(readFileSync(join(root, `content/${COURSE}/manifest.json`), "utf8"));
 const dir = join(root, `imports/${COURSE}/chapters`);
 const raw = existsSync(dir) ? Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => [f, JSON.parse(readFileSync(join(dir, f), "utf8"))])) : {};
-const { pkg, issues } = buildPackage(manifest, raw);
+const { pkg, quizzes, issues } = buildPackage(manifest, raw);
 if (issues.length) throw new Error(JSON.stringify(issues));
 const imp = await rpc(db, users["admin@example.test"], "admin_study_import", [JSON.stringify(pkg)], ["jsonb"]);
 for (const u of ["learner@example.test", "other@example.test"]) {
   await rpc(db, users["admin@example.test"], "admin_study_enroll", [users[u], imp.version_id, true], ["uuid", "uuid", "boolean"]);
 }
 const adminId = users["admin@example.test"];
+for (const q of quizzes) {
+  console.log("quiz", q.chapter, (await rpc(db, adminId, "admin_study_import_quiz", [JSON.stringify({ course: pkg.course.code, version: pkg.course.version, ...q })], ["jsonb"])).ok);
+}
 const resFile = join(root, `imports/${COURSE}/resources.json`);
 if (existsSync(resFile)) {
   const resources = JSON.parse(readFileSync(resFile, "utf8")).resources;
@@ -63,6 +66,26 @@ if (process.env.MOCK_PUBLISH !== "0") {
   }
 }
 console.log("seeded", imp.counts);
+
+// MOCK_ISSUED_CERT=1: other@ holds an issued certificate (synthetic completion), to try the admin certificate tools.
+// [mock] no PDF is stored for it until an admin reissues it.
+if (process.env.MOCK_ISSUED_CERT === "1") {
+  const O = users["other@example.test"];
+  const k = (await db.query<{ id: string }>(`insert into study_course_completions (enrollment_id, user_id, course_id, version_id, learner_name,
+      course_title, version_label, chapters_completed, completed_at, record_code)
+    select e.id, e.user_id, e.course_id, e.version_id, 'Other Learnr', $2, $3, 17, now() - interval '3 days', 'MOCK-REC-0001'
+      from study_enrollments e where e.user_id = $1 returning id`, [O, pkg.course.title, pkg.course.version])).rows[0].id;
+  const r = await db.query<{ certificate_code: string }>(`insert into study_certificates (certificate_code, completion_id, enrollment_id, user_id,
+      course_code, name_on_certificate, certificate_title, short_title, version_label, completed_at, hours, categories, wording, template)
+    select 'IPL-' || coalesce(p.code_prefix, 'X') || '-MOCK-0001', k.id, k.enrollment_id, k.user_id, p.course_code, 'Other Learnr',
+      p.certificate_title, p.short_title, k.version_label, k.completed_at, p.hours, p.categories, p.wording, p.template
+      from study_course_completions k, study_certificate_programs p where k.id = $1 and p.course_code = $2 returning certificate_code`,
+    [k, pkg.course.code]);
+  await db.query(`update study_certificates set status = 'issued', issued_at = now() - interval '2 days',
+      storage_key = 'certificates/' || user_id || '/' || certificate_code || '.pdf', file_sha256 = $2, file_bytes = 1 where certificate_code = $1`,
+    [r.rows[0].certificate_code, "0".repeat(64)]);
+  console.log("issued certificate", r.rows[0].certificate_code, "for other@");
+}
 
 // MOCK_PMP_DIR=imports/PMP26_Question_Bank also loads the PMP bank, opens the PMP course and enrols learner@
 if (process.env.MOCK_PMP_DIR) {

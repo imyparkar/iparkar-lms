@@ -29,6 +29,8 @@ const ON_SALE: Record<string, readonly number[]> = {
   // Self Paced Study Courses: 365 days (build.mjs on iparkar.com).
   "ASP-SPS": [365],
   "CSP-SPS": [365],
+  // CIH Self Paced Study Course: shared SPS price (US$120; owner D2, 2 Dec 2026). No COURSE_PRICES override.
+  "CIH-SPS": [365],
   // PMP® Exam Prep Course (35-hour self-paced, certificate of course completion): own prices in COURSE_PRICES.
   "PMP-SPS": [365],
   // Live online course "Basic Principles in Occupational Hygiene" (one cohort place, 365 days' access): own prices in COURSE_PRICES.

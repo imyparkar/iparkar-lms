@@ -44,11 +44,12 @@ async function main() {
   const dir = join("imports", course, "chapters");
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")) : [];
   const raw = Object.fromEntries(files.map((f) => [f, JSON.parse(readFileSync(join(dir, f), "utf8"))]));
-  const { pkg, issues, authored } = buildPackage(manifest, raw, { version: args.version });
+  const { pkg, quizzes, issues, authored } = buildPackage(manifest, raw, { version: args.version });
 
   console.log(`Manifest: ${pkg.chapters.length} chapters in ${pkg.domains.length} domains · version ${pkg.course.version}`);
   console.log(`Authored chapters (${authored.length}): ${authored.join(", ") || "none"}`);
   console.log(`In preparation: ${pkg.chapters.length - authored.length}`);
+  console.log(`Chapter quizzes: ${quizzes.length ? quizzes.map((q) => `${q.chapter} (${q.items.length} items, ${q.items_per_attempt} per attempt, pass ${q.pass_percent}%)`).join(", ") : "none"}`);
 
   // Per-domain resources (formula sheets) and commercial settings.
   const resFile = join("imports", course, "resources.json");
@@ -110,6 +111,11 @@ async function main() {
     data = await rpc("admin_study_import", { p: part });
     console.log(`Imported chapters ${[...batch].join(", ") || "(structure only)"}:`, JSON.stringify(data));
     if (data?.ok === false) process.exit(1);
+  }
+  for (const q of quizzes) {
+    const r = await rpc("admin_study_import_quiz", { p: { course: pkg.course.code, version: pkg.course.version, ...q } });
+    console.log(`Quiz ${q.chapter}:`, JSON.stringify(r));
+    if (r?.ok === false) process.exit(1);
   }
   if (resources.length) {
     console.log("Resources:", JSON.stringify(await rpc("admin_study_import_resources", { p: { course: pkg.course.code, version: pkg.course.version, resources } })));

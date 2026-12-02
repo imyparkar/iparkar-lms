@@ -6,12 +6,14 @@ import { fmtDate } from "@/lib/format";
 import { courseCode } from "@/lib/study/types";
 import { PrintButton } from "@/components/study/PrintButton";
 import { GenerateCertificate } from "@/components/certificates/GenerateCertificate";
+import { CertificateChecklist, type CertConditions } from "@/components/certificates/Checklist";
 
 export const metadata = { title: "Completion record" };
 export const dynamic = "force-dynamic";
 
 type CertStatus = { ok: boolean; offered: boolean; enrolled: boolean; eligible: boolean; paid?: boolean; suggested_name: string | null;
-  certificate: { certificate_code: string; status: "pending" | "issued"; name_on_certificate: string; issued_at: string | null } | null };
+  conditions?: CertConditions | null;
+  certificate: { certificate_code: string; status: "pending" | "issued"; name_on_certificate: string; issued_at: string | null; revoked?: boolean } | null };
 type Completion = { ok: true; learner_name: string; course_title: string; product: string; version: string; completed_at: string; record_code: string; chapters_completed: number };
 
 export default async function CompletionPage({ params }: { params: Promise<{ course: string }> }) {
@@ -24,12 +26,16 @@ export default async function CompletionPage({ params }: { params: Promise<{ cou
   ]);
   const cs = cert as CertStatus | null;
   const profile = courseProfile(course);
+  // Courses with server-checked certificate conditions (e.g. CIH-SPS) show them with live status, before and after completion.
+  const checklist = cs?.offered && cs.conditions && cs.certificate?.status !== "issued"
+    ? <CertificateChecklist conditions={cs.conditions} course={course} issued={false} /> : null;
   if (!data?.ok) {
     return (
-      <div className="card max-w-[720px]">
-        <h1 className="text-heading-sm">No completion record yet</h1>
-        <p className="mt-2 text-body text-graphite">A completion record is created automatically when every required chapter is finished.{cs?.offered ? " Your certificate of course completion unlocks at the same time." : ""}</p>
-        <Link className="btn-primary mt-4" href={`/learn/${course}`}>Back to the course</Link>
+      <div className="card max-w-[720px] space-y-4">
+        <h1 className="text-heading-sm">{checklist ? "Certificate of completion" : "No completion record yet"}</h1>
+        <p className="text-body text-graphite">A completion record is created automatically when every required chapter is finished.{cs?.offered ? " Your certificate of course completion unlocks when all of these are done:" : ""}</p>
+        {checklist}
+        <Link className="btn-primary" href={`/learn/${course}`}>Back to the course</Link>
       </div>
     );
   }
@@ -43,8 +49,13 @@ export default async function CompletionPage({ params }: { params: Promise<{ cou
             <p className="text-subheading text-graphite">Course complete</p>
             <h2 id="cert-h" className="mt-1 text-heading-sm">Your iParkar Learning certificate of course completion</h2>
           </div>
-          {cs.eligible || issued
-            ? <GenerateCertificate course={courseCode(course)} suggestedName={cs.suggested_name ?? c.learner_name} issued={issued} />
+          {issued?.revoked
+            ? <p className="text-body text-graphite">This certificate ({issued.certificate_code}) has been revoked. Contact support@iparkar.com if you think this is wrong.</p>
+            : cs.eligible || issued
+            ? <GenerateCertificate course={courseCode(course)} suggestedName={cs.suggested_name ?? c.learner_name} issued={issued}
+                {...(profile.certificateNameHint ? { hint: profile.certificateNameHint } : {})} />
+            : checklist
+            ? checklist
             : cs.enrolled && cs.paid === false
               ? (
                 <div className="space-y-3">

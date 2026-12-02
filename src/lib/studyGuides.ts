@@ -36,7 +36,16 @@ export const STUDY_GUIDES: StudyGuide[] = [
     file: { downloadName: "iParkar-ASP-Exam-Study-Guide-Edition-1.pdf", label: "PDF · Edition 1 · 1,382 pages · 21 MB" },
     studyCourse: "ASP-SPS",
   },
-  { code: "CIH", title: "CIH® Exam Study Guide" },
+  {
+    code: "CIH",
+    title: "CIH® Exam Study Guide",
+    edition: "Edition 1 · BGC CIH Exam Blueprint (1 April 2022)",
+    summary:
+      "Our main study material for the CIH exam: all 17 BGC subject areas in 190 numbered sections. Each chapter opens with its objectives and prerequisites, teaches with figures, tables and formula boxes that say whether each equation is on the BGC equation sheet, works 112 calculations step by step, and closes with an applied case, a review of common exam traps and its references. Back matter holds the glossary, the formula and unit reference and the bibliography.",
+    stats: [["17", "chapters · BGC subject areas"], ["112", "worked examples"], ["638", "pages"]],
+    file: { downloadName: "iParkar-CIH-Exam-Study-Guide-Edition-1.pdf", label: "PDF · Edition 1 · 638 pages · 16 MB" },
+    studyCourse: "CIH-SPS",
+  },
   { code: "CFPS", title: "CFPS® Exam Study Guide" },
   { code: "QEP", title: "QEP® Exam Study Guide" },
 ];
