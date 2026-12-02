@@ -1,11 +1,13 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { STUDY_STORE_PREFIX } from "@/components/study/useStudySync";
+import { BEFORE_SIGNOUT, STUDY_STORE_PREFIX, type BeforeSignOut } from "@/components/study/useStudySync";
 
 /** Signed-in pages sign the learner out after this long with no mouse, keyboard, touch or scroll activity. */
 export const IDLE_LIMIT_MS = 10 * 60_000;
 /** A warning with a countdown appears this long before the sign-out. */
 const WARN_BEFORE_MS = 60_000;
+/** Longest wait for queued study saves (notes, resume position) before signing out anyway. */
+const DRAIN_MS = 4_000;
 /** Shared across tabs, so activity in one open tab keeps the others signed in too. */
 const KEY = "iparkar:last-activity";
 const EVENTS = ["pointerdown", "pointermove", "keydown", "wheel", "scroll", "touchstart"] as const;
@@ -47,10 +49,18 @@ export function IdleLogout() {
     if (now - written.current > 5_000) { written.current = now; writeLast(now); } // throttle storage writes
   }, []);
 
-  const signOut = useCallback(() => {
+  /**
+   * Idle sign-out: first send anything still queued, then sign out. This learner's buffers
+   * (an offline note change, applied-case drafts) are kept on this device for when they sign
+   * back in; a different account signing in on this browser discards them (useStudySync).
+   */
+  const signOut = useCallback(async () => {
     if (done.current) return;
     done.current = true;
-    clearStudyBuffers();
+    const waits: Promise<unknown>[] = [];
+    const ev: BeforeSignOut = new CustomEvent(BEFORE_SIGNOUT, { detail: { waitUntil: (p) => { waits.push(p); } } });
+    window.dispatchEvent(ev);
+    if (waits.length) await Promise.race([Promise.allSettled(waits), new Promise((r) => setTimeout(r, DRAIN_MS))]);
     if (nextRef.current) nextRef.current.value = window.location.pathname + window.location.search;
     formRef.current?.requestSubmit();
   }, []);
@@ -63,7 +73,7 @@ export function IdleLogout() {
       if (done.current) return;
       const last = Math.max(local.current, readLast(local.current));
       const idle = Date.now() - last;
-      if (idle >= IDLE_LIMIT_MS) return signOut();
+      if (idle >= IDLE_LIMIT_MS) { void signOut(); return; }
       const left = IDLE_LIMIT_MS - idle;
       setSecondsLeft(left <= WARN_BEFORE_MS ? Math.ceil(left / 1000) : null);
     };
@@ -102,7 +112,7 @@ export function IdleLogout() {
               For your security you’ll be signed out in <span className="font-semibold tabular-nums text-ink">{secondsLeft}</span> second{secondsLeft === 1 ? "" : "s"} because there has been no activity for a while. Your progress is saved.
             </p>
             <div className="mt-6 flex flex-wrap justify-end gap-2">
-              <button type="button" className="btn-outline" onClick={signOut}>Sign out now</button>
+              <button type="button" className="btn-outline" onClick={() => { clearStudyBuffers(); void signOut(); }}>Sign out now</button>
               <button type="button" className="btn-primary" onClick={stay} autoFocus>Stay signed in</button>
             </div>
           </div>

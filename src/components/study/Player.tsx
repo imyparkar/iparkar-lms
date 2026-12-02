@@ -8,7 +8,7 @@ import { StudyBlock, provenance } from "./Blocks";
 import { ActivityCard } from "./Activity";
 import { ChapterQuiz } from "./Quiz";
 import { ProgressMeter, StatusPill } from "./Progress";
-import { useStudySync } from "./useStudySync";
+import { draftKey, useStudySync } from "./useStudySync";
 import { Calculator } from "@/components/exam/Calculator";
 import { BetaNotice, isBeta } from "./BetaNotice";
 
@@ -258,7 +258,7 @@ export function Player({ userId, courseSlug, courseTitle, data, outline, startSe
   const renderActivity = (s: StudySection) => function ActivitySlot(code: string) {
     const a = s.activities.find((x) => x.code === code);
     if (!a) return null;
-    return <ActivityCard key={a.id} activity={a} sectionOpen={s.opened} onSubmit={submitActivity} onFeedbackRead={feedbackRead} onReview={go} />;
+    return <ActivityCard key={a.id} activity={a} sectionOpen={s.opened} onSubmit={submitActivity} onFeedbackRead={feedbackRead} onReview={go} draftKey={draftKey(userId, a.id)} />;
   };
 
   // One line per section, so the list stays short and readable.

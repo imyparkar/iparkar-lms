@@ -235,5 +235,41 @@ Each query quotes the guide and says why it looks wrong. The guide text is uncha
 3. ~~Applied-case rule~~: done (`min_written_words = 50`).
 4. ~~Certificate~~: done (section 5b), including the admin name-correction reissue (section 6 item 9).
 5. ~~Chapters 4–17 items and case guidance~~ — written 2 Dec 2026 (`imports/cih-sps/authoring/ch04–17.json`): 308 knowledge-check items, 280 quiz-pool items and guidance for all 70 case questions. Keys are balanced A–D; every calculation item is re-run by `calc_chNN_items.py`; `gen/validate.py` passes for every chapter; the highest stem similarity to the CIH practice bank is 0.61 (course-wide). Author queries Q12 onwards. **Author review pending.**
-6. iparkar.com page (brief §12) as "Coming soon"; then the acceptance checklist (brief §14).
-7. Import as `1.0.0-draft`, upload figures (`scripts/upload-study-assets.sh cih-sps`), pilot-enrol the owner.
+6. ~~iparkar.com page (brief §12) as "Coming soon"~~ — live 2 Dec 2026. Acceptance checklist run: section 9.
+7. ~~Import as `1.0.0-draft`, upload figures, pilot-enrol the owner~~ — done 2 Dec 2026.
+8. Before launch: ~~fix the applied-case draft gap (section 9, A2)~~ (done); publish the version and make it the enrolment default (a purchase by a learner who never started the trial needs a published default version); owner sign-offs in section 9; then `open:true` on the site.
+
+## 9. Acceptance checklist (brief §14) — run 2 Dec 2026
+
+Run on the local preview (mock backend, `1.0.0-draft` content), the live database (DB tests) and the live iparkar.com page. ✅ pass · ❌ fail · 👤 owner to do.
+
+**Content**
+- ✅ Counts: 17 modules, 190 sections, 112 worked examples, 17 applied cases (241 pages, matches the manifest and the live import).
+- ✅ 10 random sections (1.3, 3.10, 4.7, 6.3, 7.10, 7.12, 12.6, 13.5, 15.1, 17.9; seed 20261202) compared word for word with the Edition 1 PDF: coverage 0.92–0.99, no missing figures or tables. Every unmatched run is figure-label/diagram text (held as the figure and its description) or an equation the course renders as maths (e.g. V_bz = R_p·P_z + R_a·A_z in 7.10; Formula 7.10 in 7.12).
+- ✅ Calculations: all 17 `calc_chNN_items.py` outputs are byte-identical to the stored `.out.txt`; all 17 worked-example scripts (`source/chNN/calc_chNN.py`) re-run without error (ch02 and ch05 need numpy/scipy).
+- ✅ All 85 formula boxes show an equation-sheet status.
+- ✅ Figure credits present for 3.2–3.4 and 4.3–4.5 (author, source, licence).
+- ✅ No HTML entities, `<sub>` tags, `cid:` codes, soft hyphens or replacement characters in the converted content.
+
+**Assessment**
+- ✅ 380 section items + 340 quiz-pool items, each with a rationale, per-option feedback and tags; `gen/validate.py` passes for every chapter.
+- ✅ Keys spread across A–D in every chapter (no letter more than 2 above another).
+- ✅ Bank overlap: every course stem compared with all 1,000 CIH practice-bank stems (full `SequenceMatcher.ratio` on every pair that could exceed 0.6). Highest 0.79 (`cih7-kc-7.2-2`, "Which set of conditions defines standard air…"), so no pair reaches 0.8. Note: the earlier 0.61 figure came from `gen/sim.py`, which picks the closest bank stem by `quick_ratio` and can miss the true maximum. 👤 Optional: reword `cih7-kc-7.2-2`, which tests the same fact as a bank item.
+
+**Access and certificate**
+- ✅ Trial blocked, paid incomplete blocked, paid complete issued, expired paid (download only), admin grant with/without "Certificate eligible": 33 DB tests pass (`cih-certificates`, `study-quiz`, `study-access`).
+- ✅ Progress carries over: a purchase updates the same enrolment row that holds the trial progress (`study_section_progress` is keyed by enrolment; `study-access` tests "a verified purchase replaces the trial…" and "restores access … keeping the same enrollment"). Progress is server-side, so it follows the learner across devices.
+- ✅ **A2. Idle sign-out and drafts** — failed on the first run, fixed 2 Dec 2026. Notes were already saved to the server as the learner types, but applied-case answers typed and not yet submitted lived only in page memory and were lost on idle sign-out, and an offline note change still queued was discarded at sign-out. Now: (1) written answers are kept as a draft on the device as the learner types (`draftKey` in `useStudySync`, `Activity.tsx`) and cleared on submit; (2) the idle sign-out first drains the save queue (up to 4 s, `BEFORE_SIGNOUT` event) and keeps this learner's buffers, which a different account signing in on that browser discards; the Sign out button still clears everything. Tested on the preview with a 2-minute limit: draft typed → idle sign-out → sign in → draft restored → submitted → draft cleared.
+- 👤 Certificate PDF compared with the shared template and QR checked on iparkar.com/verify (needs a paid, completed learner on production).
+
+**Design and accessibility**
+- ✅ axe-core 4.10 (WCAG 2.1 A/AA + best practice) on course home, lesson (7.12, 3.2), applied case and review (7.90), quiz (7.99), glossary, formula sheet, search and completion: **no serious or critical issues** after one fix — the worked-example "Try it first" note sat inside the `<dl>` (`Interactive.tsx`; moved after it). The only other serious flag is the "Mark as studied" button in its disabled state during load (exempt from contrast).
+- Moderate/minor left: heading order skips a level (glossary, formula sheet, search), two unlabelled `<section>` landmarks on the glossary, an empty row header in some tables, `role="status"` on the search results heading.
+- ✅ Phone (375 px) and tablet (768 px): no horizontal page scroll on course home or lessons; sticky Back/Next bar.
+- ✅ Keyboard: skip link, logical tab order through header, sidebar and lesson, Midnight focus outline.
+- 👤 Full keyboard-only run through one module, including the quiz and calculator, and the desktop/tablet/phone screenshot review.
+
+**Website**
+- ✅ `/resources/study-courses/cih/` is live as "Coming soon"; `?country=IN` shows ₹9,999 and `?country=KW` KWD 35 per 365 days; title, meta description, structured data and sitemap entry present.
+- ✅ Trial/Buy are hidden while closed; when `open:true` they point to `app.iparkar.com/learn/cih-sps` and `/learn/cih-sps/buy` (`courseHref`).
+- ✅ Links to the course from the nav (every page), Resources, the study-courses grid, `/practice-exams/cih/` and the CIH card on `/certification-pathways/industrial-hygiene/`.
