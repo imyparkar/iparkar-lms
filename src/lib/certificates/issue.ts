@@ -97,9 +97,8 @@ async function renderClaimed(c: Claimed, courseCode: string, issuedAtISO: string
     breakdown: breakdown(code, c.categories as unknown as Record<string, number>),
   }, { fonts: { interRegular: assets.fonts.interRegular as Uint8Array, interMedium: assets.fonts.interMedium as Uint8Array,
                 serifLight: assets.fonts.frauncesLight }, signature }) : await renderCertificatePdf({
-    // Course-template certificates print the date of issue; the PMP template prints the date of completion.
     name: c.name_on_certificate, certificateNo: c.certificate_code,
-    completionDateISO: c.template === "course-a4-landscape-v1" ? issuedAtISO : c.completed_at,
+    completionDateISO: c.completed_at,
     issuedAtISO: c.completed_at, courseTitle: c.certificate_title, courseShortTitle: c.short_title,
     totalHours: Number(c.hours), categories: c.categories, mode: c.wording, issuer: c.issuer,
     instructorName: c.signatory_name, instructorTitle: c.signatory_title, siteLabel: "iparkar.com", timeZone: "UTC",
