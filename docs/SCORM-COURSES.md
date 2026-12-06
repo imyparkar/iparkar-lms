@@ -67,3 +67,15 @@ SAT issues a certificate of completion: **2 contact hours, 0.2 CEU (provider-iss
 - **Learner journey:** `/free/sat` shows a "Certificate of completion" card: locked with progress until all six modules are passed, then the name + confirm form and the download.
 - **Tests:** `tests/db/scorm-certificates.test.ts` (9).
 - **Go-live:** apply the migration, deploy the app. No site change is needed.
+
+## Foundations of Occupational Hygiene (added 6 Dec 2026)
+
+Second free course, code **`ohf`**: six units (lessons, HSE videos, interactive cards and calculators, a knowledge check and a reflective account per unit) and a 40-question final assessment that unlocks only when every unit is complete. Built in the iParkar design system; pictures are open-licence (Wikimedia Commons and US government) with credits in the package's Media register.
+
+- **One SCORM 1.2 module** (`course`, mastery 60). The package keeps all progress, including the six reflective accounts, in `cmi.suspend_data` and ignores the browser's local copy when the LMS is present. It reports `incomplete` until the final assessment is passed, then `passed` with the best score, so "every module passed" means every unit and assessment is complete.
+- **Larger suspend_data.** `scorm_attempts.suspend_data` and `scorm_commit` now accept up to 64000 characters (the SCORM 2004 size), the player's `LMSSetValue` check matches, and `/api/scorm/commit` accepts bodies up to 70 000 characters. A full course with long reflections is about 26 000 characters. `scorm_modules.minutes` may now be up to 6000.
+- **Certificate OHF:** `nordic-a4-landscape-v1`, 30 contact hours (3.0 CEU, provider-issued), signed Imran Parkar, CIH, CIT, Course director; wording in `courseText.ts`; `SCORM_CERTIFICATE_COURSES` includes it.
+- **Course page and My learning** wording per course: `src/lib/scorm/courseCopy.ts` (SAT keeps its original text).
+- **Videos** play inside the lesson on app.iparkar.com (the package embeds YouTube when served from an iparkar.com host); the player frame now also allows `encrypted-media` and `picture-in-picture`.
+- **Migration:** `supabase/migrations/20261206000100_oh_foundations_course.sql` (additive, re-runnable). **Tests:** `tests/db/ohf-course.test.ts` (4).
+- **Files:** `scripts/upload-scorm.sh ohf course="iParkar-OHF-Foundations-SCORM12.zip"` (the package is kept out of this public repository).

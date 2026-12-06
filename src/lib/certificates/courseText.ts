@@ -17,6 +17,12 @@ export const COURSE_TEXT: Record<string, CourseText> = {
     subtitle: "Analysis · Design · Development · Implementation · Evaluation",
     footnote: PROVIDER,
   },
+  // Foundations of Occupational Hygiene: free self-paced SCORM course (owner, 6 Dec 2026).
+  OHF: {
+    bodyLine: "has completed all six units and passed the final assessment of the self-paced online course",
+    subtitle: "Hazards · Physiology · Chemical and physical agents · Exposure assessment · Control",
+    footnote: `${PROVIDER} This is a certificate of completion of an independent iParkar Learning course; it is not a qualification awarded or endorsed by any professional or awarding body.`,
+  },
   "PMP-SPS": {
     bodyLine: STUDY_BODY,
     subtitle: "35 contact hours of project management education across the PMI Talent Triangle®",

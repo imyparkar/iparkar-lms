@@ -9,6 +9,7 @@ import { studyBuyUrl } from "@/lib/study/buy";
 import type { StudyOffer } from "@/lib/study/types";
 import { guideForStudyCourse } from "@/lib/studyGuides";
 import type { ScormCourseSummary } from "@/lib/scorm/types";
+import { freeCourseCopy } from "@/lib/scorm/courseCopy";
 
 export const metadata = { title: "My learning" };
 export const dynamic = "force-dynamic";
@@ -45,10 +46,10 @@ export default async function MyLearning({ searchParams }: { searchParams: Promi
           <div className="grid gap-4 md:grid-cols-2">
             {free.map((f) => (
               <article key={f.code} className="card flex flex-col">
-                <p className="text-caption text-graphite">Free with your account · {f.modules_total} modules</p>
+                <p className="text-caption text-graphite">Free with your account · {freeCourseCopy(f.code).card(f.modules_total)}</p>
                 <h3 className="mt-1 text-[20px] font-semibold leading-snug">{f.title}</h3>
                 {f.summary && <p className="mt-2 text-body-sm text-graphite">{f.summary}</p>}
-                {f.started && <div className="mt-4"><ProgressMeter size="sm" done={f.modules_done} total={f.modules_total} label="Modules completed" /></div>}
+                {f.started && f.modules_total > 1 && <div className="mt-4"><ProgressMeter size="sm" done={f.modules_done} total={f.modules_total} label="Modules completed" /></div>}
                 <div className="mt-5 flex flex-wrap gap-2">
                   <Link href={`/free/${f.code}`} className="btn-primary">
                     {f.modules_done === f.modules_total && f.modules_total > 0 ? "Review the course" : f.started ? "Continue" : "Start free course"}
