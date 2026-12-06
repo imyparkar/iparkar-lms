@@ -16,7 +16,7 @@ export type CertificateBucket = {
 };
 export const CERT_PREFIX = "certificates/";
 /** Programme codes whose certificates are earned in a free SCORM course (study_certificate_programs.completion_rule = 'scorm'). */
-export const SCORM_CERTIFICATE_COURSES = new Set(["SAT"]);
+export const SCORM_CERTIFICATE_COURSES = new Set(["SAT", "OHF"]);
 /**
  * The instructor's handwritten signature (transparent PNG), kept in the private bucket rather than in this public
  * repository. Upload it once: `wrangler r2 object put iparkar-study-guides/certificate-assets/signature.png --file signature.png --remote`.

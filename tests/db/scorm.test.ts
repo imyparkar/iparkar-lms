@@ -28,7 +28,7 @@ describe("catalogue", () => {
   });
   it("lists the course for any signed-in learner, not started", async () => {
     const list = await rpc(db, ben, "scorm_my_courses");
-    expect(list).toHaveLength(1);
+    expect(list.map((c: { code: string }) => c.code)).toEqual(["sat", "ohf"]);
     expect(list[0]).toMatchObject({ code: "sat", modules_total: 6, modules_done: 0, started: false });
   });
   it("refuses anonymous and suspended users", async () => {
@@ -66,7 +66,7 @@ describe("launch, commit and resume", () => {
     expect(await err(commit(ana, "overview", { lesson_status: "done" }))).toMatch(/invalid_lesson_status/);
     expect(await err(commit(ana, "overview", { score_raw: "101" }))).toMatch(/invalid_score/);
     expect(await err(commit(ana, "overview", { score_raw: "-5" }))).toMatch(/invalid_score/);
-    expect(await err(commit(ana, "overview", { suspend_data: "x".repeat(4097) }))).toMatch(/suspend_data_too_long/);
+    expect(await err(commit(ana, "overview", { suspend_data: "x".repeat(64_001) }))).toMatch(/suspend_data_too_long/);
     expect(await err(commit(ana, "overview", { lesson_location: "x".repeat(256) }))).toMatch(/lesson_location_too_long/);
     expect(await err(commit(ana, "overview", { session_time: "1 hour" }, true))).toMatch(/invalid_session_time/);
   });

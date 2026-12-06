@@ -5,6 +5,7 @@ import { fmtDate } from "@/lib/format";
 import { ProgressMeter } from "@/components/study/Progress";
 import { SLUG, isDone, nextModule, statusLabel, type ScormCourse } from "@/lib/scorm/types";
 import { GenerateCertificate } from "@/components/certificates/GenerateCertificate";
+import { freeCourseCopy } from "@/lib/scorm/courseCopy";
 
 type CertStatus = {
   ok: boolean; offered: boolean; course_code?: string; hours?: number; completed?: boolean; completed_at?: string | null;
@@ -32,6 +33,7 @@ export default async function FreeCoursePage({ params }: { params: Promise<{ cou
   const next = nextModule(c.modules);
   const allDone = done === c.modules.length && c.modules.length > 0;
   const minutes = c.modules.reduce((s, m) => s + (m.minutes ?? 0), 0);
+  const copy = freeCourseCopy(c.code);
 
   return (
     <div className="space-y-8">
@@ -45,7 +47,7 @@ export default async function FreeCoursePage({ params }: { params: Promise<{ cou
           <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-[-0.8px]">{c.title}</h1>
           {c.summary && <p className="mt-3 font-serif text-lead text-white">{c.summary}</p>}
           <div className="mt-6"><ProgressMeter dark done={done} total={c.modules.length} label="Modules completed" /></div>
-          <p className="mt-3 text-body-sm text-white">{c.modules.length} modules · about {Math.round(minutes / 5) * 5} minutes in total · free with your iParkar account</p>
+          <p className="mt-3 text-body-sm text-white">{copy.meta(c.modules.length, minutes)}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {next && (
               <Link href={`/scorm/${c.code}/${next.code}`} className="btn-primary">
@@ -57,15 +59,13 @@ export default async function FreeCoursePage({ params }: { params: Promise<{ cou
         <div className="card">
           <h2 className="text-heading-sm">How it works</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-body text-graphite">
-            <li>Work through the modules in order — each takes 15 to 25 minutes.</li>
-            <li>Every module ends with knowledge checks. Score 80% or more to pass it.</li>
-            <li>Your place is saved automatically, so you can stop and pick up again on any device.</li>
+            {copy.how.map((line) => <li key={line}>{line}</li>)}
           </ul>
         </div>
       </section>
 
       <section aria-labelledby="mods-h">
-        <h2 id="mods-h" className="text-heading-sm">Modules</h2>
+        <h2 id="mods-h" className="text-heading-sm">{copy.modulesHeading}</h2>
         <ol className="mt-4 grid gap-3">
           {c.modules.map((m, i) => {
             const s = statusLabel(m.status);
@@ -103,15 +103,14 @@ export default async function FreeCoursePage({ params }: { params: Promise<{ cou
             </div>
           ) : (
             <p className="mt-2 text-body text-graphite">
-              Pass all {c.modules.length} modules, scoring 80% or more in each module&apos;s knowledge checks, to unlock your certificate:
-              {" "}{Number(cert.hours)} contact hours ({Number(cert.hours) / 10} CEU), self-paced online, with a QR code anyone can use to verify it. You&apos;ve passed {done} of {c.modules.length}.
+              {copy.unlock(Number(cert.hours), done, c.modules.length)}
             </p>
           )}
         </section>
       )}
 
       <p className="max-w-[720px] text-body-sm text-graphite">
-        This free course is general professional development. The certificate of completion is issued by iParkar Learning and its contact hours and CEU are provider-issued; it isn&apos;t a certification and doesn&apos;t count towards any BCSP credential.
+        {copy.disclaimer}
       </p>
     </div>
   );

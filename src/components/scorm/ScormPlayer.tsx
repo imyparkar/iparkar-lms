@@ -19,6 +19,8 @@ const ERROR_TEXT: Record<Errors, string> = {
   "401": "Not implemented error", "403": "Element is read only", "404": "Element is write only", "405": "Incorrect data type",
 };
 const STATUS = ["passed", "completed", "failed", "incomplete", "browsed", "not attempted"];
+/** suspend_data limit (raised from SCORM 1.2's 4096 to SCORM 2004's 64000 so long reflective accounts fit; matches scorm_commit). */
+const SUSPEND_MAX = 64_000;
 const ACTIVITY = ["pointerdown", "pointermove", "keydown", "wheel", "scroll", "touchstart"] as const;
 
 function timespan(ms: number) {
@@ -119,7 +121,7 @@ export function ScormPlayer({ launch, courseHref, position, total, nextHref }:
         if (!WRITABLE.has(key)) { lastError = "401"; return "false"; }
         if (key === "cmi.core.lesson_status" && (!STATUS.includes(value) || value === "not attempted")) { lastError = "405"; return "false"; }
         if (key.startsWith("cmi.core.score.") && value !== "" && !/^\d{1,3}(\.\d{1,2})?$/.test(value)) { lastError = "405"; return "false"; }
-        if (key === "cmi.suspend_data" && value.length > 4096) { lastError = "405"; return "false"; }
+        if (key === "cmi.suspend_data" && value.length > SUSPEND_MAX) { lastError = "405"; return "false"; }
         if (key === "cmi.core.lesson_location" && value.length > 255) { lastError = "405"; return "false"; }
         values[key] = value;
         const map: Record<string, string> = {
@@ -194,7 +196,7 @@ export function ScormPlayer({ launch, courseHref, position, total, nextHref }:
         src={src}
         onLoad={onFrameLoad}
         className="w-full flex-1 border-0 bg-white"
-        allow="fullscreen"
+        allow="fullscreen; encrypted-media; picture-in-picture"
       />
     </div>
   );

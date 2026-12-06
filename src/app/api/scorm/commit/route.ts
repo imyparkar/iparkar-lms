@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
   let body: unknown;
   try {
     const text = await req.text();
-    if (text.length > 16_000) return NextResponse.json({ ok: false, error: "too_large" }, { status: 413 });
+    if (text.length > 70_000) return NextResponse.json({ ok: false, error: "too_large" }, { status: 413 });
     body = JSON.parse(text);
   } catch {
     return NextResponse.json({ ok: false, error: "bad_request" }, { status: 400 });
