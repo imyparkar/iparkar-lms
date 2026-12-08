@@ -49,6 +49,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         <p className="mt-1 text-body-sm text-graphite">Internal study guides shown on dashboards — not official passing standards.</p>
         <form action={updateIndicators} className="mt-4 flex flex-wrap items-end gap-3">
           <div><label className="field-label">Strong at or above (%)</label><input name="strong" type="number" min={1} max={100} defaultValue={indicators.strong} className="field-input w-32" /></div>
+          <div><label className="field-label">Good at or above (%)</label><input name="good" type="number" min={1} max={99} defaultValue={(indicators as { good?: number }).good ?? 70} className="field-input w-32" /></div>
           <div><label className="field-label">Developing at or above (%)</label><input name="developing" type="number" min={1} max={99} defaultValue={indicators.developing} className="field-input w-32" /></div>
           <div><label className="field-label">Flag samples below (questions)</label><input name="min_questions" type="number" min={1} defaultValue={indicators.min_questions} className="field-input w-32" /></div>
           <button className="btn-outline" type="submit">Save</button>

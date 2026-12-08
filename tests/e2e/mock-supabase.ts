@@ -67,6 +67,52 @@ if (process.env.MOCK_PUBLISH !== "0") {
 }
 console.log("seeded", imp.counts);
 
+// MOCK_EXAMS=1: learner@ gets ASP and CSP practice exams with a spread of synthetic attempts over
+// the last ten weeks, and some completed study chapters, to preview the learner dashboard.
+// [mock] fixture items and backdated timestamps only; never production data.
+if (process.env.MOCK_EXAMS === "1") {
+  const { seedCourse, enableExams, grant, courseId, currentBlueprint, domainId } = await import("../db/harness");
+  const L = users["learner@example.test"];
+  await seedCourse(db, adminId, "ASP", { D1: 24, D2: 38, D3: 24, D4: 24, D5: 24, D6: 24, D7: 24, D8: 24, D9: 24 });
+  await seedCourse(db, adminId, "CSP", { D1: 38, D2: 38, D3: 24, D4: 24, D5: 24, D6: 24, D7: 24 });
+  for (const c of ["ASP", "CSP"]) { await enableExams(db, c); await grant(db, L, c); }
+  const take = async (course: string, mode: "mixed" | "domain", domain: string | null, rightPct: number, daysAgo: number) => {
+    const r = await rpc(db, L, "start_attempt", [await courseId(db, course), await currentBlueprint(db, course), mode,
+      domain ? await domainId(db, course, domain) : null, null], ["uuid", "uuid", "exam_mode", "uuid", "text"]);
+    if (!r.ok) throw new Error(JSON.stringify(r));
+    const att = await rpc(db, L, "get_attempt", [r.attempt_id], ["uuid"]);
+    const n = att.questions.length;
+    for (const q of att.questions) {
+      // spread right answers so every domain gets roughly rightPct, varying by domain position
+      const right = ((q.position * 37) % 100) < rightPct + ((q.position % 7) - 3) * 4;
+      const skip = q.position % 23 === 0;
+      if (skip) continue;
+      const pick = q.options.find((o: any) => o.body === (right ? "Correct B" : "Distractor A"));
+      await rpc(db, L, "save_answer", [r.attempt_id, q.question_id, pick.id, 1], ["uuid", "uuid", "uuid", "bigint"]);
+    }
+    await rpc(db, L, "submit_attempt", [r.attempt_id], ["uuid"]);
+    const used = Math.round(n * 60 * (0.8 + (daysAgo % 5) / 10));
+    await db.query(`update exam_attempts set started_at = now() - make_interval(days => $2) - make_interval(secs => $3),
+                      submitted_at = now() - make_interval(days => $2), expires_at = now() - make_interval(days => $2) + interval '1 hour',
+                      time_used_seconds = $3 where id = $1`, [r.attempt_id, daysAgo, used]);
+  };
+  const plan: [string, "mixed" | "domain", string | null, number, number][] = [
+    ["CSP", "mixed", null, 52, 66], ["CSP", "domain", "D1", 58, 58], ["CSP", "domain", "D2", 66, 51], ["CSP", "mixed", null, 61, 44],
+    ["CSP", "domain", "D3", 74, 37], ["CSP", "mixed", null, 68, 30], ["CSP", "domain", "D1", 77, 22], ["CSP", "mixed", null, 72, 15],
+    ["CSP", "domain", "D4", 83, 9], ["CSP", "mixed", null, 78, 3], ["ASP", "domain", "D2", 64, 12], ["ASP", "domain", "D5", 81, 5],
+  ];
+  for (const p of plan) await take(...p);
+  const ch = (await db.query<{ id: string }>(`select ch.id from study_chapters ch where ch.version_id = $1 and ch.is_required order by ch.code limit 9`, [imp.version_id])).rows;
+  const enr = (await db.query<{ id: string }>(`select id from study_enrollments where user_id = $1`, [L])).rows[0].id;
+  for (const [i, c] of ch.entries()) {
+    await db.query(`insert into study_chapter_progress (enrollment_id, chapter_id, status, completed_at, first_opened_at, last_opened_at, active_seconds)
+                    values ($1, $2, 'completed', now() - make_interval(days => $3), now() - make_interval(days => $3 + 1), now() - make_interval(days => $3), 1500)
+                    on conflict do nothing`, [enr, c.id, 60 - i * 6]);
+  }
+  await db.query(`update study_enrollments set last_activity_at = now() - interval '1 day' where id = $1`, [enr]);
+  console.log("mock exams seeded for learner@:", plan.length, "attempts,", ch.length, "chapters");
+}
+
 // MOCK_ISSUED_CERT=1: other@ holds an issued certificate (synthetic completion), to try the admin certificate tools.
 // [mock] no PDF is stored for it until an admin reissues it.
 if (process.env.MOCK_ISSUED_CERT === "1") {

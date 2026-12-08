@@ -179,3 +179,25 @@ export type CourseAnalytics = {
 };
 
 export type RpcError = { ok: false; error: string; [k: string]: unknown };
+
+/** get_dashboard_overview: the learner's own cross-course activity (no scores are combined). */
+export type DashboardOverview = {
+  ok: true;
+  recent: {
+    attempt_id: string; course_code: string; course_name: string; mode: ExamMode;
+    domain_name: string | null; subject_area: string | null;
+    status: "in_progress" | "submitted" | "expired"; finalized_reason: string | null; awaiting_finalization: boolean;
+    started_at: string; submitted_at: string | null; question_count: number; correct: number | null;
+    unanswered: number | null; score_pct: number | null; time_used_seconds: number | null;
+  }[];
+  weekly: { week_start: string; exams: number; questions: number; chapters: number }[];
+  exams_by_course: Record<string, { completed: number; questions: number }>;
+  exams_completed: number;
+  study_seconds: number;
+};
+
+/** get_domain_history: per-attempt accuracy in one domain (current blueprint). */
+export type DomainHistory = {
+  ok: true; blueprint_id: string;
+  points: { attempt_id: string; submitted_at: string; mode: ExamMode; total: number; answered: number; correct: number; pct: number }[];
+};

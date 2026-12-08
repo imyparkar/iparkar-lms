@@ -163,8 +163,13 @@ export async function updateExamConfig(form: FormData) {
 
 export async function updateIndicators(form: FormData) {
   const strong = Number(form.get("strong")), developing = Number(form.get("developing")), min = Number(form.get("min_questions"));
+  // "Good" (dashboard band between developing and strong) is optional; blank keeps the default of 70.
+  const goodRaw = String(form.get("good") ?? "").trim(), good = goodRaw === "" ? null : Number(goodRaw);
   if (!(strong > developing && developing > 0 && strong <= 100 && min >= 1)) redirect("/admin/settings?error=Thresholds must satisfy 0 < developing < strong ≤ 100");
-  const res = await call("admin_update_setting", { p_key: "study_indicators", p_value: { strong, developing, min_questions: min } }, ["/admin/settings"]);
+  if (good != null && !(good > developing && good < strong)) redirect("/admin/settings?error=Good must be between developing and strong");
+  const res = await call("admin_update_setting", {
+    p_key: "study_indicators", p_value: { strong, developing, min_questions: min, ...(good != null ? { good } : {}) },
+  }, ["/admin/settings"]);
   redirect(`/admin/settings?${res.ok ? "notice=Study indicators saved" : `error=${encodeURIComponent(res.error ?? "")}`}`);
 }
 
