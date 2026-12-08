@@ -1,199 +1,201 @@
 import Link from "next/link";
+import { BookOpen, ClipboardCheck, Gauge, GraduationCap, TrendingUp } from "lucide-react";
 import { requireUser } from "@/lib/auth/session";
-import type { CourseAnalytics, MyCourse, SubjectPerformance } from "@/lib/types";
-import { fmtDate, fmtPct, modeLabel } from "@/lib/format";
-import { Pill } from "@/components/ui/Pill";
+import type { CourseAnalytics, DashboardOverview, MyCourse } from "@/lib/types";
+import type { MyStudyCourse } from "@/lib/study/types";
+import { fmtPct } from "@/lib/format";
+import {
+  computeKpis, courseProgress, dashboardIndicators, fmtMinutes, recommendedActions, resultDistribution, strengthsAndGaps,
+} from "@/lib/analytics/dashboard";
 import { Alert } from "@/components/ui/Alert";
-import { CourseAnalyticsPanel } from "@/components/analytics/CourseAnalyticsPanel";
-import { ProgressMeter } from "@/components/study/Progress";
-import { accessLine } from "@/components/study/Access";
-import { courseSlug, type MyStudyCourse } from "@/lib/study/types";
+import { HistoryTable } from "@/components/analytics/CourseAnalyticsPanel";
+import { DashboardHeader, type PrimaryAction } from "@/components/dashboard/DashboardHeader";
+import { KPICard, KPIRow } from "@/components/dashboard/KPICard";
+import { LearningProgressSection } from "@/components/dashboard/LearningProgressSection";
+import { ExaminationScoreTrend } from "@/components/dashboard/ExaminationScoreTrend";
+import { ExaminationResultDistribution } from "@/components/dashboard/ExaminationResultDistribution";
+import { AverageScoreIndicator } from "@/components/dashboard/AverageScoreIndicator";
+import { DomainPerformanceChart } from "@/components/dashboard/DomainPerformanceChart";
+import { StrengthsAndImprovements } from "@/components/dashboard/StrengthsAndImprovements";
+import { RecentExaminationActivity } from "@/components/dashboard/RecentExaminationActivity";
+import { LearningActivityChart } from "@/components/dashboard/LearningActivityChart";
+import { RecommendedActions } from "@/components/dashboard/RecommendedActions";
+import { EmptyState, Panel, SectionError, SectionHeading } from "@/components/dashboard/Primitives";
 
 const PRICING_URL = "https://iparkar.com/practice-exams/";
 
 export const metadata = { title: "Dashboard" };
-
-type Activity = { attempt_id: string; course_code: string; course_name: string; mode: string; status: string;
-                  started_at: string; submitted_at: string | null; score_pct: number | null };
+export const dynamic = "force-dynamic";
 
 function greeting() {
   const h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Kuwait" }).format(new Date()));
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 }
 
-function accessLabel(c: MyCourse) {
-  if (!c.has_access) return { tone: "coral" as const, text: "Access ended" };
-  if (!c.exams_enabled) return { tone: "sky" as const, text: "Enrolled · exams opening soon" };
-  if (c.has_lifetime_access) return { tone: "strong" as const, text: "Active" };
-  return { tone: "strong" as const, text: c.access_expires_at ? `Active until ${fmtDate(c.access_expires_at)}` : "Active" };
-}
-
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ course?: string; password?: string }> }) {
   const { profile, supabase } = await requireUser();
   const sp = await searchParams;
-  const [{ data: coursesRaw }, { data: activityRaw }, { data: studyRaw }] = await Promise.all([
+
+  // Data retrieval. Every call is scoped to the signed-in learner by the database (auth.uid()).
+  const [coursesRes, studyRes, overviewRes] = await Promise.all([
     supabase.rpc("get_my_courses"),
-    supabase.rpc("get_recent_activity", { p_limit: 5 }),
     supabase.rpc("get_my_study_courses"),
+    supabase.rpc("get_dashboard_overview", { p_limit: 8, p_weeks: 12 }),
   ]);
-  // Only what the learner has requested or bought: practice-exam packages with access
-  // (or past access, so history stays reachable) and study courses they have started.
-  const courses = ((coursesRaw ?? []) as MyCourse[])
+  const coursesFailed = !!coursesRes.error || !Array.isArray(coursesRes.data);
+  const studyFailed = !!studyRes.error || !Array.isArray(studyRes.data);
+  const overview = !overviewRes.error && overviewRes.data?.ok ? (overviewRes.data as DashboardOverview) : null;
+
+  // Exam packages the learner has, or had (so their history stays reachable).
+  const courses = ((coursesFailed ? [] : coursesRes.data) as MyCourse[])
     .filter((c) => c.has_access || c.completed_attempts > 0 || c.active_attempt_id);
-  const study = (Array.isArray(studyRaw) ? studyRaw : []) as MyStudyCourse[];
-  const activity = (activityRaw ?? []) as Activity[];
-  const enrolled = courses.filter((c) => c.has_access);
-  const selected = courses.find((c) => c.code === sp.course?.toUpperCase()) ?? enrolled[0] ?? null;
-  const ready = enrolled.find((c) => c.exams_enabled);
+  const study = ((studyFailed ? [] : studyRes.data) as MyStudyCourse[]).map(courseProgress);
+  const selected = courses.find((c) => c.code === sp.course?.toUpperCase())
+    ?? courses.find((c) => c.has_access && c.completed_attempts > 0) ?? courses.find((c) => c.has_access) ?? courses[0] ?? null;
   const active = courses.find((c) => c.active_attempt_id);
+  const ready = courses.find((c) => c.has_access && c.exams_enabled);
 
   let analytics: CourseAnalytics | null = null;
-  let subjects: SubjectPerformance[] = [];
-  if (selected?.has_access) {
-    const [{ data }, { data: subjectData }] = await Promise.all([
-      supabase.rpc("get_course_analytics", { p_course: selected.id, p_blueprint: null }),
-      supabase.rpc("get_course_subject_analytics", { p_course: selected.id }),
-    ]);
-    if (data?.ok) analytics = data as CourseAnalytics;
-    if (Array.isArray(subjectData)) subjects = subjectData as SubjectPerformance[];
+  let analyticsFailed = false;
+  if (selected) {
+    const { data, error } = await supabase.rpc("get_course_analytics", { p_course: selected.id, p_blueprint: null });
+    if (!error && data?.ok) analytics = data as CourseAnalytics; else analyticsFailed = true;
   }
+
+  // Analytics calculations (pure; see src/lib/analytics/dashboard.ts).
+  const ind = dashboardIndicators(analytics?.indicators);
+  const kpis = computeKpis(study, courses);
+  const dist = analytics ? resultDistribution(analytics.history, ind) : null;
+  const insights = analytics ? strengthsAndGaps(analytics.domains, ind) : null;
+  const actions = recommendedActions({
+    study, ind, analytics, course: selected,
+    activeAttempt: active?.active_attempt_id ? { id: active.active_attempt_id, code: active.code } : null,
+  });
+  const unfinished = study.find((c) => c.hasAccess && c.status === "in_progress");
+  const primary: PrimaryAction = active ? { href: `/exam/${active.active_attempt_id}`, label: `Resume ${active.code} exam` }
+    : unfinished ? { href: unfinished.continueHref, label: `Continue ${unfinished.code}` }
+    : ready ? { href: `/courses/${ready.code}`, label: "Start practice exam" } : null;
+  const programmes = [
+    ...study.filter((c) => c.hasAccess).map((c) => `${c.code} study course`),
+    ...courses.filter((c) => c.has_access).map((c) => `${c.code} practice exams`),
+  ];
+  const byCourse = overview ? Object.entries(overview.exams_by_course) : [];
 
   return (
     <div className="space-y-10">
       {sp.password === "updated" && <Alert tone="success">Your password was updated.</Alert>}
 
-      <section className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="text-subheading text-graphite">{greeting()},</p>
-          <h1 className="mt-2 text-[40px] font-semibold leading-tight tracking-[-1px]">{profile.full_name || profile.username}</h1>
-          <p className="lead mt-2">
-            {study.length || courses.length
-              ? "Here are the courses and exam packages you have access to."
-              : "You don’t have any courses or exam packages yet."}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {active ? (
-            <Link href={`/exam/${active.active_attempt_id}`} className="btn-primary text-body">Resume {active.code} exam</Link>
-          ) : ready ? (
-            <Link href={`/courses/${ready.code}`} className="btn-primary text-body">Start practice exam</Link>
-          ) : null}
-        </div>
+      {/* 1. Welcome */}
+      <DashboardHeader greeting={`${greeting()},`} name={profile.full_name || profile.username} programmes={programmes} action={primary} />
+
+      {/* 2. KPIs */}
+      <section aria-label="Key figures">
+        <KPIRow>
+          <KPICard icon={BookOpen} label="Courses enrolled" value={studyFailed || coursesFailed ? null : String(kpis.coursesEnrolled)}
+            description={studyFailed || coursesFailed ? "Couldn’t load enrolments" : `${kpis.studyCourses} study course${kpis.studyCourses === 1 ? "" : "s"} · ${kpis.examPackages} exam package${kpis.examPackages === 1 ? "" : "s"}`} />
+          <KPICard icon={GraduationCap} accent="green" label="Courses completed" value={studyFailed ? null : String(kpis.coursesCompleted)}
+            description={studyFailed ? "Couldn’t load study progress" : kpis.studyCourses ? `of ${kpis.studyCourses} study course${kpis.studyCourses === 1 ? "" : "s"}` : "No study course started"} />
+          <KPICard icon={TrendingUp} accent="blue" label="Learning progress" value={studyFailed ? null : kpis.progressPct == null ? null : `${kpis.progressPct}%`}
+            description={studyFailed ? "Couldn’t load study progress" : kpis.chaptersRequired ? `${kpis.chaptersDone} of ${kpis.chaptersRequired} required chapters${overview?.study_seconds ? ` · ${fmtMinutes(overview.study_seconds)} studied` : ""}` : "Start a study course to track progress"} />
+          <KPICard icon={ClipboardCheck} label="Exams completed" value={overview ? String(overview.exams_completed) : null}
+            description={!overview ? "Couldn’t load exam activity" : byCourse.length ? byCourse.map(([code, v]) => `${code} ${v.completed}`).join(" · ") : "No exams completed yet"} />
+          <KPICard icon={Gauge} accent="amber" label={selected ? `Average score · ${selected.code}` : "Average score"}
+            value={analytics?.summary.average_score != null ? fmtPct(analytics.summary.average_score, 1) : null}
+            description={analyticsFailed ? "Couldn’t load exam analytics" : !selected ? "No exam package yet" : analytics?.summary.completed ? `Across ${analytics.summary.completed} completed ${selected.code} exam${analytics.summary.completed === 1 ? "" : "s"} (current blueprint)` : `No completed ${selected.code} exams yet`} />
+        </KPIRow>
       </section>
 
-      <section aria-labelledby="courses-h">
-        <h2 id="courses-h" className="text-heading-sm">Your courses</h2>
-        {study.length === 0 ? (
-          <div className="mt-4 rounded-card border border-dashed border-ink-20 bg-paper p-6">
-            <p className="text-body text-graphite">You haven’t started a self-paced study course yet.</p>
-            <Link href="/learn" className="btn-outline mt-4 inline-flex">Browse study courses</Link>
-          </div>
-        ) : (
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {study.map((c) => {
-              const slug = courseSlug(c.code);
-              const resumeHref = c.resume ? `/study/${slug}/${c.resume.chapter}${c.resume.section ? `?s=${c.resume.section}` : ""}` : `/study/${slug}/1.1`;
-              return (
-                <article key={c.code} className="rounded-card border border-hairline bg-white p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="rounded-button bg-midnight px-2.5 py-1 text-body-sm font-semibold text-white">{c.code}</span>
-                    <Pill tone={!c.access.has_access ? "coral" : c.access.source === "trial" ? "sky" : "strong"}>
-                      {!c.access.has_access ? "Access ended" : c.access.source === "trial" ? "Free trial" : "Active"}
-                    </Pill>
-                  </div>
-                  <h3 className="mt-4 text-[18px] font-semibold leading-snug">{c.title}</h3>
-                  <p className="mt-1 text-body-sm text-graphite">{accessLine(c.access)}</p>
-                  <div className="mt-4"><ProgressMeter size="sm" done={c.progress.completed_chapters} total={c.progress.required_chapters} label="Chapters completed" /></div>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {c.access.has_access
-                      ? <Link href={resumeHref} className="btn-ghost">{c.resume ? "Continue learning" : "Start the course"}</Link>
-                      : <Link href="/learn" className="btn-outline">Renew access</Link>}
-                    <Link href={`/learn/${slug}`} className="btn-text">Course overview</Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
+      {/* 3. Learning progress */}
+      {studyFailed ? <SectionError what="your study progress" /> : <LearningProgressSection courses={study} />}
+
+      {/* 4–7. Examination analytics, one course at a time */}
+      <section aria-labelledby="exam-h" className="space-y-4">
+        <SectionHeading id="exam-h" title="Examination performance"
+          description={selected ? `${selected.name}. Each course is analysed on its own blueprint; results from different examinations are never combined.` : undefined}
+          actions={courses.length > 1 ? (
+            <nav aria-label="Choose examination" className="flex max-w-full gap-1 overflow-x-auto rounded-button border border-hairline bg-white p-1">
+              {courses.map((c) => (
+                <Link key={c.code} href={`/dashboard?course=${c.code}#exam-h`} scroll={false} aria-current={c.code === selected?.code ? "page" : undefined}
+                  className={`whitespace-nowrap rounded-small px-3 py-1.5 text-body-sm font-medium transition-colors ${c.code === selected?.code ? "bg-midnight text-white" : "text-ink-54 hover:text-ink"}`}>
+                  {c.code}
+                </Link>
+              ))}
+            </nav>
+          ) : undefined} />
+
+        {coursesFailed ? <SectionError what="your exam packages" />
+          : !selected ? (
+            <EmptyState title="You don’t have a practice-exam package yet." action={{ href: PRICING_URL, label: "View practice exam packages", external: true }}>
+              Practice exams follow each examination blueprint and give you domain-level feedback.
+            </EmptyState>
+          ) : analyticsFailed || !analytics || !dist || !insights ? <SectionError what={`your ${selected.code} exam analytics`} />
+          : analytics.summary.completed === 0 ? (
+            <EmptyState title={`No completed ${selected.code} exams yet`} action={{ href: `/courses/${selected.code}`, label: `Start a ${selected.code} practice exam` }}>
+              Finish a practice exam and your score trend, domain competency and study priorities will appear here. A 20-question domain set is a quick way to get a baseline.
+            </EmptyState>
+          ) : (
+            <>
+              <div className="grid gap-4 lg:grid-cols-3 lg:items-start">
+                <Panel id="trend-h" title="Score trend" className="lg:col-span-2"
+                  description={`Your last ${analytics.trend.length} completed ${selected.code} exams on the current blueprint, oldest to newest.`}>
+                  <ExaminationScoreTrend points={analytics.trend} ind={ind} courseCode={selected.code} />
+                </Panel>
+                <div className="grid gap-4">
+                  <Panel id="dist-h" title="Results by study band" description="Completed attempts. Practice exams have no pass mark.">
+                    <ExaminationResultDistribution total={dist.total} counts={dist.counts} ind={ind} />
+                  </Panel>
+                  <Panel id="avg-h" title="Average score">
+                    <AverageScoreIndicator average={analytics.summary.average_score} best={analytics.summary.best_score}
+                      completed={analytics.summary.completed} ind={ind} courseCode={selected.code} />
+                  </Panel>
+                </div>
+              </div>
+              {analytics.attempts_on_other_blueprints > 0 && (
+                <p className="text-caption font-normal text-slate">
+                  {analytics.attempts_on_other_blueprints} earlier exam{analytics.attempts_on_other_blueprints === 1 ? " was" : "s were"} taken on a previous blueprint version. {analytics.attempts_on_other_blueprints === 1 ? "It is" : "They are"} in your history but not in these charts.
+                </p>
+              )}
+
+              <Panel id="domains-h" title="Domain competency"
+                description={<>Accuracy in each {selected.code} blueprint domain. Bands: Strong ≥ {ind.strong}%, Good {ind.good}–{ind.strong - 1}%, Developing {ind.developing}–{ind.good - 1}%, Needs improvement below {ind.developing}%. These are iParkar study indicators, not official passing standards; a domain is classified after {ind.min_questions} answered questions.</>}>
+                <DomainPerformanceChart courseId={selected.id} courseCode={selected.code} domains={analytics.domains}
+                  tasks={analytics.tasks} missed={analytics.missed_topics} ind={ind} />
+              </Panel>
+            </>
+          )}
       </section>
 
-      <section aria-labelledby="packages-h">
-        <h2 id="packages-h" className="text-heading-sm">Exam packages</h2>
-        {courses.length === 0 ? (
-          <div className="mt-4 rounded-card border border-dashed border-ink-20 bg-paper p-6">
-            <p className="text-body text-graphite">You don’t have a practice-exam package yet.</p>
-            <a href={PRICING_URL} className="btn-outline mt-4 inline-flex">View practice exam packages</a>
-          </div>
-        ) : (
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {courses.map((c) => {
-              const access = accessLabel(c);
-              const isSel = selected?.code === c.code;
-              return (
-                <article key={c.id} className={`rounded-card border border-hairline bg-white p-6 ${isSel ? "ring-2 ring-midnight" : ""}`}>
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="rounded-button bg-midnight px-2.5 py-1 text-body-sm font-semibold text-white">{c.code}</span>
-                    <Pill tone={access.tone}>{access.text}</Pill>
-                  </div>
-                  <h3 className="mt-4 text-[18px] font-semibold leading-snug">{c.name}</h3>
-                  <p className="mt-1 text-body-sm text-graphite">
-                    {`${c.completed_attempts} exam${c.completed_attempts === 1 ? "" : "s"} completed${c.last_score != null ? ` · last ${fmtPct(c.last_score, 1)}` : ""}`}
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    <Link href={`/courses/${c.code}`} className={c.has_access ? "btn-ghost" : "btn-outline"}>
-                      {c.has_access ? "Open exams" : "Renew access"}
-                    </Link>
-                    {c.has_access && !isSel && (
-                      <Link href={`/dashboard?course=${c.code}`} className="btn-text" scroll={false}>See analytics</Link>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
+      {/* 6. Trends in activity (cross-course counts only, never combined scores) */}
+      <Panel id="activity-h" title="Learning activity" description="Exams completed, questions answered and study chapters completed each week, across all your courses.">
+        {overview ? <LearningActivityChart weekly={overview.weekly} /> : <SectionError what="your weekly activity" />}
+      </Panel>
 
-      {activity.length > 0 && (
-        <section aria-labelledby="recent-h">
-          <h2 id="recent-h" className="text-heading-sm">Recent activity</h2>
-          <ul className="mt-3 divide-y divide-hairline rounded-card border border-hairline bg-white">
-            {activity.map((a) => (
-              <li key={a.attempt_id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-body-sm">
-                <span><span className="font-semibold">{a.course_code}</span> · {modeLabel(a.mode)} · {fmtDate(a.submitted_at ?? a.started_at)}</span>
-                <span className="flex items-center gap-3">
-                  {a.status === "in_progress" ? <Pill tone="marigold">In progress</Pill> : <span className="font-semibold tabular-nums">{fmtPct(a.score_pct, 1)}</span>}
-                  <Link href={a.status === "in_progress" ? `/exam/${a.attempt_id}` : `/results/${a.attempt_id}`} className="link">
-                    {a.status === "in_progress" ? "Resume" : "View"}
-                  </Link>
-                </span>
-              </li>
-            ))}
-          </ul>
+      {/* 7. Strengths and improvement areas */}
+      {selected && analytics && insights && analytics.summary.completed > 0 && (
+        <section aria-labelledby="focus-h" className="space-y-4">
+          <SectionHeading id="focus-h" title={`Strengths and improvement areas · ${selected.code}`} />
+          <StrengthsAndImprovements {...insights} ind={ind} courseCode={selected.code} />
         </section>
       )}
 
-      {selected?.has_access && analytics && (
-        <section aria-labelledby="perf-h" className="space-y-4">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 id="perf-h" className="text-heading-sm">{selected.code} performance</h2>
-              <p className="text-body-sm text-graphite">Analytics are kept separate for each course — domains are never mixed between courses.</p>
-            </div>
-            {enrolled.length > 1 && (
-              <nav aria-label="Choose course analytics" className="flex gap-1 rounded-button bg-white p-1 border border-hairline">
-                {enrolled.map((c) => (
-                  <Link key={c.code} href={`/dashboard?course=${c.code}`} scroll={false} aria-current={c.code === selected.code ? "true" : undefined}
-                    className={`rounded-small px-3 py-1.5 text-body-sm font-medium ${c.code === selected.code ? "bg-midnight text-white" : "text-ink-54 hover:text-ink"}`}>
-                    {c.code}
-                  </Link>
-                ))}
-              </nav>
-            )}
-          </div>
-          <CourseAnalyticsPanel a={analytics} subjects={subjects} courseCode={selected.code} courseName={selected.name} />
-        </section>
-      )}
+      {/* 8. Recent examination activity */}
+      <Panel id="recent-h" title="Recent examination activity" description="Your latest attempts across all courses, most recent first.">
+        {!overview ? <SectionError what="your examination history" />
+          : overview.recent.length === 0 ? <p className="text-body-sm text-graphite">No examination attempts yet.</p>
+          : <RecentExaminationActivity attempts={overview.recent} ind={ind} />}
+        {analytics && analytics.history.length > 0 && (
+          <details className="group mt-5 border-t border-hairline pt-4">
+            <summary className="cursor-pointer text-body-sm font-medium text-action">Full {selected?.code} history ({analytics.history.length})</summary>
+            <div className="mt-4 [&_section]:border-0 [&_section]:p-0"><HistoryTable history={analytics.history} /></div>
+          </details>
+        )}
+      </Panel>
+
+      {/* 9. Recommended next actions */}
+      <section aria-labelledby="next-h" className="space-y-4">
+        <SectionHeading id="next-h" title="Recommended next steps" description="Based on your recorded progress and results." />
+        <RecommendedActions actions={actions} />
+      </section>
     </div>
   );
 }
