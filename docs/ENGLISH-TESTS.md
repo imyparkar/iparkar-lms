@@ -20,6 +20,10 @@ Follows PSI's Skills for English B2 specification v7.1: speaking (about 15 min),
 
 Listening audio and spoken questions are in `public/english/<code>/`. Learners' recordings are private in R2 under `english-recordings/<user>/<attempt>/`.
 
+## Adding another test
+1. Give the test file a new `code` (`b2-01` to `b2-05` are taken) and put its recordings in `public/english/<code>/`: `l1-01` to `l1-10`, `l2-a`, `l2-b`, `l3`, `s1-1` to `s1-5`, `s2-1-1` to `s2-2-5`, all `.mp3`.
+2. Merge and deploy the recordings first, then load the test file in **Admin → English tests**. The file holds the text and answers, not the audio.
+
 ## Local run
 `MOCK_ENGLISH=imports/english/b2-01.json npx tsx tests/e2e/mock-supabase.ts`, then `ENGLISH_MOCK_AI=1 npm run dev` with the mock's URL and keys. Mock marks are labelled `[mock]` and the switch is ignored in production.
 With the `AI` binding present, `next dev` may try to connect to Cloudflare; run `npx wrangler login` first if you want real marking locally.
