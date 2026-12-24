@@ -22,8 +22,8 @@ const START_ERRORS: Record<string, string> = {
 export default async function MyLearning({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const sp = await searchParams;
   const { supabase, user } = await requireUser();
-  const [{ data }, { data: offerData }, { data: freeData }] = await Promise.all([
-    supabase.rpc("get_my_study_courses"), supabase.rpc("get_study_offers"), supabase.rpc("scorm_my_courses"),
+  const [{ data }, { data: offerData }, { data: freeData }, { data: englishData }] = await Promise.all([
+    supabase.rpc("get_my_study_courses"), supabase.rpc("get_study_offers"), supabase.rpc("scorm_my_courses"), supabase.rpc("english_my_tests"),
   ]);
   const free = (Array.isArray(freeData) ? freeData : []) as ScormCourseSummary[];
   const courses = (Array.isArray(data) ? data : []) as MyStudyCourse[];
@@ -39,6 +39,16 @@ export default async function MyLearning({ searchParams }: { searchParams: Promi
       {sp.error && <p role="alert" className="max-w-[720px] rounded-card bg-coral p-4 text-body text-ink">{START_ERRORS[sp.error] ?? "Something went wrong. Please try again."}</p>}
 
       {offers.map((o) => <StartOffer key={o.code} offer={o} />)}
+
+      {Array.isArray(englishData) && englishData.length > 0 && (
+        <section aria-labelledby="eng-h" className="card flex flex-wrap items-center justify-between gap-4">
+          <div className="max-w-[640px]">
+            <h2 id="eng-h" className="text-heading-sm">B2 English practice test</h2>
+            <p className="mt-1 text-body-sm text-graphite">Speaking, listening, reading and writing, timed like the Skills for English B2 test and marked with feedback.</p>
+          </div>
+          <Link href="/english" className="btn-primary">Open the test</Link>
+        </section>
+      )}
 
       {free.length > 0 && (
         <section aria-labelledby="free-h" className="space-y-4">

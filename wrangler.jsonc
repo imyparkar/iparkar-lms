@@ -11,6 +11,8 @@
   "r2_buckets": [{ "binding": "STUDY_GUIDES", "bucket_name": "iparkar-study-guides" }],
   // Cloudflare Email Service (Workers Paid): invoice and credit-note emails. Sender must be on the onboarded domain iparkar.com.
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["support@iparkar.com", "invoices@iparkar.com"] }],
+  // Workers AI: transcribes speaking answers and marks the English tests' speaking and writing (src/lib/english/ai.ts).
+  "ai": { "binding": "AI" },
   "routes": [{ "pattern": "app.iparkar.com", "custom_domain": true }]
   // Secrets (set with `wrangler secret put`): SUPABASE_SERVICE_ROLE_KEY, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
   // Public build-time vars: NEXT_PUBLIC_* in .env.production or the Workers Builds settings
