@@ -146,6 +146,13 @@ if (process.env.MOCK_PMP_DIR) {
   console.log("PMP bank loaded");
 }
 
+// MOCK_ENGLISH=imports/english/b2-01.json loads and publishes an English practice test.
+if (process.env.MOCK_ENGLISH) {
+  const r = await rpc(db, adminId, "admin_english_import", [readFileSync(process.env.MOCK_ENGLISH, "utf8")], ["jsonb"]);
+  await rpc(db, adminId, "admin_english_set_status", [r.code, "published"], ["text", "text"]);
+  console.log("english test published", r.code);
+}
+
 const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const jwt = (sub: string) => `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub, role: "authenticated", aud: "authenticated", exp: Math.floor(Date.now() / 1000) + 3600 * 24, iat: Math.floor(Date.now() / 1000) })}.mock`;
 const subOf = (token: string | undefined) => {

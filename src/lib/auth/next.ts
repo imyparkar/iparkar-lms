@@ -8,7 +8,7 @@
  */
 const APPROVED = [
   "/dashboard", "/learn", "/courses", "/free", "/study", "/study-guides", "/certificates",
-  "/results", "/exam", "/scorm", "/account", "/admin", "/auth/update-password",
+  "/results", "/exam", "/scorm", "/english", "/account", "/admin", "/auth/update-password",
 ];
 
 export const DEFAULT_NEXT = "/dashboard";
