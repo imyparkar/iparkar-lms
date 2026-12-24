@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth/session";
 import { startEnglishTest } from "@/lib/english/actions";
 import { fmtDateTime } from "@/lib/format";
-import { SECTIONS, SECTION_LABEL, type Grade } from "@/lib/english/types";
+import { RECORDING_DAYS, SECTIONS, SECTION_LABEL, type Grade } from "@/lib/english/types";
 import { SECTION_INFO } from "@/components/english/info";
 import { GradePill } from "@/components/english/GradePill";
 
@@ -79,7 +79,7 @@ export default async function EnglishHome({ searchParams }: { searchParams: Prom
       <section className="max-w-[720px] space-y-3 text-body-sm text-graphite">
         <h2 className="text-body font-semibold text-ink">Good to know</h2>
         <p>Speaking and writing are marked by AI using the B2 marking criteria, so treat those marks as a guide. A trained examiner may decide differently, and the pronunciation mark is only an estimate.</p>
-        <p>Your speaking answers are recorded and stored privately, so you and the site administrator can listen to them again.</p>
+        <p>Your speaking answers are recorded and stored privately, so you and the site administrator can listen to them again. Recordings are deleted after {RECORDING_DAYS} days. Your marks and transcripts stay.</p>
         <p>This is independent practice material. It is not produced or endorsed by PSI, and the result can’t be used for a visa.</p>
       </section>
     </div>

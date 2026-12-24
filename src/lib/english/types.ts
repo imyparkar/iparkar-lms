@@ -63,3 +63,7 @@ export const allQuestions = (c: TestContent): { listening: Question[]; reading: 
   listening: [...c.listening.part1, ...c.listening.part2.questions, ...c.listening.part3.groups.flatMap((g) => g.questions)],
   reading: [...c.reading.part1.flatMap((t) => t.questions), ...c.reading.part2.questions, ...c.reading.part3.questions],
 });
+
+/** Speaking recordings are deleted by a lifecycle rule on the R2 bucket (docs/ENGLISH-TESTS.md). Keep this number equal to the rule. */
+export const RECORDING_DAYS = 90;
+export const recordingsDeleted = (completedAt: string, now = Date.now()) => now - Date.parse(completedAt) >= RECORDING_DAYS * 86_400_000;

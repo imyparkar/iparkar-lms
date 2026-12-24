@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/session";
 import { fmtDateTime } from "@/lib/format";
 import { MERIT_MARK, PASS_MARK } from "@/lib/english/score";
-import { SECTIONS, SECTION_LABEL, TFNG, allQuestions, audioUrl, type AnswerKey, type Correction, type KeyItem, type Marks, type Question, type Result, type TestContent, type Transcript } from "@/lib/english/types";
+import { SECTIONS, SECTION_LABEL, TFNG, allQuestions, audioUrl, RECORDING_DAYS, recordingsDeleted, type AnswerKey, type Correction, type KeyItem, type Marks, type Question, type Result, type TestContent, type Transcript } from "@/lib/english/types";
 import { GradePill } from "@/components/english/GradePill";
 import { Passage } from "@/components/english/Reading";
 
@@ -95,11 +95,12 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
   const q = allQuestions(c);
   const failed = SECTIONS.filter((s) => r.components[s].grade === "Fail");
   const weakest = [...SECTIONS].sort((a, b) => r.components[a].score - r.components[b].score)[0];
+  const gone = recordingsDeleted(d.completed_at);
   const answer = (item: string) => {
     const x = responses[item];
     return (
       <>
-        {x?.audio && <audio controls preload="none" src={`/api/english/recording?attempt=${d.id}&item=${item}`} className="mt-2 h-10 w-full max-w-[420px]" aria-label="Your recorded answer" />}
+        {x?.audio && !gone && <audio controls preload="none" src={`/api/english/recording?attempt=${d.id}&item=${item}`} className="mt-2 h-10 w-full max-w-[420px]" aria-label="Your recorded answer" />}
         <p className="mt-2 text-body-sm">{x?.transcript?.text || <span className="text-graphite">No speech was recorded.</span>}</p>
       </>
     );
@@ -136,7 +137,7 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
         <div className="mt-5"><Criteria criteria={m.speaking.criteria} comments={m.speaking.comments} max={6} /></div>
         <Advice {...m.speaking} />
         <Fold label="Your recordings and transcripts">
-          <p className="text-body-sm text-graphite">The transcripts are automatic and may contain mistakes that you didn’t make.</p>
+          <p className="text-body-sm text-graphite">The transcripts are automatic and may contain mistakes that you didn’t make. {gone ? `The recordings were deleted after ${RECORDING_DAYS} days.` : `Recordings are deleted ${RECORDING_DAYS} days after you make them. Your marks and transcripts stay.`}</p>
           {c.speaking.part2.map((t, ti) => <div key={t.topic} className="mt-4"><h3 className="text-body font-semibold">Part 2: {t.topic}</h3>
             <ol className="divide-y divide-hairline">{t.questions.map((x, i) => <li key={x.audio} className="py-4"><p className="text-body">{ti * 5 + i + 1}. {x.q}</p>{answer(`S2.${ti * 5 + i + 1}`)}</li>)}</ol></div>)}
           <h3 className="mt-4 text-body font-semibold">Part 3: {c.speaking.part3.title}</h3>

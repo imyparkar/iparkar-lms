@@ -4,7 +4,7 @@ import { markSpeaking, markWriting, pronunciationMark, writingCap, writingScore,
 import { encodeWav, isWav, measure } from "@/lib/english/wav";
 import { limitWords } from "@/components/english/Writing";
 import { listeningSteps } from "@/components/english/Listening";
-import type { ListeningContent, Marks, SpeakingContent, Transcript, WritingTask } from "@/lib/english/types";
+import { RECORDING_DAYS, recordingsDeleted, type ListeningContent, type Marks, type SpeakingContent, type Transcript, type WritingTask } from "@/lib/english/types";
 
 const gap = (...a: string[]) => ({ answer: a, why: "" });
 describe("listening and reading answers", () => {
@@ -100,4 +100,13 @@ it("plays every listening recording twice", () => {
   const plays = listeningSteps(c).flatMap((s) => (s.kind === "play" ? [s.audio] : []));
   expect(plays).toHaveLength(26);
   expect(new Set(plays).size).toBe(13);
+});
+
+describe("recordings", () => {
+  it("are offered for 90 days, then reported as deleted", () => {
+    const done = "2026-12-24T10:00:00Z", day = 86_400_000, t = Date.parse(done);
+    expect(RECORDING_DAYS).toBe(90);
+    expect(recordingsDeleted(done, t + 90 * day - 1)).toBe(false);
+    expect(recordingsDeleted(done, t + 90 * day)).toBe(true);
+  });
 });
