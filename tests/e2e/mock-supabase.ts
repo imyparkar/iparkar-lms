@@ -146,9 +146,9 @@ if (process.env.MOCK_PMP_DIR) {
   console.log("PMP bank loaded");
 }
 
-// MOCK_ENGLISH=imports/english/b2-01.json loads and publishes an English practice test.
-if (process.env.MOCK_ENGLISH) {
-  const r = await rpc(db, adminId, "admin_english_import", [readFileSync(process.env.MOCK_ENGLISH, "utf8")], ["jsonb"]);
+// MOCK_ENGLISH=imports/english/b2-01.json loads and publishes an English practice test (commas for several).
+for (const file of process.env.MOCK_ENGLISH?.split(",") ?? []) {
+  const r = await rpc(db, adminId, "admin_english_import", [readFileSync(file, "utf8")], ["jsonb"]);
   await rpc(db, adminId, "admin_english_set_status", [r.code, "published"], ["text", "text"]);
   console.log("english test published", r.code);
 }

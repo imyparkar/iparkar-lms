@@ -25,8 +25,8 @@ export default async function EnglishHome({ searchParams }: { searchParams: Prom
   return (
     <div className="space-y-8">
       <header className="max-w-[720px]">
-        <h1 className="text-[40px] font-semibold leading-tight tracking-[-1px]">B2 English practice test</h1>
-        <p className="mt-3 text-body text-graphite">Four timed sections in the format of the Skills for English B2 test. Your answers are marked at the end, with feedback on what to work on.</p>
+        <h1 className="text-[40px] font-semibold leading-tight tracking-[-1px]">B2 English practice tests</h1>
+        <p className="mt-3 text-body text-graphite">Each test has four timed sections in the format of the Skills for English B2 test. Your answers are marked at the end, with feedback on what to work on.</p>
       </header>
       {sp.error && <p role="alert" className="max-w-[720px] rounded-card bg-coral-tint p-4 text-body">{ERRORS[sp.error] ?? ERRORS.start}</p>}
 
@@ -43,14 +43,6 @@ export default async function EnglishHome({ searchParams }: { searchParams: Prom
               {open ? <Link href={`/english/${open.id}`} className="btn-primary">{open.status === "marking" ? "Get my result" : "Continue the test"}</Link>
                 : t.status !== "retired" && <form action={startEnglishTest}><input type="hidden" name="test" value={t.code} /><button className="btn-primary" type="submit">{t.attempts.length ? "Take the test again" : "Start the test"}</button></form>}
             </div>
-            <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-              {SECTIONS.map((s) => (
-                <div key={s} className="border-t border-hairline pt-3">
-                  <dt className="flex justify-between gap-3 text-body font-semibold"><span>{SECTION_LABEL[s]}</span><span className="text-body-sm font-normal text-graphite">{SECTION_INFO[s].time}</span></dt>
-                  <dd className="mt-1 text-body-sm text-graphite">{SECTION_INFO[s].summary}</dd>
-                </div>
-              ))}
-            </dl>
             {t.attempts.length > 0 && (
               <div className="mt-8 overflow-x-auto">
                 <h3 className="text-body font-semibold">Your attempts</h3>
@@ -69,6 +61,20 @@ export default async function EnglishHome({ searchParams }: { searchParams: Prom
           </section>
         );
       })}
+
+      {tests.length > 0 && (
+        <section aria-labelledby="format-h">
+          <h2 id="format-h" className="text-heading-sm">What’s in each test</h2>
+          <dl className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            {SECTIONS.map((s) => (
+              <div key={s} className="border-t border-hairline pt-3">
+                <dt className="flex justify-between gap-3 text-body font-semibold"><span>{SECTION_LABEL[s]}</span><span className="text-body-sm font-normal text-graphite">{SECTION_INFO[s].time}</span></dt>
+                <dd className="mt-1 text-body-sm text-graphite">{SECTION_INFO[s].summary}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       <section className="max-w-[720px] space-y-3 text-body-sm text-graphite">
         <h2 className="text-body font-semibold text-ink">Good to know</h2>
