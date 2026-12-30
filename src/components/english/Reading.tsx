@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
 import type { AttemptState, Question, ReadingContent } from "@/lib/english/types";
-import { Bar } from "./Bar";
+import { Bar, type TimerSwitch } from "./Bar";
 import { QuestionField, unanswered, unansweredNote } from "./Questions";
 import { useAnswers, useCountdown, useStaySignedIn } from "./useAttempt";
 
-export type SectionProps<C> = { state: AttemptState; content: C; finish: () => Promise<void>; busy: boolean };
+export type SectionProps<C> = { state: AttemptState; content: C; finish: () => Promise<void>; busy: boolean; timer?: TimerSwitch };
 
 /** Minimal formatting used by the leaflet: "## " headings and "- " lists. */
 export function Passage({ text }: { text: string }) {
@@ -19,25 +19,25 @@ export function Passage({ text }: { text: string }) {
   );
 }
 
-export function Reading({ state, content, finish, busy }: SectionProps<ReadingContent>) {
+export function Reading({ state, content, finish, busy, timer }: SectionProps<ReadingContent>) {
   const { answers, set, flush, save } = useAnswers(state);
   const [part, setPart] = useState(() => Math.min(3, Math.max(1, Number(state.answers.R0) || 1)));
   const [text, setText] = useState(0);
   const end = async () => { await flush(); await finish(); };
   const left = useCountdown(state.sections.reading!.deadline_at, state.now, () => void end());
-  useStaySignedIn();
+  useStaySignedIn(left !== null);
 
   const qs: Question[] = part === 1 ? content.part1.flatMap((t) => t.questions) : part === 2 ? content.part2.questions : content.part3.questions;
   const missing = unanswered(qs, "R", answers);
   const all = [...content.part1.flatMap((t) => t.questions), ...content.part2.questions, ...content.part3.questions];
-  const next = () => { set("R0", String(part + 1)); setPart(part + 1); setText(0); window.scrollTo(0, 0); };
+  const go = (to: number) => { set("R0", String(to)); setPart(to); setText(0); window.scrollTo(0, 0); };
   const shared = { prefix: "R" as const, answers, set };
   const t = content.part1[text];
   const gapNote = <p className="mt-4 text-body-sm font-medium">Complete the sentences with ONE OR TWO WORDS from the text.</p>;
 
   return (
     <>
-      <Bar title="Reading" part={`Part ${part} of 3 · about 25 minutes for each part`} left={left} save={save} onFinish={() => void end()} busy={busy} finishNote={unansweredNote(unanswered(all, "R", answers))} />
+      <Bar title="Reading" part={`Part ${part} of 3 ${left === null ? "" : " · about 25 minutes for each part"}`} left={left} save={save} onFinish={() => void end()} busy={busy} timer={timer} finishNote={unansweredNote(unanswered(all, "R", answers))} />
       <main className="mx-auto max-w-page px-4 py-6 sm:px-8">
         <p className="mb-4 text-body-sm text-graphite">
           {part === 1 ? "Read the five short texts. There are two questions for each text." : part === 2 ? "Read the text and answer the ten questions." : "Read the article and answer the ten questions."}
@@ -87,10 +87,11 @@ export function Reading({ state, content, finish, busy }: SectionProps<ReadingCo
             </>}
             <div className="mt-6 border-t border-hairline pt-4">
               <p className="text-body-sm text-graphite">{missing === 0 ? "You have answered every question in this part." : `${missing} question${missing === 1 ? "" : "s"} in this part still to answer.`}</p>
-              {part < 3 && <>
-                <button type="button" className="btn-primary mt-3" onClick={next}>Go to Part {part + 1}</button>
-                <p className="mt-2 text-caption text-graphite">You can’t return to Part {part} after you move on.</p>
-              </>}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {timer && part > 1 && <button type="button" className="btn-outline" onClick={() => go(part - 1)}>Back to Part {part - 1}</button>}
+                {part < 3 && <button type="button" className="btn-primary" onClick={() => go(part + 1)}>Go to Part {part + 1}</button>}
+              </div>
+              {!timer && part < 3 && <p className="mt-2 text-caption text-graphite">You can’t return to Part {part} after you move on.</p>}
             </div>
           </section>
         </div>

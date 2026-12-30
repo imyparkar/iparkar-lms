@@ -19,7 +19,7 @@ const ERRORS: Record<string, string> = {
 export default async function EnglishHome({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const sp = await searchParams;
   const { supabase } = await requireUser();
-  const { data } = await supabase.rpc("english_my_tests");
+  const [{ data }, { data: practice }] = await Promise.all([supabase.rpc("english_my_tests"), supabase.rpc("english_my_practice")]);
   const tests = (Array.isArray(data) ? data : []) as Test[];
 
   return (
@@ -29,6 +29,16 @@ export default async function EnglishHome({ searchParams }: { searchParams: Prom
         <p className="mt-3 text-body text-graphite">Each test has four timed sections in the format of the Skills for English B2 test. Your answers are marked at the end, with feedback on what to work on.</p>
       </header>
       {sp.error && <p role="alert" className="max-w-[720px] rounded-card bg-coral-tint p-4 text-body">{ERRORS[sp.error] ?? ERRORS.start}</p>}
+
+      {Array.isArray(practice) && practice.length > 0 && (
+        <section aria-labelledby="skill-h" className="card flex flex-wrap items-center justify-between gap-4 bg-sky-tint">
+          <div className="max-w-[640px]">
+            <h2 id="skill-h" className="text-heading-sm">Practise one skill at a time</h2>
+            <p className="mt-1 text-body-sm text-graphite">Speaking, listening, reading and writing as separate modules, with the timer on or off and a result after each one.</p>
+          </div>
+          <Link href="/english/practice" className="btn-primary">Choose a module</Link>
+        </section>
+      )}
 
       {tests.length === 0 && <p className="card max-w-[720px] text-body text-graphite">There is no English test open at the moment.</p>}
       {tests.map((t) => {

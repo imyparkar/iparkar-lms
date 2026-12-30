@@ -1,4 +1,4 @@
-import { SECTIONS, type Grade, type KeyItem, type Marks, type ObjectiveMarks, type Result, type Section } from "./types";
+import { SECTIONS, type Grade, type KeyItem, type Marks, type ModuleResult, type ObjectiveMarks, type Result, type Section } from "./types";
 
 /**
  * Practice thresholds out of 30. PSI does not publish its B2 pass marks, so these are iParkar's own:
@@ -23,6 +23,8 @@ export function scoreObjective(prefix: "L" | "R", key: KeyItem[], responses: Rec
 }
 
 export const gradeFor = (score: number): Grade => (score >= MERIT_MARK ? "Pass with Merit" : score >= PASS_MARK ? "Pass" : "Fail");
+
+export const moduleResult = (score: number): ModuleResult => ({ total: score, grade: gradeFor(score) });
 
 /** Overall: every component must pass; merit overall needs merit in all four (specification, "Results"). */
 export function buildResult(m: Required<Marks>): Result {

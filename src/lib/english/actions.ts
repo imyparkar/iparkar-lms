@@ -9,6 +9,14 @@ export async function startEnglishTest(form: FormData) {
   redirect(`/english/${data}`);
 }
 
+export async function startEnglishModule(form: FormData) {
+  const { supabase } = await requireUser();
+  const test = String(form.get("test") ?? ""), section = String(form.get("section") ?? "");
+  const { data, error } = await supabase.rpc("english_start_module", { p_test: test, p_section: section, p_timed: form.get("timer") !== "off" });
+  if (error || !data) redirect(`/english/practice?error=${error?.message === "daily_limit" ? "daily_limit" : "start"}`);
+  redirect(`/english/${data}`);
+}
+
 export async function importEnglishTest(form: FormData) {
   const { supabase } = await requireAdmin();
   const file = form.get("file");
