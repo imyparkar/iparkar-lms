@@ -106,3 +106,66 @@ describe("results", () => {
     expect((await rpc(db, admin, "admin_english_overview")).attempts).toHaveLength(3);
   });
 });
+
+describe("practice modules", () => {
+  const set = { ...test, code: "p-01", kind: "practice", answer_key: { ...test.answer_key, scripts: ["SCRIPT"], models: { W1: "MODEL" } } };
+  const startModule = (u: string, s: string, timed: boolean) => rpc(db, u, "english_start_module", ["p-01", s, timed], ["text", "text", "boolean"]);
+  const timer = (u: string, id: string, on: boolean) => rpc(db, u, "english_set_timer", [id, on], ["uuid", "boolean"]);
+  let m: string;
+
+  it("are listed apart from the full tests and cannot be taken as one", async () => {
+    await rpc(db, admin, "admin_english_import", [JSON.stringify(set)], ["jsonb"]);
+    expect(await rpc(db, ben, "english_my_practice")).toEqual([]);
+    expect(await err(startModule(ben, "reading", true))).toMatch(/not_found/);
+    await rpc(db, admin, "admin_english_set_status", ["p-01", "published"], ["text", "text"]);
+    expect((await rpc(db, ben, "english_my_practice")).map((t: { code: string }) => t.code)).toEqual(["p-01"]);
+    expect((await rpc(db, ben, "english_my_tests")).map((t: { code: string }) => t.code)).toEqual(["t-01"]);
+    expect(await err(rpc(db, ben, "english_start", ["p-01"], ["text"]))).toMatch(/not_found/);
+    expect(await err(rpc(db, ben, "english_start_module", ["t-01", "reading", true], ["text", "text", "boolean"]))).toMatch(/not_found/);
+    expect(await err(startModule(ben, "maths", true))).toMatch(/not_found/);
+    expect(await err(rpc(db, admin, "admin_english_import", [JSON.stringify({ ...set, kind: "exam" })], ["jsonb"]))).toMatch(/bad_test_file/);
+  });
+  it("open one skill at once, in any order, with the timer on or off", async () => {
+    m = await startModule(ben, "writing", false);
+    expect(await startModule(ben, "writing", true)).toBe(m); // the open module is reused
+    const s = await get(ben, m);
+    expect(s).toMatchObject({ module: "writing", timed: false, open: "writing", content: { q: "W?" } });
+    expect(s.sections.writing.deadline_at).toBeNull();
+    const other = await get(ben, await startModule(ben, "listening", true));
+    expect(Date.parse(other.sections.listening.deadline_at) - Date.parse(other.sections.listening.started_at)).toBe(45 * 60_000);
+    expect(await err(begin(ben, "reading", m))).toMatch(/section_closed/);
+  });
+  it("switch the timer during a module, but never in a full test", async () => {
+    const on = await timer(ben, m, true);
+    expect(on.timed).toBe(true);
+    expect(Date.parse(on.sections.writing.deadline_at) - Date.parse(on.now)).toBe(60 * 60_000);
+    expect((await timer(ben, m, false)).sections.writing.deadline_at).toBeNull();
+    expect(await err(timer(ana, m, true))).toMatch(/not_found/);
+    const full = await rpc(db, admin, "english_start", ["t-01"], ["text"]);
+    expect(await err(timer(admin, full, false))).toMatch(/not_a_module/);
+  });
+  it("accept speaking recordings without a deadline, and close when a timer runs out", async () => {
+    const s = await startModule(ben, "speaking", false);
+    expect(await svc(`select public.service_english_save_recording($1, $2, 'S2.1', 'k') as r`, [ben, s])).toBe(true);
+    await timer(ben, s, true);
+    await db.query(`update english_sections set deadline_at = now() - interval '5 minutes' where attempt_id = $1`, [s]);
+    expect((await get(ben, s)).status).toBe("marking");
+  });
+  it("finish after their one section and return only that skill", async () => {
+    await save(ben, { W1: "Hello" }, m);
+    expect((await finish(ben, "writing", m)).status).toBe("marking");
+    expect((await svc(`select public.service_english_marking($1, $2) as r`, [ben, m])).section).toBe("writing");
+    await svc(`select public.service_english_save_marks($1, $2::jsonb, $3::jsonb) as r`, [m, JSON.stringify({ writing: { score: 20 } }), JSON.stringify({ grade: "Pass", total: 20 })]);
+    const r = await rpc(db, ben, "english_result", [m], ["uuid"]);
+    expect(r).toMatchObject({ module: "writing", timed: false, result: { grade: "Pass", total: 20 }, content: { writing: { q: "W?" } }, answer_key: { models: { W1: "MODEL" } } });
+    expect(Object.keys(r.content)).toEqual(["writing"]);
+    expect(JSON.stringify(r)).not.toContain("SECRET");
+  });
+  it("have their own daily limits and don't use up full tests", async () => {
+    for (let i = 0; i < 4; i++) { await db.query(`update english_attempts set status = 'complete' where user_id = $1`, [ben]); await startModule(ben, "writing", true); }
+    await db.query(`update english_attempts set status = 'complete' where user_id = $1`, [ben]);
+    expect(await err(startModule(ben, "speaking", true))).toMatch(/daily_limit/);
+    expect(await startModule(ben, "reading", true)).toBeTruthy();
+    expect(await start(ben)).toBeTruthy();
+  });
+});

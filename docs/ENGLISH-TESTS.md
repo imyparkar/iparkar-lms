@@ -2,6 +2,14 @@
 
 `/english` lists published tests; `/english/<attempt>` is the timed test; `/english/result/<attempt>` the marked result; `/admin/english` loads, publishes and reviews.
 
+## Practice modules (one skill at a time)
+`/english/practice` lists the practice sets by skill; `/english/practice/<set>/<skill>` starts one module; the module and its result use the same pages as the full tests.
+- A set is a test file with `"kind": "practice"` (`b2-p1` to `b2-p5`). It has the same content and answer key as a full test, but it can only be taken as four separate modules, and full tests can't be opened as modules.
+- The timer is chosen at the start and can be switched during the module (`english_set_timer`). Off: no deadline, recordings can be paused and replayed, spoken questions are shown as text, and an answer can last up to a minute. On again: the full section time starts from that moment.
+- The result covers that skill only, out of 30, with the same marking rules and thresholds.
+- Limits in 24 hours: six speaking or writing modules, 30 listening or reading modules. Full tests keep their own limit of three.
+- Going live: apply `supabase/migrations/20261230000100_english_practice.sql` first, then deploy, then load the set files in **Admin → English tests** and publish them.
+
 ## Format and timing
 Follows PSI's Skills for English B2 specification v7.1: speaking (about 15 min), listening (about 40), reading (75), writing (60), 30 marks each. Sections are taken in that order with optional breaks between them. The database sets every deadline (`english_section_minutes`): speaking and listening have limits of 25 and 45 minutes because the player paces them. A closed section can't be reopened.
 

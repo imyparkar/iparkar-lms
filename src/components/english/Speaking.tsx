@@ -10,6 +10,8 @@ type Step =
   | { part: 1 | 2; kind: "question"; audio: string; secs: number; item: string | null; n: number; of: number; topic?: string }
   | { part: 3; kind: "talk"; n: 1; of: 1 };
 export const PREP_SECS = 60, TALK_SECS = 300, CHUNK_SECS = 60;
+/** Longest single answer with the timer off: a recording may be about a minute long. */
+const OWN_PACE_SECS = 60;
 
 export function speakingSteps(c: SpeakingContent): Step[] {
   return [
@@ -19,9 +21,11 @@ export function speakingSteps(c: SpeakingContent): Step[] {
   ];
 }
 
-type Phase = "mic" | "ready" | "listen" | "prepare" | "speak" | "sending" | "upload-failed";
+const question = (c: SpeakingContent, s: Step) => (s.kind === "talk" ? "" : s.part === 1 ? c.part1[s.n - 1].q : c.part2.flatMap((t) => t.questions)[s.n - 1].q);
 
-export function Speaking({ state, content, finish, busy }: SectionProps<SpeakingContent>) {
+type Phase = "mic" | "ready" | "listen" | "wait" | "prepare" | "speak" | "sending" | "upload-failed";
+
+export function Speaking({ state, content, finish, busy, timer }: SectionProps<SpeakingContent>) {
   const { set, flush } = useAnswers(state);
   const steps = useMemo(() => speakingSteps(content), [content]);
   const [at, setAt] = useState(() => Math.min(steps.length - 1, Math.max(0, Number(state.answers.S0) || 0)));
@@ -39,7 +43,10 @@ export function Speaking({ state, content, finish, busy }: SectionProps<Speaking
   const stopNow = useRef<(() => void) | null>(null);
   const alive = useRef(true);
   const ending = useRef(false);
-  useStaySignedIn();
+  const ownPace = Boolean(timer && !timer.on);
+  const own = useRef(ownPace);
+  useEffect(() => { own.current = ownPace; }, [ownPace]);
+  useStaySignedIn(!ownPace || phase === "listen" || phase === "speak" || phase === "sending");
 
   useEffect(() => {
     alive.current = true;
@@ -93,6 +100,9 @@ export function Speaking({ state, content, finish, busy }: SectionProps<Speaking
     stopNow.current = done;
   }), []);
 
+  /** Timer off: waits until the learner presses the button. */
+  const untilReady = useCallback(() => new Promise<void>((resolve) => { stopNow.current = () => { stopNow.current = null; resolve(); }; }), []);
+
   const playQuestion = useCallback((name: string) => new Promise<void>((resolve) => {
     const el = audio.current!;
     const start = () => { setStuck(false); el.play().catch(() => setStuck(true)); };
@@ -114,16 +124,22 @@ export function Speaking({ state, content, finish, busy }: SectionProps<Speaking
         setPhase("listen");
         await playQuestion(s.audio);
         if (ending.current || !alive.current) return;
+        const relaxed = own.current;
+        if (relaxed) {
+          setPhase("wait");
+          await untilReady();
+          if (ending.current || !alive.current) return;
+        }
         await r.beep();
         if (ending.current || !alive.current) return;
         setPhase("speak");
         r.start();
-        await countdown(s.secs);
+        await countdown(relaxed ? OWN_PACE_SECS : s.secs);
         const wav = r.stop();
         if (s.item) upload(s.item, wav);
       } else {
         setPhase("prepare");
-        await countdown(PREP_SECS);
+        if (own.current) { setLeft2(0); await untilReady(); } else await countdown(PREP_SECS);
         if (ending.current || !alive.current) return;
         await r.beep();
         setPhase("speak");
@@ -135,7 +151,7 @@ export function Speaking({ state, content, finish, busy }: SectionProps<Speaking
       if (ending.current || !alive.current) return;
     }
     await wrapUp();
-  }, [steps, set, playQuestion, countdown, upload, wrapUp]);
+  }, [steps, set, playQuestion, untilReady, countdown, upload, wrapUp]);
 
   const openMic = async () => {
     setError(null);
@@ -158,7 +174,7 @@ export function Speaking({ state, content, finish, busy }: SectionProps<Speaking
   return (
     <>
       <Bar title="Speaking" part={phase === "mic" || phase === "ready" ? "Microphone check" : s.part === 3 ? "Part 3 of 3" : `Part ${s.part} of 3 · question ${s.n} of ${s.of}`} left={left} timeLabel="Time limit"
-        busy={busy || phase === "sending"} onFinish={() => void wrapUp()} finishNote="Questions you haven’t answered will score nothing." />
+        busy={busy || phase === "sending"} onFinish={() => void wrapUp()} finishNote="Questions you haven’t answered will score nothing." timer={timer} />
       { }
       <audio ref={audio} preload="auto" />
       <main className="mx-auto max-w-[820px] px-4 py-8 sm:px-8">
@@ -180,11 +196,21 @@ export function Speaking({ state, content, finish, busy }: SectionProps<Speaking
               </div>
             </>
           )}
-          {(phase === "listen" || phase === "speak" || phase === "prepare") && s.kind === "question" && (
+          {(phase === "listen" || phase === "wait" || phase === "speak" || phase === "prepare") && s.kind === "question" && (
             <>
               <p className="text-body-sm text-graphite">{s.part === 1 ? "About you. This part is a warm-up and is not marked." : `Topic: ${s.topic}`}</p>
-              <h2 className="mt-3 text-[28px] font-semibold" role="status">{phase === "listen" ? "Listen to the question" : "Speak now"}</h2>
-              {phase === "listen" ? <p className="mt-2 text-body text-graphite">You will hear it once. Start speaking after the beep.</p>
+              <h2 className="mt-3 text-[28px] font-semibold" role="status">{phase === "listen" ? "Listen to the question" : phase === "wait" ? "Answer when you’re ready" : "Speak now"}</h2>
+              {(phase === "wait" || (ownPace && phase === "speak")) && <p className="mx-auto mt-3 max-w-[560px] text-body font-medium">{question(content, s)}</p>}
+              {phase === "listen" ? <p className="mt-2 text-body text-graphite">{ownPace ? "Then take as long as you need before you answer." : "You will hear it once. Start speaking after the beep."}</p>
+                : phase === "wait" ? (
+                  <>
+                    <p className="mt-3 text-body-sm text-graphite">Start speaking after the beep. Your answer can last up to one minute.</p>
+                    <div className="mt-6 flex flex-wrap justify-center gap-3">
+                      <button type="button" className="btn-outline" onClick={() => { const el = audio.current; if (el) { el.onended = null; el.currentTime = 0; void el.play().catch(() => undefined); } }}>Hear it again</button>
+                      <button type="button" className="btn-primary" onClick={() => { audio.current?.pause(); stopNow.current?.(); }}>Start my answer</button>
+                    </div>
+                  </>
+                )
                 : <><p className="mt-2 text-[40px] font-semibold tabular-nums" role="timer">{clock(left2)}</p>{meter}<button type="button" className="btn-outline mt-6" onClick={() => stopNow.current?.()}>I’ve finished this answer</button></>}
               {stuck && <button type="button" className="btn-primary mt-4" onClick={() => void audio.current?.play().then(() => setStuck(false)).catch(() => undefined)}>Sound didn’t start. Play the question</button>}
             </>
@@ -192,7 +218,7 @@ export function Speaking({ state, content, finish, busy }: SectionProps<Speaking
           {(phase === "prepare" || phase === "speak") && s.kind === "talk" && (
             <>
               <h2 className="text-[28px] font-semibold" role="status">{phase === "prepare" ? "Prepare your talk" : "Speak now"}</h2>
-              <p className="mt-1 text-[40px] font-semibold tabular-nums" role="timer">{clock(left2)}</p>
+              {(phase === "speak" || left2 > 0) && <p className="mt-1 text-[40px] font-semibold tabular-nums" role="timer">{clock(left2)}</p>}
               {phase === "speak" && meter}
               <div className="mx-auto mt-6 max-w-[600px] rounded-card border border-hairline bg-paper p-5 text-left">
                 <p className="text-body-sm text-graphite">{content.part3.intro}</p>

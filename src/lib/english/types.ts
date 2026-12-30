@@ -37,9 +37,12 @@ export type AnswerKey = {
   models: Record<"W1" | "W2", string>;
 };
 
-export type SectionState = { started_at: string; deadline_at: string; finished_at: string | null };
+/** deadline_at is null while a practice module's timer is off. */
+export type SectionState = { started_at: string; deadline_at: string | null; finished_at: string | null };
 export type AttemptState = {
   id: string; status: "in_progress" | "marking" | "complete"; test: string; title: string; now: string;
+  /** The skill being practised, or null in a full test. Only a module can have its timer off. */
+  module: Section | null; timed: boolean;
   sections: Partial<Record<Section, SectionState>>;
   open: Section | null; content: TestContent[Section] | null; answers: Record<string, string>;
 };
@@ -55,13 +58,14 @@ export type SpeakingMarks = {
 };
 export type Marks = { listening?: ObjectiveMarks; reading?: ObjectiveMarks; writing?: { score: number; parts: Record<"W1" | "W2", WritingPartMarks> }; speaking?: SpeakingMarks };
 export type Result = { grade: Grade; total: number; components: Record<Section, { score: number; grade: Grade }> };
+export type ModuleResult = { grade: Grade; total: number };
 
 export const TFNG = ["True", "False", "Not given"] as const;
 export const audioUrl = (test: string, name: string) => `/english/${test}/${name}.mp3`;
 export const countWords = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0);
-export const allQuestions = (c: TestContent): { listening: Question[]; reading: Question[] } => ({
-  listening: [...c.listening.part1, ...c.listening.part2.questions, ...c.listening.part3.groups.flatMap((g) => g.questions)],
-  reading: [...c.reading.part1.flatMap((t) => t.questions), ...c.reading.part2.questions, ...c.reading.part3.questions],
+export const allQuestions = (c: Partial<TestContent>): { listening: Question[]; reading: Question[] } => ({
+  listening: c.listening ? [...c.listening.part1, ...c.listening.part2.questions, ...c.listening.part3.groups.flatMap((g) => g.questions)] : [],
+  reading: c.reading ? [...c.reading.part1.flatMap((t) => t.questions), ...c.reading.part2.questions, ...c.reading.part3.questions] : [],
 });
 
 /** Speaking recordings are deleted by a lifecycle rule on the R2 bucket (docs/ENGLISH-TESTS.md). Keep this number equal to the rule. */

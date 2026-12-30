@@ -22,11 +22,12 @@ const START_ERRORS: Record<string, string> = {
 export default async function MyLearning({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const sp = await searchParams;
   const { supabase, user } = await requireUser();
-  const [{ data }, { data: offerData }, { data: freeData }, { data: englishData }] = await Promise.all([
-    supabase.rpc("get_my_study_courses"), supabase.rpc("get_study_offers"), supabase.rpc("scorm_my_courses"), supabase.rpc("english_my_tests"),
+  const [{ data }, { data: offerData }, { data: freeData }, { data: englishData }, { data: practiceData }] = await Promise.all([
+    supabase.rpc("get_my_study_courses"), supabase.rpc("get_study_offers"), supabase.rpc("scorm_my_courses"), supabase.rpc("english_my_tests"), supabase.rpc("english_my_practice"),
   ]);
   const free = (Array.isArray(freeData) ? freeData : []) as ScormCourseSummary[];
   const courses = (Array.isArray(data) ? data : []) as MyStudyCourse[];
+  const hasTests = Array.isArray(englishData) && englishData.length > 0, hasModules = Array.isArray(practiceData) && practiceData.length > 0;
   const offers = (Array.isArray(offerData) ? offerData : []) as StudyOffer[];
 
   return (
@@ -40,13 +41,16 @@ export default async function MyLearning({ searchParams }: { searchParams: Promi
 
       {offers.map((o) => <StartOffer key={o.code} offer={o} />)}
 
-      {Array.isArray(englishData) && englishData.length > 0 && (
+      {(hasTests || hasModules) && (
         <section aria-labelledby="eng-h" className="card flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-[640px]">
-            <h2 id="eng-h" className="text-heading-sm">B2 English practice test</h2>
-            <p className="mt-1 text-body-sm text-graphite">Speaking, listening, reading and writing, timed like the Skills for English B2 test and marked with feedback.</p>
+            <h2 id="eng-h" className="text-heading-sm">B2 English practice</h2>
+            <p className="mt-1 text-body-sm text-graphite">Speaking, listening, reading and writing, in the format of the Skills for English B2 test and marked with feedback.{hasTests && hasModules && " Take a full timed test, or practise one skill at a time."}</p>
           </div>
-          <Link href="/english" className="btn-primary">Open the test</Link>
+          <div className="flex flex-wrap gap-2">
+            {hasModules && <Link href="/english/practice" className={hasTests ? "btn-outline" : "btn-primary"}>Practise one skill</Link>}
+            {hasTests && <Link href="/english" className="btn-primary">Full tests</Link>}
+          </div>
         </section>
       )}
 

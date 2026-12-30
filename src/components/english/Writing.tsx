@@ -36,15 +36,15 @@ function Task({ t, i, value, set }: { t: WritingTask; i: number; value: string; 
   );
 }
 
-export function Writing({ state, content, finish, busy }: SectionProps<WritingContent>) {
+export function Writing({ state, content, finish, busy, timer }: SectionProps<WritingContent>) {
   const { answers, set, flush, save } = useAnswers(state);
   const end = async () => { await flush(); await finish(); };
   const left = useCountdown(state.sections.writing!.deadline_at, state.now, () => void end());
-  useStaySignedIn();
+  useStaySignedIn(left !== null);
   const counts = content.tasks.map((t) => countWords(answers[t.id] ?? ""));
   return (
     <>
-      <Bar title="Writing" part="Two parts" left={left} save={save} onFinish={() => void end()} busy={busy} finishNote={`You have written ${counts[0]} words for Part 1 and ${counts[1]} words for Part 2.`} />
+      <Bar title="Writing" part="Two parts" left={left} save={save} onFinish={() => void end()} busy={busy} timer={timer} finishNote={`You have written ${counts[0]} words for Part 1 and ${counts[1]} words for Part 2.`} />
       <main className="mx-auto max-w-page space-y-10 px-4 py-6 sm:px-8">
         {content.tasks.map((t, i) => <Task key={t.id} t={t} i={i} value={answers[t.id] ?? ""} set={set} />)}
       </main>

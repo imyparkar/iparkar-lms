@@ -5,13 +5,17 @@ import type { AttemptState } from "@/lib/english/types";
 
 const ACTIVITY_KEY = "iparkar:last-activity"; // read by IdleLogout
 
-/** Seconds left on the server's clock; the device clock is only used to measure elapsed time. */
-export function useCountdown(deadline: string, serverNow: string, onZero: () => void) {
-  const [end] = useState(() => performance.now() + (Date.parse(deadline) - Date.parse(serverNow)));
-  const [left, setLeft] = useState(() => Math.max(0, Math.ceil((Date.parse(deadline) - Date.parse(serverNow)) / 1000)));
+/**
+ * Seconds left on the server's clock; the device clock is only used to measure elapsed time.
+ * Null while the timer is off. A new deadline (timer turned on again) restarts the count.
+ */
+export function useCountdown(deadline: string | null, serverNow: string, onZero: () => void): number | null {
+  const [left, setLeft] = useState(() => (deadline ? Math.max(0, Math.ceil((Date.parse(deadline) - Date.parse(serverNow)) / 1000)) : null));
   const zero = useRef(onZero);
   useEffect(() => { zero.current = onZero; });
   useEffect(() => {
+    if (!deadline) return;
+    const end = performance.now() + (Date.parse(deadline) - Date.parse(serverNow));
     let fired = false;
     const id = setInterval(() => {
       const s = Math.max(0, Math.ceil((end - performance.now()) / 1000));
@@ -19,19 +23,20 @@ export function useCountdown(deadline: string, serverNow: string, onZero: () => 
       if (s === 0 && !fired) { fired = true; zero.current(); }
     }, 250);
     return () => clearInterval(id);
-  }, [end]);
-  return left;
+  }, [deadline, serverNow]);
+  return deadline ? left : null;
 }
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /** Listening and speaking involve long stretches with no mouse or keyboard use: keep the idle sign-out away. */
-export function useStaySignedIn() {
+export function useStaySignedIn(active = true) {
   useEffect(() => {
+    if (!active) return;
     const ping = () => { try { localStorage.setItem(ACTIVITY_KEY, String(Date.now())); } catch { /* storage unavailable */ } };
     ping();
     const id = setInterval(ping, 20_000);
     return () => clearInterval(id);
-  }, []);
+  }, [active]);
 }
 
 export type SaveState = "saved" | "saving" | "offline";

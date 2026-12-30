@@ -27,16 +27,25 @@ export function EnglishTest({ initial }: { initial: AttemptState }) {
     } finally { setBusy(false); }
   }, [initial.id]);
 
-  if (state.status !== "in_progress") return <Marking id={state.id} title={state.title} />;
+  /** Practice modules only. The open question set stays as it is; only the clock changes. */
+  const setTimer = useCallback(async (on: boolean) => {
+    setError(null);
+    const { data, error: e } = await getBrowserClient().rpc("english_set_timer", { p_attempt: initial.id, p_on: on });
+    if (e || !data) { setError("We couldn’t change the timer. Check your connection and try again."); return; }
+    setState((s) => { const n = data as AttemptState; return n.open ? { ...n, content: s.content } : n; });
+  }, [initial.id]);
+
+  const home = state.module ? "/english/practice" : "/english";
+  if (state.status !== "in_progress") return <Marking id={state.id} title={state.module ? `${state.title}: ${SECTION_LABEL[state.module]}` : state.title} home={home} />;
 
   const alert = error && <p role="alert" className="mx-auto mt-4 max-w-[820px] rounded-button bg-coral-tint p-3 text-body-sm">{error}</p>;
   if (state.open) {
-    const p = { state, busy, finish: () => call("english_finish_section", state.open!) };
+    const p = { state, busy, finish: () => call("english_finish_section", state.open!), timer: state.module ? { on: state.timed, set: setTimer } : undefined };
     return (
       <div key={state.open} className="min-h-screen">
         {alert}
         {state.open === "speaking" && <Speaking {...p} content={state.content as SpeakingContent} />}
-        {state.open === "listening" && <Listening {...p} content={state.content as ListeningContent} />}
+        {state.open === "listening" && <Listening key={String(state.timed)} {...p} content={state.content as ListeningContent} />}
         {state.open === "reading" && <Reading {...p} content={state.content as ReadingContent} />}
         {state.open === "writing" && <Writing {...p} content={state.content as WritingContent} />}
       </div>
@@ -69,7 +78,7 @@ export function EnglishTest({ initial }: { initial: AttemptState }) {
   );
 }
 
-function Marking({ id, title }: { id: string; title: string }) {
+function Marking({ id, title, home }: { id: string; title: string; home: string }) {
   const router = useRouter();
   const [p, setP] = useState({ step: 0, steps: 1, label: "Getting ready" });
   const [failed, setFailed] = useState(false);
@@ -99,17 +108,17 @@ function Marking({ id, title }: { id: string; title: string }) {
     <main className="mx-auto max-w-[620px] px-4 py-16 sm:px-8">
       <section className="card text-center">
         <p className="text-body-sm text-graphite">{title}</p>
-        <h1 className="mt-2 text-[28px] font-semibold">{failed ? "Marking has stopped" : "Marking your test"}</h1>
+        <h1 className="mt-2 text-[28px] font-semibold">{failed ? "Marking has stopped" : "Marking your answers"}</h1>
         {failed ? (
           <div role="alert">
-            <p className="mt-3 text-body text-graphite">Your answers are saved, and nothing needs to be done again. Try now, or come back later from the English test page.</p>
-            <div className="mt-5 flex justify-center gap-3"><button type="button" className="btn-primary" onClick={() => void run()}>Try again</button><Link className="btn-outline" href="/english">English test page</Link></div>
+            <p className="mt-3 text-body text-graphite">Your answers are saved, and nothing needs to be done again. Try now, or come back later.</p>
+            <div className="mt-5 flex justify-center gap-3"><button type="button" className="btn-primary" onClick={() => void run()}>Try again</button><Link className="btn-outline" href={home}>Come back later</Link></div>
           </div>
         ) : (
           <>
             <p role="status" className="mt-3 text-body">{p.label}</p>
             <div className="mt-5 h-2 overflow-hidden rounded-pill bg-ink-20" role="progressbar" aria-label="Marking progress" aria-valuemin={0} aria-valuemax={p.steps} aria-valuenow={p.step}><div className="h-full bg-action transition-[width]" style={{ width: `${Math.max(4, (p.step / p.steps) * 100)}%` }} /></div>
-            <p className="mt-4 text-body-sm text-graphite">This usually takes a minute or two.</p>
+            <p className="mt-4 text-body-sm text-graphite">Speaking and writing usually take a minute or two.</p>
           </>
         )}
       </section>

@@ -23,7 +23,69 @@ export function listeningSteps(c: ListeningContent): Step[] {
   return s;
 }
 
-export function Listening({ state, content, finish, busy }: SectionProps<ListeningContent>) {
+/** Exam pacing, or the learner's own pace when a practice module's timer is off. */
+export function Listening(p: SectionProps<ListeningContent>) {
+  return p.timer && !p.timer.on ? <OwnPace {...p} /> : <Paced {...p} />;
+}
+const STEPS_PER_VIEW = 5;
+
+/** Timer off: play, pause and replay each recording, and move between questions freely. */
+function OwnPace({ state, content, finish, busy, timer }: SectionProps<ListeningContent>) {
+  const { answers, set, flush, save } = useAnswers(state);
+  const views = useMemo(() => listeningSteps(content).filter((_, i) => i % STEPS_PER_VIEW === 1), [content]);
+  const [at, setAt] = useState(() => Math.min(views.length - 1, Math.floor(Math.max(0, Number(state.answers.L0) || 0) / STEPS_PER_VIEW)));
+  const [playing, setPlaying] = useState(false);
+  const step = views[at];
+  useStaySignedIn(playing);
+  const end = async () => { await flush(); await finish(); };
+  const go = (to: number) => { set("L0", String(to * STEPS_PER_VIEW)); setPlaying(false); setAt(to); window.scrollTo(0, 0); };
+  return (
+    <>
+      <Bar title="Listening" part={`Part ${step.part} of 3`} left={null} save={save} busy={busy} onFinish={() => void end()} finishNote={unansweredNote(unanswered(everyQuestion(content), "L", answers))}
+        timer={timer && { on: false, set: async (on) => { await flush(); await timer.set(on); } }} />
+      <main className="mx-auto max-w-[820px] px-4 py-6 sm:px-8">
+        <section aria-label="Recording" className="on-dark rounded-card bg-midnight p-5 text-white">
+          <p className="text-body font-semibold">Recording {at + 1} of {views.length}</p>
+          <p className="mt-1 text-body-sm">The timer is off. Play, pause and listen again as often as you like.</p>
+          {step.kind === "play" && (
+            <audio key={step.audio} controls preload="auto" src={audioUrl(state.test, step.audio)} className="mt-4 h-11 w-full" aria-label={`Recording ${at + 1}`}
+              onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+          )}
+        </section>
+        <Questions content={content} step={step} answers={answers} set={set} ownPace />
+        <div className="mt-5 flex flex-wrap justify-between gap-3">
+          <button type="button" className="btn-outline" disabled={at === 0} onClick={() => go(at - 1)}>Previous recording</button>
+          {at < views.length - 1 && <button type="button" className="btn-primary" onClick={() => go(at + 1)}>Next recording</button>}
+        </div>
+      </main>
+    </>
+  );
+}
+
+const everyQuestion = (c: ListeningContent): Question[] => [...c.part1, ...c.part2.questions, ...c.part3.groups.flatMap((g) => g.questions)];
+
+function Questions({ content, step, answers, set, ownPace = false }: { ownPace?: boolean; content: ListeningContent; step: Step; answers: Record<string, string>; set: (item: string, value: string) => void }) {
+  const shared = { prefix: "L" as const, answers, set };
+  const instructions = step.part === 1 ? `${ownPace ? "" : `Recording ${step.view + 1} of 10. `}Choose the best answer.`
+    : step.part === 2 ? content.part2.intro : content.part3.intro;
+  return (
+    <section aria-label="Questions" className="card mt-5">
+      <p className="text-body-sm text-graphite">{instructions}</p>
+      {step.part === 1 && <QuestionField q={content.part1[step.view]} {...shared} />}
+      {step.part === 2 && <>
+        {step.view === 0 && <p className="mt-3 text-body-sm font-medium">Complete the sentences with ONE WORD OR A NUMBER from the recording.</p>}
+        {(step.view === 0 ? content.part2.questions.slice(0, 3) : content.part2.questions.slice(3)).map((q) => <QuestionField key={q.n} q={q} {...shared} />)}
+      </>}
+      {step.part === 3 && <>
+        <p className="mt-3 text-body-sm font-medium">Complete the notes with ONE OR TWO WORDS from the recording.</p>
+        <h2 className="mt-4 text-heading-sm">{content.part3.title}</h2>
+        {content.part3.groups.map((g) => <div key={g.heading} className="mt-4"><h3 className="text-body font-semibold">{g.heading}</h3>{g.questions.map((q) => <QuestionField key={q.n} q={q} {...shared} />)}</div>)}
+      </>}
+    </section>
+  );
+}
+
+function Paced({ state, content, finish, busy, timer }: SectionProps<ListeningContent>) {
   const { answers, set, flush, save } = useAnswers(state);
   const steps = useMemo(() => listeningSteps(content), [content]);
   const [at, setAt] = useState(() => Math.min(steps.length - 1, Math.max(0, Number(state.answers.L0) || 0)));
@@ -84,14 +146,10 @@ export function Listening({ state, content, finish, busy }: SectionProps<Listeni
     setRunning(true);
   };
 
-  const all: Question[] = [...content.part1, ...content.part2.questions, ...content.part3.groups.flatMap((g) => g.questions)];
-  const shared = { prefix: "L" as const, answers, set };
-  const instructions = step.part === 1 ? `Recording ${step.view + 1} of 10. Choose the best answer.`
-    : step.part === 2 ? content.part2.intro : content.part3.intro;
-
   return (
     <>
-      <Bar title="Listening" part={`Part ${step.part} of 3`} left={left} timeLabel="Time limit" save={save} busy={busy} onFinish={() => void end()} finishNote={unansweredNote(unanswered(all, "L", answers))} />
+      <Bar title="Listening" part={`Part ${step.part} of 3`} left={left} timeLabel="Time limit" save={save} busy={busy} onFinish={() => void end()} finishNote={unansweredNote(unanswered(everyQuestion(content), "L", answers))}
+        timer={timer && { on: true, set: async (on) => { setRunning(false); audio.current?.pause(); await flush(); await timer.set(on); } }} />
       { }
       <audio ref={audio} preload="auto" onEnded={() => { if (running && step.kind === "play") advance(); }} onError={() => { if (running && step.kind === "play") setFailed(true); }}
         onTimeUpdate={(e) => { const el = e.currentTarget; if (el.duration) setProgress(el.currentTime / el.duration); }} />
@@ -99,7 +157,7 @@ export function Listening({ state, content, finish, busy }: SectionProps<Listeni
         {!running ? (
           <section className="card text-center">
             <h2 className="text-heading-sm">{at === 0 ? "Put your headphones on" : "Carry on where you stopped"}</h2>
-            <p className="mx-auto mt-2 max-w-[520px] text-body text-graphite">You will hear every recording twice. It plays by itself, and you can’t pause it or go back.</p>
+            <p className="mx-auto mt-2 max-w-[520px] text-body text-graphite">You will hear every recording twice. It plays by itself, and you can’t pause it or go back.{timer && " To listen at your own pace, turn the timer off."}</p>
             <button type="button" className="btn-primary mt-5" onClick={begin}>{at === 0 ? "Start listening" : "Resume"}</button>
           </section>
         ) : (
@@ -116,19 +174,7 @@ export function Listening({ state, content, finish, busy }: SectionProps<Listeni
               </div>
               <div className="mt-4 h-1.5 overflow-hidden rounded-pill bg-white/25" aria-hidden="true"><div className="h-full bg-marigold" style={{ width: `${step.kind === "play" ? progress * 100 : 0}%` }} /></div>
             </section>
-            <section aria-label="Questions" className="card mt-5">
-              <p className="text-body-sm text-graphite">{instructions}</p>
-              {step.part === 1 && <QuestionField q={content.part1[step.view]} {...shared} />}
-              {step.part === 2 && <>
-                {step.view === 0 && <p className="mt-3 text-body-sm font-medium">Complete the sentences with ONE WORD OR A NUMBER from the recording.</p>}
-                {(step.view === 0 ? content.part2.questions.slice(0, 3) : content.part2.questions.slice(3)).map((q) => <QuestionField key={q.n} q={q} {...shared} />)}
-              </>}
-              {step.part === 3 && <>
-                <p className="mt-3 text-body-sm font-medium">Complete the notes with ONE OR TWO WORDS from the recording.</p>
-                <h2 className="mt-4 text-heading-sm">{content.part3.title}</h2>
-                {content.part3.groups.map((g) => <div key={g.heading} className="mt-4"><h3 className="text-body font-semibold">{g.heading}</h3>{g.questions.map((q) => <QuestionField key={q.n} q={q} {...shared} />)}</div>)}
-              </>}
-            </section>
+            <Questions content={content} step={step} answers={answers} set={set} />
           </>
         )}
       </main>

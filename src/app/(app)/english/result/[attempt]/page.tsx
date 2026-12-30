@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/session";
 import { fmtDateTime } from "@/lib/format";
 import { MERIT_MARK, PASS_MARK } from "@/lib/english/score";
-import { SECTIONS, SECTION_LABEL, TFNG, allQuestions, audioUrl, RECORDING_DAYS, recordingsDeleted, type AnswerKey, type Correction, type KeyItem, type Marks, type Question, type Result, type TestContent, type Transcript } from "@/lib/english/types";
+import { SECTIONS, SECTION_LABEL, TFNG, allQuestions, audioUrl, RECORDING_DAYS, recordingsDeleted, type AnswerKey, type Correction, type KeyItem, type Marks, type ModuleResult, type Question, type Result, type Section, type TestContent, type Transcript } from "@/lib/english/types";
 import { GradePill } from "@/components/english/GradePill";
 import { Passage } from "@/components/english/Reading";
 
@@ -12,8 +12,14 @@ export const dynamic = "force-dynamic";
 
 type Row = { value: string | null; audio: boolean; transcript: Transcript | null };
 type Payload = {
-  id: string; status: string; own: boolean; title: string; test: string; learner: string; completed_at: string;
-  result: Result; marks: Required<Marks>; content: TestContent; answer_key: AnswerKey; responses: Record<string, Row>;
+  id: string; status: string; own: boolean; title: string; test: string; learner: string; completed_at: string; module?: Section | null; timed?: boolean;
+  result: Result | ModuleResult; marks: Marks; content: Partial<TestContent>; answer_key: Partial<AnswerKey>; responses: Record<string, Row>;
+};
+const NEXT_STEP: Record<Section, string> = {
+  speaking: "Read the comments below, then listen to your recordings again.",
+  listening: "Check your answers below, then listen again while you read the scripts.",
+  reading: "Check your answers below. Each one shows where the answer is in the text.",
+  writing: "Read the comments below, then compare your answers with the model answers.",
 };
 const CRITERIA: Record<string, string> = {
   response: "Relevance, coherence and structure", relevance: "Relevance and appropriacy", grammar: "Grammar", vocabulary: "Vocabulary",
@@ -91,10 +97,11 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
   if (!data) notFound();
   const d = data as Payload;
   if (d.status !== "complete") redirect(d.own ? `/english/${attempt}` : "/admin/english");
-  const { result: r, marks: m, content: c, answer_key: k, responses } = d;
+  const { result: r, marks: m, content: c, answer_key: k, responses, module } = d;
   const q = allQuestions(c);
-  const failed = SECTIONS.filter((s) => r.components[s].grade === "Fail");
-  const weakest = [...SECTIONS].sort((a, b) => r.components[a].score - r.components[b].score)[0];
+  const parts = "components" in r ? r.components : null; // null for a practice module
+  const failed = parts ? SECTIONS.filter((s) => parts[s].grade === "Fail") : [];
+  const weakest = parts ? [...SECTIONS].sort((a, b) => parts[a].score - parts[b].score)[0] : SECTIONS[0];
   const gone = recordingsDeleted(d.completed_at);
   const answer = (item: string) => {
     const x = responses[item];
@@ -108,31 +115,38 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
 
   return (
     <div className="space-y-8">
-      <nav aria-label="Breadcrumb" className="text-body-sm text-graphite no-print"><Link href={d.own ? "/english" : "/admin/english"} className="link">{d.own ? "English practice test" : "English tests"}</Link> <span aria-hidden="true">/</span> Result</nav>
+      <nav aria-label="Breadcrumb" className="text-body-sm text-graphite no-print"><Link href={!d.own ? "/admin/english" : module ? "/english/practice" : "/english"} className="link">{!d.own ? "English tests" : module ? "Practice by skill" : "English practice test"}</Link> <span aria-hidden="true">/</span> Result</nav>
 
       <section className="on-dark rounded-card bg-midnight p-6 text-white sm:p-8">
-        <p className="text-body-sm">{d.title}, {d.learner}, {fmtDateTime(d.completed_at)}</p>
+        <p className="text-body-sm">{module ? `${d.title}: ${SECTION_LABEL[module]}, timer ${d.timed ? "on" : "off"}` : d.title}, {d.learner}, {fmtDateTime(d.completed_at)}</p>
         <h1 className="mt-2 text-[40px] font-semibold leading-tight tracking-[-1px]">{r.grade}</h1>
-        <p className="mt-1 text-body">{r.total} out of 120 marks</p>
+        <p className="mt-1 text-body">{r.total} out of {module ? 30 : 120} marks</p>
         <p className="mt-3 max-w-[680px] text-body">
-          {failed.length ? `You need a pass in all four sections. ${failed.map((s) => SECTION_LABEL[s]).join(" and ")} ${failed.length === 1 ? "was" : "were"} below the pass mark, so start there.`
+          {module ? NEXT_STEP[module]
+            : failed.length ? `You need a pass in all four sections. ${failed.map((s) => SECTION_LABEL[s]).join(" and ")} ${failed.length === 1 ? "was" : "were"} below the pass mark, so start there.`
             : `You passed all four sections. Your lowest was ${SECTION_LABEL[weakest].toLowerCase()}, so that is the best place to gain marks.`}
         </p>
+        {module && d.own && (
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href={`/english/practice/${d.test}/${module}`} className="rounded-button bg-white px-4 py-2 text-body-sm font-medium text-midnight hover:bg-paper">Practise this module again</Link>
+            <Link href="/english/practice" className="rounded-button border border-white px-4 py-2 text-body-sm font-medium hover:bg-white hover:text-midnight">Choose another module</Link>
+          </div>
+        )}
       </section>
 
-      <section aria-label="Section results" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {parts && <section aria-label="Section results" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SECTIONS.map((s) => (
           <a key={s} href={`#${s}`} className="card block transition-colors hover:border-ink-40">
             <p className="text-body font-semibold">{SECTION_LABEL[s]}</p>
-            <p className="mt-1 text-[32px] font-semibold tabular-nums">{r.components[s].score}<span className="text-body font-normal text-graphite"> / 30</span></p>
-            <div className="mb-3 mt-2"><Bar value={r.components[s].score} max={30} /></div>
-            <GradePill grade={r.components[s].grade} />
+            <p className="mt-1 text-[32px] font-semibold tabular-nums">{parts[s].score}<span className="text-body font-normal text-graphite"> / 30</span></p>
+            <div className="mb-3 mt-2"><Bar value={parts[s].score} max={30} /></div>
+            <GradePill grade={parts[s].grade} />
           </a>
         ))}
-      </section>
-      <p className="max-w-[760px] text-body-sm text-graphite">In this practice test, {PASS_MARK} marks out of 30 is a pass and {MERIT_MARK} is a pass with merit. PSI doesn’t publish its own pass marks, so these are our estimate. Speaking and writing are marked by AI, and the result can’t be used for a visa.</p>
+      </section>}
+      <p className="max-w-[760px] text-body-sm text-graphite">In this practice {module ? "module" : "test"}, {PASS_MARK} marks out of 30 is a pass and {MERIT_MARK} is a pass with merit. PSI doesn’t publish its own pass marks, so these are our estimate. {(!module || module === "speaking" || module === "writing") && "Speaking and writing are marked by AI. "}The result can’t be used for a visa.</p>
 
-      <section id="speaking" className="card scroll-mt-24">
+      {m.speaking && c.speaking && <section id="speaking" className="card scroll-mt-24">
         <h2 className="text-heading-sm">Speaking: {m.speaking.score} / 30</h2>
         <div className="mt-5"><Criteria criteria={m.speaking.criteria} comments={m.speaking.comments} max={6} /></div>
         <Advice {...m.speaking} />
@@ -143,19 +157,19 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
           <h3 className="mt-4 text-body font-semibold">Part 3: {c.speaking.part3.title}</h3>
           {[1, 2, 3, 4, 5].filter((i) => responses[`S3.${i}`] || i === 1).map((i) => <div key={i} className="py-2">{answer(`S3.${i}`)}</div>)}
         </Fold>
-      </section>
+      </section>}
 
-      <section id="listening" className="card scroll-mt-24">
+      {m.listening && k.listening && <section id="listening" className="card scroll-mt-24">
         <h2 className="text-heading-sm">Listening: {m.listening.score} / 30</h2>
         <Fold label="Check every answer"><Review prefix="L" questions={q.listening} answers={k.listening} correct={m.listening.correct} responses={responses} /></Fold>
         <Fold label="Listen again and read the scripts">
-          {k.scripts.map((s) => <div key={s.title} className="border-b border-hairline py-4"><h3 className="text-body font-semibold">{s.title}</h3>
+          {(k.scripts ?? []).map((s) => <div key={s.title} className="border-b border-hairline py-4"><h3 className="text-body font-semibold">{s.title}</h3>
             {s.audio.map((a) => <audio key={a} controls preload="none" src={audioUrl(d.test, a)} className="mt-2 h-10 w-full max-w-[420px]" aria-label={s.title} />)}
             <div className="mt-3 max-w-[760px] space-y-2 text-body-sm">{s.turns.map((t, i) => <p key={i} className="whitespace-pre-line">{s.turns.length > 1 && <strong>{t.who}: </strong>}{t.text}</p>)}</div></div>)}
         </Fold>
-      </section>
+      </section>}
 
-      <section id="reading" className="card scroll-mt-24">
+      {m.reading && k.reading && c.reading && <section id="reading" className="card scroll-mt-24">
         <h2 className="text-heading-sm">Reading: {m.reading.score} / 30</h2>
         <Fold label="Check every answer"><Review prefix="R" questions={q.reading} answers={k.reading} correct={m.reading.correct} responses={responses} /></Fold>
         <Fold label="Read the texts again">
@@ -164,12 +178,12 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
             <article><h3 className="mb-3 text-body font-semibold">Part 3 article</h3><div className="space-y-4 text-body leading-relaxed">{c.reading.part3.paras.map((p, i) => <p key={i}><strong>{String.fromCharCode(65 + i)}</strong> {p}</p>)}</div></article>
           </div>
         </Fold>
-      </section>
+      </section>}
 
-      <section id="writing" className="card scroll-mt-24">
+      {m.writing && c.writing && <section id="writing" className="card scroll-mt-24">
         <h2 className="text-heading-sm">Writing: {m.writing.score} / 30</h2>
         {c.writing.tasks.map((t, i) => {
-          const p = m.writing.parts[t.id];
+          const p = m.writing!.parts[t.id];
           return (
             <div key={t.id} className={i ? "mt-10 border-t border-hairline pt-8" : "mt-5"}>
               <h3 className="text-body font-semibold">Part {i + 1}: {t.prompt}</h3>
@@ -177,11 +191,11 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
               <Criteria criteria={p.criteria} comments={p.comments} max={5} />
               <Advice {...p} />
               <Fold label="Your answer"><p className="max-w-[720px] whitespace-pre-wrap text-body-sm">{responses[t.id]?.value || "Nothing was written."}</p></Fold>
-              <Fold label="A model answer"><p className="max-w-[720px] whitespace-pre-wrap text-body-sm">{k.models[t.id]}</p></Fold>
+              <Fold label="A model answer"><p className="max-w-[720px] whitespace-pre-wrap text-body-sm">{k.models?.[t.id]}</p></Fold>
             </div>
           );
         })}
-      </section>
+      </section>}
     </div>
   );
 }

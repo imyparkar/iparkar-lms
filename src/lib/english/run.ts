@@ -3,12 +3,12 @@ import { getServiceClient } from "@/lib/supabase/admin";
 import { certificateBucket } from "@/lib/certificates/issue";
 import { askJson, transcribe } from "./ai";
 import { markSpeaking, markWriting, writingScore } from "./mark";
-import { buildResult, scoreObjective } from "./score";
+import { buildResult, moduleResult, scoreObjective } from "./score";
 import { measure } from "./wav";
-import { countWords, type AnswerKey, type Marks, type TestContent, type Transcript } from "./types";
+import { countWords, type AnswerKey, type Marks, type Section, type TestContent, type Transcript } from "./types";
 
 type Row = { value: string | null; audio_key: string | null; transcript: Transcript | null };
-type Bundle = { status: string; marks: Marks; content: TestContent; answer_key: AnswerKey; responses: Record<string, Row> };
+type Bundle = { status: string; section?: Section | null; marks: Marks; content: TestContent; answer_key: AnswerKey; responses: Record<string, Row> };
 export type MarkStep = { done: boolean; step: number; steps: number; label: string };
 
 const BATCH = 5;
@@ -41,7 +41,7 @@ export async function markNext(userId: string, attemptId: string): Promise<MarkS
   if (!b || b.status === "in_progress") return null;
 
   const recordings = Object.entries(b.responses).filter(([, r]) => r.audio_key);
-  const batches = Math.ceil(recordings.length / BATCH), steps = batches + 2;
+  const batches = Math.ceil(recordings.length / BATCH), steps = batches + (b.section ? 1 : 2);
   if (b.status === "complete") return { done: true, step: steps, steps, label: "Finished" };
 
   const waiting = recordings.filter(([, r]) => !r.transcript);
@@ -50,18 +50,27 @@ export async function markNext(userId: string, attemptId: string): Promise<MarkS
       call("service_english_save_transcript", { p_attempt: attemptId, p_item: item, p_transcript: await transcribeOne(r.audio_key!) })));
     return { done: false, step: batches - Math.ceil(waiting.length / BATCH) + 1, steps, label: "Listening to your speaking answers" };
   }
+  const mark = {
+    speaking: () => markSpeaking(b.content.speaking, Object.fromEntries(Object.entries(b.responses).map(([k, r]) => [k, r.transcript ?? undefined])), askJson),
+    listening: async () => scoreObjective("L", b.answer_key.listening, b.responses),
+    reading: async () => scoreObjective("R", b.answer_key.reading, b.responses),
+    writing: async () => {
+      const [w1, w2] = await Promise.all(b.content.writing.tasks.map((t) => markWriting(t, b.responses[t.id]?.value ?? "", askJson)));
+      const parts = { W1: w1, W2: w2 };
+      return { parts, score: writingScore(parts) };
+    },
+  };
+  // A practice module: only its own skill is marked and reported.
+  if (b.section) {
+    const m = await mark[b.section]();
+    await call("service_english_save_marks", { p_attempt: attemptId, p_marks: { [b.section]: m }, p_result: moduleResult(m.score) });
+    return { done: true, step: steps, steps, label: "Finished" };
+  }
   if (!b.marks.writing) {
-    const [w1, w2] = await Promise.all(b.content.writing.tasks.map((t) => markWriting(t, b.responses[t.id]?.value ?? "", askJson)));
-    const parts = { W1: w1, W2: w2 };
-    await call("service_english_save_marks", { p_attempt: attemptId, p_marks: { writing: { parts, score: writingScore(parts) } }, p_result: null });
+    await call("service_english_save_marks", { p_attempt: attemptId, p_marks: { writing: await mark.writing() }, p_result: null });
     return { done: false, step: batches + 1, steps, label: "Marking your writing" };
   }
-  const transcripts = Object.fromEntries(Object.entries(b.responses).map(([k, r]) => [k, r.transcript ?? undefined]));
-  const speaking = await markSpeaking(b.content.speaking, transcripts, askJson);
-  const marks = {
-    speaking, writing: b.marks.writing,
-    listening: scoreObjective("L", b.answer_key.listening, b.responses), reading: scoreObjective("R", b.answer_key.reading, b.responses),
-  };
+  const marks = { speaking: await mark.speaking(), writing: b.marks.writing, listening: await mark.listening(), reading: await mark.reading() };
   await call("service_english_save_marks", { p_attempt: attemptId, p_marks: marks, p_result: buildResult(marks) });
   return { done: true, step: steps, steps, label: "Finished" };
 }
